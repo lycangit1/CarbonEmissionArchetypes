@@ -21,7 +21,7 @@ try:
 except ImportError:
     has_cors = False
 
-app = Flask(__name__, static_folder='.', static_url_path='')
+app = Flask(__name__, static_folder='frontend', static_url_path='')
 if has_cors:
     CORS(app)
 
@@ -254,28 +254,31 @@ load_datasets()
 # -------------------------------------------------------------------------
 @app.route('/', methods=['GET'])
 def index():
+    frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontend')
+    if os.path.exists(os.path.join(frontend_dir, 'index.html')):
+        return send_from_directory(frontend_dir, 'index.html')
     if os.path.exists('index.html'):
         return send_from_directory('.', 'index.html')
-    if os.path.exists(os.path.join('frontend', 'index.html')):
-        return send_from_directory('frontend', 'index.html')
     return jsonify({"service": "Carbon Emission Archetypes Backend", "status": "online"})
 
 
 @app.route('/style.css', methods=['GET'])
 def serve_css():
+    frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontend')
+    if os.path.exists(os.path.join(frontend_dir, 'style.css')):
+        return send_from_directory(frontend_dir, 'style.css')
     if os.path.exists('style.css'):
         return send_from_directory('.', 'style.css')
-    if os.path.exists(os.path.join('frontend', 'style.css')):
-        return send_from_directory('frontend', 'style.css')
     return "", 404
 
 
 @app.route('/script.js', methods=['GET'])
 def serve_js():
+    frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontend')
+    if os.path.exists(os.path.join(frontend_dir, 'script.js')):
+        return send_from_directory(frontend_dir, 'script.js')
     if os.path.exists('script.js'):
         return send_from_directory('.', 'script.js')
-    if os.path.exists(os.path.join('frontend', 'script.js')):
-        return send_from_directory('frontend', 'script.js')
     return "", 404
 
 

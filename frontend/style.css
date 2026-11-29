@@ -3875,4 +3875,47 @@ input[type="range"]::-webkit-slider-thumb:hover {
   align-items: flex-start;
 }
 
+/* --------------------------------------------------------------------------
+   Advanced Manifold & Map Visualizations (Plotly & Radar)
+   -------------------------------------------------------------------------- */
+.map-card {
+  margin-bottom: 24px;
+}
+
+#choropleth-map-container {
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-md, 8px);
+  background: #09090f;
+}
+
+.manifold-section {
+  margin-top: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+#pca-3d-container,
+#tsne-2d-container,
+#dendrogram-container {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-sm, 6px);
+  background: #09090f;
+}
+
+.academic-callout-banner {
+  background: rgba(59, 130, 246, 0.08);
+  border-left: 3px solid var(--accent-blue, #3b82f6);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm, 6px);
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-dim, #a1a1aa);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+
 

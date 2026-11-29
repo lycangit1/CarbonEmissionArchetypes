@@ -16,6 +16,9 @@
   <!-- Chart.js for 5-Axis Radar Chart -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+  <!-- Plotly.js for Choropleth, 3D PCA, t-SNE, and Dendrogram -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css?v=20261030_v4"/>
 </head>
@@ -346,6 +349,27 @@
             </p>
           </div>
 
+          <!-- World Choropleth Map: Sovereign Archetype Distribution -->
+          <div class="card map-card" style="margin-bottom: 24px;">
+            <div class="map-card-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="color: var(--accent-emerald);">public</span>
+                  <span>Global Sovereign Archetype Distribution (211 Nations)</span>
+                </h3>
+                <p class="card-desc" style="margin-bottom: 0;">
+                  Choropleth projection of all 211 sovereign parties colored by winning GMM structural archetypes (Cluster 0: Agriculture-Dominant in Emerald, Cluster 1: Energy & Transport-Intensive in Orange, Cluster 2: Diversified Balanced in Indigo).
+                </p>
+              </div>
+              <div class="map-legend-row" style="display: flex; gap: 14px; align-items: center; font-size: 12px;">
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #059669; display: inline-block;"></span>Cluster 0: Agriculture (6)</span>
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ea580c; display: inline-block;"></span>Cluster 1: Energy & Transport (14)</span>
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #6366f1; display: inline-block;"></span>Cluster 2: Diversified (191)</span>
+              </div>
+            </div>
+            <div id="choropleth-map-container" style="width: 100%; height: 460px; border-radius: var(--radius-md, 8px); overflow: hidden; background: #09090f; border: 1px solid rgba(255, 255, 255, 0.06);"></div>
+          </div>
+
           <!-- Accordion Group for the 3 Archetypes -->
           <div id="archetype-accordion-container" class="accordion-group">
             <!-- Dynamically populated from /api/archetypes and /api/catalog -->
@@ -389,6 +413,15 @@
                   </div>
                 </div>
               </details>
+            </div>
+          </div>
+
+          <!-- Academic Scope & Methodological Notice Banner -->
+          <div class="academic-callout-banner" style="background: rgba(59, 130, 246, 0.08); border-left: 3px solid var(--accent-blue, #3b82f6); padding: 12px 18px; border-radius: var(--radius-sm, 6px); margin-bottom: 18px; font-size: 13px; color: var(--text-dim, #a1a1aa); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--accent-blue, #3b82f6); flex-shrink: 0; margin-top: 1px;">info</span>
+            <div>
+              <strong style="color: #93c5fd;">Methodological Scope:</strong>
+              This cross-archetype comparison is strictly <strong>descriptive, not causal</strong>. It evaluates comparative sectoral mitigation burdens under identical percentage reduction mandates without modeling capital vintage turnover, macroeconomic general equilibrium feedback, or sovereign trade leakages.
             </div>
           </div>
 
@@ -623,6 +656,75 @@
                   <span class="cleg-item"><span class="cleg-dot" style="background: #94a3b8;"></span>Core Cluster 1 (196 nations)</span>
                   <span class="cleg-item"><span class="cleg-dot" style="background: #f59e0b;"></span>Skewed Minor Cluster (3 nations)</span>
                   <span class="cleg-item"><span class="cleg-dot" style="background: #ef4444;"></span>Noise Outliers (12 nations)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced Manifold & Hierarchical Topology Visualizations -->
+          <div class="manifold-section" style="margin-bottom: 2rem;">
+            <div class="comparison-section-header" style="margin-bottom: 1.25rem;">
+              <div class="comparison-title-wrap">
+                <span class="material-symbols-outlined comp-icon" style="color: var(--accent-cyan, #06b6d4);">hub</span>
+                <div>
+                  <h3 class="card-title">Manifold Projections, Hierarchical Linkage & Centroid Topologies</h3>
+                  <p class="card-desc">
+                    Comprehensive topological validation across 3D PCA, non-linear 2D t-SNE manifold separation, Ward agglomerative hierarchical tree synthesis, and 5-axis centroid radar geometry.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1.5rem;">
+              <!-- 3D PCA Interactive Projection -->
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                  <div>
+                    <h4 class="card-title" style="font-size: 15px;">3D PCA Manifold Space</h4>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Top 3 Principal Components explaining 91.95% total variance on CLR coordinates.</p>
+                  </div>
+                  <span class="badge" style="font-size: 11px; background: rgba(6, 182, 212, 0.15); color: #38bdf8;">91.95% Var</span>
+                </div>
+                <div id="pca-3d-container" style="width: 100%; height: 360px; border-radius: var(--radius-sm, 6px); background: #09090f; overflow: hidden;"></div>
+              </div>
+
+              <!-- 2D t-SNE Projection -->
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                  <div>
+                    <h4 class="card-title" style="font-size: 15px;">2D t-SNE Manifold Embedding</h4>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Non-linear neighborhood preservation (perplexity=30) across 211 economies.</p>
+                  </div>
+                  <span class="badge" style="font-size: 11px; background: rgba(168, 85, 247, 0.15); color: #c084fc;">Perplexity 30</span>
+                </div>
+                <div id="tsne-2d-container" style="width: 100%; height: 360px; border-radius: var(--radius-sm, 6px); background: #09090f; overflow: hidden;"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Ward Dendrogram -->
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                  <div>
+                    <h4 class="card-title" style="font-size: 15px;">Ward Hierarchical Dendrogram</h4>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Agglomerative tree synthesis (210 linkages) across sovereign simplex vectors.</p>
+                  </div>
+                  <span class="badge" style="font-size: 11px; background: rgba(245, 158, 11, 0.15); color: #fbbf24;">210 Linkages</span>
+                </div>
+                <div id="dendrogram-container" style="width: 100%; height: 360px; border-radius: var(--radius-sm, 6px); background: #09090f; overflow: hidden;"></div>
+              </div>
+
+              <!-- Archetype Radar Comparison -->
+              <div class="card" id="archetype-radar-container">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                  <div>
+                    <h4 class="card-title" style="font-size: 15px;">Superimposed Archetype Radar Profiles</h4>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Centroid proportions across the 5 macroeconomic sectors for all 3 archetypes.</p>
+                  </div>
+                  <span class="badge" style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399;">3 Archetypes</span>
+                </div>
+                <div style="width: 100%; height: 360px; position: relative; display: flex; align-items: center; justify-content: center; background: #09090f; border-radius: var(--radius-sm, 6px); padding: 10px;">
+                  <canvas id="archetype-radar-canvas" style="max-height: 340px;"></canvas>
                 </div>
               </div>
             </div>
@@ -1321,7 +1423,7 @@
                 <div class="prisma-step">
                   <div class="prisma-step-num">03</div>
                   <h4 class="prisma-step-title">Full-Text Eligibility</h4>
-                  <div class="prisma-step-badge">31 Articles Assessed</div>
+                  <div class="prisma-step-badge">35 Articles Assessed</div>
                   <p class="prisma-step-text">
                     In-depth evaluation for handling of compositional data constraints (simplex), distance metrics, and interpretability in policy formulation.
                   </p>
@@ -1330,9 +1432,9 @@
                 <div class="prisma-step">
                   <div class="prisma-step-num">04</div>
                   <h4 class="prisma-step-title">Final Synthesis</h4>
-                  <div class="prisma-step-badge highlight-badge">22 Core Studies Included</div>
+                  <div class="prisma-step-badge highlight-badge">25 Core Studies Included</div>
                   <p class="prisma-step-text">
-                    Rigorous synthesis of 22 foundational peer-reviewed papers spanning Compositional Data Analysis (CoDa), cluster consensus, and Explainable AI.
+                    Rigorous synthesis of 25 foundational peer-reviewed references matching the submitted report, spanning Compositional Data Analysis (CoDa), cluster consensus, and Explainable AI.
                   </p>
                 </div>
               </div>
@@ -1383,18 +1485,6 @@
       </div>
     </main>
 
-  </div>
-
-  <!-- Floating Mascot -->
-  <div id="mascot-container" class="mascot-container" style="pointer-events: none;">
-    <div id="mascot-bubble" class="mascot-bubble hidden" style="display: none;">
-      <h4>👋 Welcome to the Simulator!</h4>
-      <p>I am your AI Policy Assistant. This model discovers global carbon emission archetypes through unsupervised machine learning. Instead of just looking at total emissions, I use sector-wise compositional data to group countries by their structural bottlenecks. Then, I use Explainable AI to translate complex math into actionable climate policy recommendations!</p>
-    </div>
-    <div id="mascot-icon" class="mascot-icon">
-      <!-- CSS 3D Animated Icon (A stylized eco/CO2 sphere) -->
-      <div class="sphere">🌱</div>
-    </div>
   </div>
 
   <!-- Main JavaScript Engine -->

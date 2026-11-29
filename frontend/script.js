@@ -190,6 +190,13 @@ function initializeDashboard() {
   // 4. Render Section 4 (Scoreboard & 2D Cluster Visuals)
   renderScoreboard();
 
+  // 4b. Render Advanced Manifold & Topology Visualizations
+  renderWorldChoropleth();
+  render3DPCA();
+  renderTSNE();
+  renderWardDendrogram();
+  renderArchetypeComparisonRadar();
+
   // 5. Render Section 5 (About Documentation Tabs)
   renderAboutDataProvenance();
   renderAboutArchetypesTab();
@@ -239,6 +246,19 @@ function setupNavigation() {
             if (state.kmeans2DChart) state.kmeans2DChart.resize();
             if (state.dbscan2DChart) state.dbscan2DChart.resize();
             if (state.silhouetteChart) state.silhouetteChart.resize();
+            if (window.Plotly) {
+              ['pca-3d-container', 'tsne-2d-container', 'dendrogram-container'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.data) Plotly.Plots.resize(el);
+              });
+            }
+          }, 60);
+        } else if (targetId === 'section-similar') {
+          setTimeout(() => {
+            if (window.Plotly) {
+              const el = document.getElementById('choropleth-map-container');
+              if (el && el.data) Plotly.Plots.resize(el);
+            }
           }, 60);
         }
       }
@@ -1585,13 +1605,292 @@ function renderAboutMethodologyTab() {
   }
 }
 
-// Mascot Interactive Toggle
-document.addEventListener('DOMContentLoaded', () => {
-  const mascotIcon = document.getElementById('mascot-icon');
-  const mascotBubble = document.getElementById('mascot-bubble');
-  if (mascotIcon && mascotBubble) {
-    mascotIcon.addEventListener('click', () => {
-      mascotBubble.classList.toggle('hidden');
-    });
+// ---------------------------------------------------------------------------
+// Advanced Visualizations: Choropleth, 3D PCA, 2D t-SNE, Dendrogram, Radar
+// ---------------------------------------------------------------------------
+
+function renderWorldChoropleth() {
+  const container = document.getElementById('choropleth-map-container');
+  if (!container || !window.Plotly || !state.countries || state.countries.length === 0) return;
+
+  const locations = [];
+  const zVals = [];
+  const hoverTexts = [];
+
+  state.countries.forEach(c => {
+    if (c.country_code) {
+      locations.push(c.country_code);
+      zVals.push(c.cluster_id);
+      hoverTexts.push(`<b>${c.name}</b> (${c.country_code})<br>Archetype: ${c.archetype_name || ('Cluster ' + c.cluster_id)}<br>Total: ${(c.total_emissions_mt || 0).toLocaleString()} Mt CO₂e`);
+    }
+  });
+
+  const clusterColors = [
+    [0.0, '#059669'],
+    [0.33, '#059669'],
+    [0.33, '#ea580c'],
+    [0.66, '#ea580c'],
+    [0.66, '#6366f1'],
+    [1.0, '#6366f1']
+  ];
+
+  const data = [{
+    type: 'choropleth',
+    locations: locations,
+    z: zVals,
+    text: hoverTexts,
+    hoverinfo: 'text',
+    zmin: 0,
+    zmax: 2,
+    colorscale: clusterColors,
+    autocolorscale: false,
+    showscale: false,
+    marker: {
+      line: {
+        color: 'rgba(255, 255, 255, 0.25)',
+        width: 0.5
+      }
+    }
+  }];
+
+  const layout = {
+    geo: {
+      showframe: false,
+      showcoastlines: true,
+      coastlinecolor: '#334155',
+      projection: { type: 'natural earth' },
+      bgcolor: 'transparent',
+      landcolor: '#1e293b',
+      lakecolor: '#09090f',
+      showcountries: true,
+      countrycolor: '#1e293b'
+    },
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    margin: { l: 0, r: 0, t: 0, b: 0 },
+    height: 460
+  };
+
+  const config = { responsive: true, displayModeBar: false };
+  Plotly.newPlot('choropleth-map-container', data, layout, config);
+}
+
+function render3DPCA() {
+  const container = document.getElementById('pca-3d-container');
+  if (!container || !window.Plotly || !state.pcaData || !state.pcaData.pca_3d) return;
+
+  const points = state.pcaData.pca_3d.points || [];
+  if (points.length === 0) return;
+
+  const clusterColorMap = {
+    0: '#059669',
+    1: '#ea580c',
+    2: '#6366f1'
+  };
+
+  const traces = [0, 1, 2].map(cid => {
+    const clusterPts = points.filter(p => p.cluster_id === cid);
+    const meta = getArchetypeMeta(cid);
+    return {
+      type: 'scatter3d',
+      mode: 'markers',
+      name: meta ? meta.name : `Cluster ${cid}`,
+      x: clusterPts.map(p => p.x),
+      y: clusterPts.map(p => p.y),
+      z: clusterPts.map(p => p.z),
+      text: clusterPts.map(p => `${p.country_name} (${p.country_code})`),
+      hoverinfo: 'text',
+      marker: {
+        size: 4,
+        color: clusterColorMap[cid] || '#94a3b8',
+        opacity: 0.85
+      }
+    };
+  });
+
+  const varRatio = state.pcaData.pca_3d.explained_variance_ratio || [0.678, 0.150, 0.092];
+  const layout = {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    scene: {
+      xaxis: { title: `PC1 (${(varRatio[0] * 100).toFixed(1)}%)`, color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+      yaxis: { title: `PC2 (${(varRatio[1] * 100).toFixed(1)}%)`, color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+      zaxis: { title: `PC3 (${(varRatio[2] * 100).toFixed(1)}%)`, color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+      bgcolor: 'transparent'
+    },
+    legend: {
+      font: { color: '#e4e4e7', size: 10 },
+      orientation: 'h',
+      x: 0,
+      y: 1.1
+    },
+    margin: { l: 0, r: 0, t: 10, b: 0 }
+  };
+
+  const config = { responsive: true, displayModeBar: false };
+  Plotly.newPlot('pca-3d-container', traces, layout, config);
+}
+
+function renderTSNE() {
+  const container = document.getElementById('tsne-2d-container');
+  if (!container || !window.Plotly || !state.tsneData || !state.tsneData.points) return;
+
+  const points = state.tsneData.points || [];
+  if (points.length === 0) return;
+
+  const clusterColorMap = {
+    0: '#059669',
+    1: '#ea580c',
+    2: '#6366f1'
+  };
+
+  const traces = [0, 1, 2].map(cid => {
+    const clusterPts = points.filter(p => p.cluster_id === cid);
+    const meta = getArchetypeMeta(cid);
+    return {
+      type: 'scatter',
+      mode: 'markers',
+      name: meta ? meta.name : `Cluster ${cid}`,
+      x: clusterPts.map(p => p.x),
+      y: clusterPts.map(p => p.y),
+      text: clusterPts.map(p => `${p.country_name} (${p.country_code})`),
+      hoverinfo: 'text',
+      marker: {
+        size: 7,
+        color: clusterColorMap[cid] || '#94a3b8',
+        opacity: 0.85
+      }
+    };
+  });
+
+  const layout = {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    xaxis: { title: 't-SNE Dimension 1', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+    yaxis: { title: 't-SNE Dimension 2', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+    legend: {
+      font: { color: '#e4e4e7', size: 10 },
+      orientation: 'h',
+      x: 0,
+      y: 1.15
+    },
+    margin: { l: 40, r: 20, t: 20, b: 40 }
+  };
+
+  const config = { responsive: true, displayModeBar: false };
+  Plotly.newPlot('tsne-2d-container', traces, layout, config);
+}
+
+function renderWardDendrogram() {
+  const container = document.getElementById('dendrogram-container');
+  if (!container || !window.Plotly || !state.dendrogramData || !state.dendrogramData.icoord) return;
+
+  const icoord = state.dendrogramData.icoord || [];
+  const dcoord = state.dendrogramData.dcoord || [];
+  if (icoord.length === 0) return;
+
+  const xLines = [];
+  const yLines = [];
+
+  for (let i = 0; i < icoord.length; i++) {
+    xLines.push(...icoord[i], null);
+    yLines.push(...dcoord[i], null);
   }
-});
+
+  const trace = {
+    type: 'scatter',
+    mode: 'lines',
+    x: xLines,
+    y: yLines,
+    line: {
+      color: '#38bdf8',
+      width: 1.2
+    },
+    hoverinfo: 'none',
+    showlegend: false
+  };
+
+  const layout = {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    xaxis: { title: 'Sovereign Observation Leaf Ordering', color: '#94a3b8', showticklabels: false, gridcolor: 'transparent' },
+    yaxis: { title: 'Ward Cophenetic Distance', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.06)' },
+    margin: { l: 45, r: 20, t: 20, b: 40 }
+  };
+
+  const config = { responsive: true, displayModeBar: false };
+  Plotly.newPlot('dendrogram-container', [trace], layout, config);
+}
+
+let archetypeRadarChartInstance = null;
+function renderArchetypeComparisonRadar() {
+  const canvas = document.getElementById('archetype-radar-canvas');
+  if (!canvas || !window.Chart || !state.archetypesData) return;
+
+  if (archetypeRadarChartInstance) {
+    archetypeRadarChartInstance.destroy();
+  }
+
+  const sectors = ['Energy', 'Industry', 'Transport', 'Agriculture', 'Buildings'];
+  const clusterConfigs = [
+    { cid: 0, label: 'Cluster 0: Agriculture-Dominant', color: '#059669', bg: 'rgba(5, 150, 105, 0.2)' },
+    { cid: 1, label: 'Cluster 1: Energy & Transport', color: '#ea580c', bg: 'rgba(234, 88, 12, 0.2)' },
+    { cid: 2, label: 'Cluster 2: Diversified Balanced', color: '#6366f1', bg: 'rgba(99, 102, 241, 0.2)' }
+  ];
+
+  const datasets = clusterConfigs.map(cfg => {
+    const arch = state.archetypesData[String(cfg.cid)] || {};
+    const props = arch.centroid_proportions || {};
+    const values = sectors.map(s => Math.round((props[s] || 0) * 100));
+    return {
+      label: cfg.label,
+      data: values,
+      borderColor: cfg.color,
+      backgroundColor: cfg.bg,
+      borderWidth: 2,
+      pointBackgroundColor: cfg.color,
+      pointRadius: 3
+    };
+  });
+
+  const ctx = canvas.getContext('2d');
+  archetypeRadarChartInstance = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: sectors,
+      datasets: datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 70,
+          ticks: {
+            stepSize: 15,
+            color: '#a1a1aa',
+            backdropColor: 'transparent',
+            font: { size: 9 }
+          },
+          grid: { color: 'rgba(255, 255, 255, 0.08)' },
+          angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
+          pointLabels: {
+            color: '#e4e4e7',
+            font: { size: 11, weight: '600' }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#e4e4e7',
+            boxWidth: 12,
+            font: { size: 10 }
+          }
+        }
+      }
+    }
+  });
+}
