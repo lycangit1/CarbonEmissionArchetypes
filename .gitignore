@@ -6,3 +6,4 @@ prd*.md
 __pycache__/
 create_compositions.py
 patch_ignore.py
+scratch/

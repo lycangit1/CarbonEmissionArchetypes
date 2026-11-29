@@ -1,0 +1,15 @@
+{
+    "workbook_filename": "EDGAR_AR5_GHG_1970_2024.xlsx",
+    "content_description": "Emissions by country and main source category",
+    "compound": "GWP_100_AR5_GHG",
+    "gwp_metric": "IPCC AR5 GWP-100",
+    "units": "Gg",
+    "start_year": 1970,
+    "end_year": 2024,
+    "data_source_url": "https://edgar.jrc.ec.europa.eu/dataset_ghg2025",
+    "unique_substances_in_workbook": [
+        "GWP_100_AR5_GHG"
+    ],
+    "co2_only_subset_supported": false,
+    "co2_sensitivity_note": "The workbook 'EDGAR_AR5_GHG_1970_2024.xlsx' provides exclusively GWP_100_AR5_GHG (aggregate greenhouse gas emissions expressed in Gigagrams CO2-equivalent, weighted by IPCC AR5 GWP-100). No separate substance-specific column (e.g. fossil CO2 only vs CH4/N2O) is present in this distribution. Therefore, a standalone CO2-only subset cannot be isolated from this specific workbook without external gas breakdowns."
+}

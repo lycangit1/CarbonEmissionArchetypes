@@ -3157,13 +3157,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .archetypes-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
   .archetypes-catalog-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -3781,4 +3781,98 @@ input[type="range"]::-webkit-slider-thumb:hover {
     color: var(--text-muted, #9e9ea8);
     line-height: 1.5;
 }
+
+/* ==========================================================================
+   Dynamic 3-Archetype & Provenance Additions
+   ========================================================================== */
+.badge-agri {
+  color: #059669 !important;
+  background: rgba(5, 150, 105, 0.15) !important;
+  border: 1px solid rgba(5, 150, 105, 0.35) !important;
+}
+
+.badge-energy {
+  color: #ea580c !important;
+  background: rgba(234, 88, 12, 0.15) !important;
+  border: 1px solid rgba(234, 88, 12, 0.35) !important;
+}
+
+.badge-diversified {
+  color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.15) !important;
+  border: 1px solid rgba(99, 102, 241, 0.35) !important;
+}
+
+.equiv-alert-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm, 6px);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.equiv-alert-banner.hidden {
+  display: none !important;
+}
+
+.excluded-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm, 6px);
+  margin-top: 14px;
+}
+
+.excluded-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.excluded-table th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main, #e4e4e7);
+  padding: 10px 14px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.excluded-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-muted, #a1a1aa);
+}
+
+.excluded-table tr:last-child td {
+  border-bottom: none;
+}
+
+.excluded-table td code {
+  color: var(--accent-cyan, #06b6d4);
+  background: rgba(6, 182, 212, 0.08);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.prov-notice-banner {
+  padding: 14px 18px;
+  border-radius: var(--radius-md, 8px);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
 

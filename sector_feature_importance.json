@@ -1,0 +1,104 @@
+{
+    "global_feature_importance": {
+        "Energy": {
+            "mean_importance": 0.0529,
+            "std_importance": 0.0041
+        },
+        "Industry": {
+            "mean_importance": 0.0,
+            "std_importance": 0.0
+        },
+        "Transport": {
+            "mean_importance": 0.0,
+            "std_importance": 0.0
+        },
+        "Agriculture": {
+            "mean_importance": 0.061,
+            "std_importance": 0.0067
+        },
+        "Buildings": {
+            "mean_importance": 0.0773,
+            "std_importance": 0.0079
+        }
+    },
+    "per_archetype_feature_importance": {
+        "0": {
+            "cluster_id": 0,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0562,
+                    "std_importance": 0.0024
+                },
+                "Industry": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Agriculture": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Buildings": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                }
+            }
+        },
+        "1": {
+            "cluster_id": 1,
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Industry": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Agriculture": {
+                    "mean_importance": 0.0773,
+                    "std_importance": 0.0079
+                },
+                "Buildings": {
+                    "mean_importance": 0.0539,
+                    "std_importance": 0.0059
+                }
+            }
+        },
+        "2": {
+            "cluster_id": 2,
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0439,
+                    "std_importance": 0.0042
+                },
+                "Industry": {
+                    "mean_importance": 0.0062,
+                    "std_importance": 0.0022
+                },
+                "Transport": {
+                    "mean_importance": 0.0044,
+                    "std_importance": 0.0012
+                },
+                "Agriculture": {
+                    "mean_importance": 0.039,
+                    "std_importance": 0.0044
+                },
+                "Buildings": {
+                    "mean_importance": 0.0848,
+                    "std_importance": 0.008
+                }
+            }
+        }
+    }
+}

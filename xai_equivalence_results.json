@@ -1,5 +1,15 @@
 {
-    "surrogate_tree_accuracy": 0.9822222222222222,
+    "surrogate_tree_metrics": {
+        "max_depth": 3,
+        "train_accuracy": 99.53,
+        "cv_5fold_mean_accuracy": 97.14,
+        "cv_5fold_std": 1.78
+    },
+    "archetype_names": {
+        "0": "Agriculture-Dominant Economies",
+        "1": "Energy & Transport-Intensive Economies",
+        "2": "Diversified Balanced Economies (Buildings-Leaning)"
+    },
     "features": [
         "Energy",
         "Industry",
@@ -7,184 +17,284 @@
         "Agriculture",
         "Buildings"
     ],
-    "archetype_names": {
-        "0": "Energy-Dominant Economies",
-        "1": "Agriculture-Dominant Economies",
-        "2": "Industry-Dominant Micro-Economies",
-        "-1": "Outlier / Specialized Transit Economies"
-    },
-    "cluster_centroids": {
-        "-1": {
-            "cluster_id": -1,
-            "archetype_name": "Outlier / Specialized Transit Economies",
-            "country_count": 17,
-            "dominant_sector": "Transport",
-            "mean_proportions": {
-                "Energy": 0.1784,
-                "Industry": 0.1222,
-                "Transport": 0.396,
-                "Agriculture": 0.2298,
-                "Buildings": 0.0736
-            }
+    "global_feature_importance": {
+        "Energy": {
+            "mean_importance": 0.0529,
+            "std_importance": 0.0041
         },
+        "Industry": {
+            "mean_importance": 0.0,
+            "std_importance": 0.0
+        },
+        "Transport": {
+            "mean_importance": 0.0,
+            "std_importance": 0.0
+        },
+        "Agriculture": {
+            "mean_importance": 0.061,
+            "std_importance": 0.0067
+        },
+        "Buildings": {
+            "mean_importance": 0.0773,
+            "std_importance": 0.0079
+        }
+    },
+    "per_archetype_feature_importance": {
         "0": {
             "cluster_id": 0,
-            "archetype_name": "Energy-Dominant Economies",
-            "country_count": 196,
-            "dominant_sector": "Energy",
-            "mean_proportions": {
-                "Energy": 0.3081,
-                "Industry": 0.155,
-                "Transport": 0.2075,
-                "Agriculture": 0.2416,
-                "Buildings": 0.0878
+            "archetype_name": "Agriculture-Dominant Economies",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0562,
+                    "std_importance": 0.0024
+                },
+                "Industry": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Agriculture": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Buildings": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                }
             }
         },
         "1": {
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "country_count": 7,
-            "dominant_sector": "Agriculture",
-            "mean_proportions": {
-                "Energy": 0.0,
-                "Industry": 0.0614,
-                "Transport": 0.0,
-                "Agriculture": 0.9386,
-                "Buildings": 0.0
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Industry": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Agriculture": {
+                    "mean_importance": 0.0773,
+                    "std_importance": 0.0079
+                },
+                "Buildings": {
+                    "mean_importance": 0.0539,
+                    "std_importance": 0.0059
+                }
             }
         },
         "2": {
             "cluster_id": 2,
-            "archetype_name": "Industry-Dominant Micro-Economies",
-            "country_count": 5,
-            "dominant_sector": "Industry",
-            "mean_proportions": {
-                "Energy": 0.0,
-                "Industry": 1.0,
-                "Transport": 0.0,
-                "Agriculture": 0.0,
-                "Buildings": 0.0
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+            "sector_importances": {
+                "Energy": {
+                    "mean_importance": 0.0439,
+                    "std_importance": 0.0042
+                },
+                "Industry": {
+                    "mean_importance": 0.0062,
+                    "std_importance": 0.0022
+                },
+                "Transport": {
+                    "mean_importance": 0.0044,
+                    "std_importance": 0.0012
+                },
+                "Agriculture": {
+                    "mean_importance": 0.039,
+                    "std_importance": 0.0044
+                },
+                "Buildings": {
+                    "mean_importance": 0.0848,
+                    "std_importance": 0.008
+                }
             }
         }
     },
     "xai_rules": [
         {
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "sample_count": 9,
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "sample_count": 10,
+            "purity_percentage": 100.0,
             "conditions": [
-                "Energy <= 2.1%",
-                "Industry <= 75.0%",
-                "Buildings <= 0.0%"
+                "Agriculture <= 0.90%",
+                "Buildings <= 3.44%"
             ],
-            "rule_text": "IF Energy <= 2.1% AND Industry <= 75.0% AND Buildings <= 0.0% THEN Classify as Agriculture-Dominant Economies (Cluster 1)"
+            "rule_text": "IF Agriculture <= 0.90% AND Buildings <= 3.44% THEN Classify as 'Energy & Transport-Intensive Economies' (Cluster 1, purity=100.0%)"
         },
         {
-            "cluster_id": -1,
-            "archetype_name": "Outlier / Specialized Transit Economies",
-            "sample_count": 6,
+            "cluster_id": 1,
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "sample_count": 3,
+            "purity_percentage": 100.0,
             "conditions": [
-                "Energy <= 2.1%",
-                "Industry <= 75.0%",
-                "Buildings > 0.0%"
+                "Agriculture <= 0.90%",
+                "Buildings > 3.44%",
+                "Agriculture <= 0.04%"
             ],
-            "rule_text": "IF Energy <= 2.1% AND Industry <= 75.0% AND Buildings > 0.0% THEN Classify as Outlier / Specialized Transit Economies (Cluster -1)"
+            "rule_text": "IF Agriculture <= 0.90% AND Buildings > 3.44% AND Agriculture <= 0.04% THEN Classify as 'Energy & Transport-Intensive Economies' (Cluster 1, purity=100.0%)"
         },
         {
             "cluster_id": 2,
-            "archetype_name": "Industry-Dominant Micro-Economies",
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
             "sample_count": 5,
+            "purity_percentage": 100.0,
             "conditions": [
-                "Energy <= 2.1%",
-                "Industry > 75.0%"
+                "Agriculture <= 0.90%",
+                "Buildings > 3.44%",
+                "Agriculture > 0.04%"
             ],
-            "rule_text": "IF Energy <= 2.1% AND Industry > 75.0% THEN Classify as Industry-Dominant Micro-Economies (Cluster 2)"
-        },
-        {
-            "cluster_id": -1,
-            "archetype_name": "Outlier / Specialized Transit Economies",
-            "sample_count": 6,
-            "conditions": [
-                "Energy > 2.1%",
-                "Agriculture <= 0.0%"
-            ],
-            "rule_text": "IF Energy > 2.1% AND Agriculture <= 0.0% THEN Classify as Outlier / Specialized Transit Economies (Cluster -1)"
-        },
-        {
-            "cluster_id": -1,
-            "archetype_name": "Outlier / Specialized Transit Economies",
-            "sample_count": 1,
-            "conditions": [
-                "Energy > 2.1%",
-                "Agriculture > 0.0%",
-                "Buildings <= 0.1%"
-            ],
-            "rule_text": "IF Energy > 2.1% AND Agriculture > 0.0% AND Buildings <= 0.1% THEN Classify as Outlier / Specialized Transit Economies (Cluster -1)"
+            "rule_text": "IF Agriculture <= 0.90% AND Buildings > 3.44% AND Agriculture > 0.04% THEN Classify as 'Diversified Balanced Economies (Buildings-Leaning)' (Cluster 2, purity=100.0%)"
         },
         {
             "cluster_id": 0,
-            "archetype_name": "Energy-Dominant Economies",
-            "sample_count": 198,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "sample_count": 6,
+            "purity_percentage": 100.0,
             "conditions": [
-                "Energy > 2.1%",
-                "Agriculture > 0.0%",
-                "Buildings > 0.1%"
+                "Agriculture > 0.90%",
+                "Energy <= 1.34%"
             ],
-            "rule_text": "IF Energy > 2.1% AND Agriculture > 0.0% AND Buildings > 0.1% THEN Classify as Energy-Dominant Economies (Cluster 0)"
+            "rule_text": "IF Agriculture > 0.90% AND Energy <= 1.34% THEN Classify as 'Agriculture-Dominant Economies' (Cluster 0, purity=100.0%)"
+        },
+        {
+            "cluster_id": 1,
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "sample_count": 2,
+            "purity_percentage": 50.0,
+            "conditions": [
+                "Agriculture > 0.90%",
+                "Energy > 1.34%",
+                "Buildings <= 0.79%"
+            ],
+            "rule_text": "IF Agriculture > 0.90% AND Energy > 1.34% AND Buildings <= 0.79% THEN Classify as 'Energy & Transport-Intensive Economies' (Cluster 1, purity=50.0%)"
+        },
+        {
+            "cluster_id": 2,
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+            "sample_count": 185,
+            "purity_percentage": 100.0,
+            "conditions": [
+                "Agriculture > 0.90%",
+                "Energy > 1.34%",
+                "Buildings > 0.79%"
+            ],
+            "rule_text": "IF Agriculture > 0.90% AND Energy > 1.34% AND Buildings > 0.79% THEN Classify as 'Diversified Balanced Economies (Buildings-Leaning)' (Cluster 2, purity=100.0%)"
         }
     ],
     "equivalence_calculations": [
         {
             "country_code": "USA",
             "country_name": "United States",
-            "cluster_id": 0,
-            "archetype_name": "Energy-Dominant Economies",
+            "cluster_id": 2,
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 5713946.95,
             "dominant_sector": "Energy",
-            "dominant_sector_baseline_emissions_Gg": 2207017.42,
             "dominant_sector_share_pct": 38.63,
+            "dominant_sector_baseline_emissions_Gg": 2207017.42,
             "delta_e_target_Gg": 285697.35,
             "sector_activity_cut_pct": 12.94
         },
         {
-            "country_code": "ASM",
-            "country_name": "American Samoa",
+            "country_code": "ARE",
+            "country_name": "United Arab Emirates",
             "cluster_id": 1,
+            "archetype_name": "Energy & Transport-Intensive Economies",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 245958.55,
+            "dominant_sector": "Industry",
+            "dominant_sector_share_pct": 46.03,
+            "dominant_sector_baseline_emissions_Gg": 113213.05,
+            "delta_e_target_Gg": 12297.93,
+            "sector_activity_cut_pct": 10.86
+        },
+        {
+            "country_code": "CRI",
+            "country_name": "Costa Rica",
+            "cluster_id": 0,
             "archetype_name": "Agriculture-Dominant Economies",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 5.4,
+            "country_total_emissions_Gg": 14669.49,
+            "dominant_sector": "Transport",
+            "dominant_sector_share_pct": 41.67,
+            "dominant_sector_baseline_emissions_Gg": 6112.09,
+            "delta_e_target_Gg": 733.47,
+            "sector_activity_cut_pct": 12.0
+        },
+        {
+            "country_code": "NPL",
+            "country_name": "Nepal",
+            "cluster_id": 0,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 39323.74,
             "dominant_sector": "Agriculture",
-            "dominant_sector_baseline_emissions_Gg": 5.01,
-            "dominant_sector_share_pct": 92.92,
-            "delta_e_target_Gg": 0.27,
-            "sector_activity_cut_pct": 5.38
+            "dominant_sector_share_pct": 50.63,
+            "dominant_sector_baseline_emissions_Gg": 19909.61,
+            "delta_e_target_Gg": 1966.19,
+            "sector_activity_cut_pct": 9.88
         },
         {
-            "country_code": "SGP",
-            "country_name": "Singapore",
-            "cluster_id": -1,
-            "archetype_name": "Outlier / Specialized Transit Economies",
+            "country_code": "BHR",
+            "country_name": "Bahrain",
+            "cluster_id": 1,
+            "archetype_name": "Energy & Transport-Intensive Economies",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 68199.97,
-            "dominant_sector": "Industry",
-            "dominant_sector_baseline_emissions_Gg": 34377.37,
-            "dominant_sector_share_pct": 50.41,
-            "delta_e_target_Gg": 3410.0,
-            "sector_activity_cut_pct": 9.92
+            "country_total_emissions_Gg": 63753.48,
+            "dominant_sector": "Energy",
+            "dominant_sector_share_pct": 80.19,
+            "dominant_sector_baseline_emissions_Gg": 51123.24,
+            "delta_e_target_Gg": 3187.67,
+            "sector_activity_cut_pct": 6.24
         },
         {
-            "country_code": "MHL",
-            "country_name": "Marshall Islands",
+            "country_code": "IND",
+            "country_name": "India",
             "cluster_id": 2,
-            "archetype_name": "Industry-Dominant Micro-Economies",
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 0.36,
+            "country_total_emissions_Gg": 4022713.42,
+            "dominant_sector": "Energy",
+            "dominant_sector_share_pct": 41.08,
+            "dominant_sector_baseline_emissions_Gg": 1652523.17,
+            "delta_e_target_Gg": 201135.67,
+            "sector_activity_cut_pct": 12.17
+        },
+        {
+            "country_code": "DEU",
+            "country_name": "Germany",
+            "cluster_id": 2,
+            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 674295.33,
+            "dominant_sector": "Energy",
+            "dominant_sector_share_pct": 33.83,
+            "dominant_sector_baseline_emissions_Gg": 228107.11,
+            "delta_e_target_Gg": 33714.77,
+            "sector_activity_cut_pct": 14.78
+        },
+        {
+            "country_code": "ISL",
+            "country_name": "Iceland",
+            "cluster_id": 0,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 4019.41,
             "dominant_sector": "Industry",
-            "dominant_sector_baseline_emissions_Gg": 0.36,
-            "dominant_sector_share_pct": 100.0,
-            "delta_e_target_Gg": 0.02,
-            "sector_activity_cut_pct": 5.0
+            "dominant_sector_share_pct": 50.04,
+            "dominant_sector_baseline_emissions_Gg": 2011.23,
+            "delta_e_target_Gg": 200.97,
+            "sector_activity_cut_pct": 9.99
         }
     ]
 }

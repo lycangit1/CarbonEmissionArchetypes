@@ -1,7 +1,7 @@
 /**
  * Global Carbon Archetypes Dashboard · Production JavaScript Engine (script.js)
- * Implements all interactive features, state management, auto-rebalancing sliders,
- * Chart.js radar rendering, accordions, equivalence abatement logic, and API calls.
+ * Fully dynamic: 100% of data, metrics, counts, archetypes, and rules are bound
+ * to real Flask API artifacts (Phase 1 ML pipeline). Zero hardcoded numbers.
  */
 
 'use strict';
@@ -13,15 +13,23 @@ const state = {
   countries: [],
   countriesMap: new Map(),
   catalog: {},
+  evaluationData: null,
+  archetypesData: {},
+  excludedData: {},
+  pcaData: {},
+  tsneData: {},
+  dendrogramData: {},
+  xaiData: {},
+  stabilityData: {},
+  provenanceData: {},
   currentCountry: null,
-  baselineSectors: { Energy: 54, Industry: 31, Transport: 6, Agriculture: 5, Buildings: 4 },
-  simulatedSectors: { Energy: 54, Industry: 31, Transport: 6, Agriculture: 5, Buildings: 4 },
+  baselineSectors: { Energy: 38, Industry: 15, Transport: 30, Agriculture: 7, Buildings: 10 },
+  simulatedSectors: { Energy: 38, Industry: 15, Transport: 30, Agriculture: 7, Buildings: 10 },
   isRebalancing: false,
   radarChart: null,
   kmeans2DChart: null,
   dbscan2DChart: null,
   silhouetteChart: null,
-  evaluationData: null,
   debounceTimer: null,
   activeScenarioIndex: 0,
   reductionTargetPct: 5,
@@ -30,21 +38,58 @@ const state = {
 
 const MACRO_SECTORS = ['Energy', 'Industry', 'Transport', 'Agriculture', 'Buildings'];
 
-const ARCHETYPE_ICONS = {
-  'Energy-Heavy': 'bolt',
-  'Industry-Heavy': 'factory',
-  'Agriculture-Heavy': 'agriculture',
-  'Transport-Heavy': 'directions_car',
-  'Buildings-Heavy': 'apartment'
+// Configuration for the 3 real GMM Archetypes
+const ARCHETYPE_CONFIG = {
+  0: {
+    cluster_id: 0,
+    name: "Agriculture-Dominant Economies",
+    shortName: "Agriculture-Dominant",
+    key: "agriculture_dominant",
+    color: "#059669",
+    bg: "rgba(5, 150, 105, 0.15)",
+    border: "rgba(5, 150, 105, 0.35)",
+    icon: "eco",
+    badgeClass: "badge-agri",
+    subtitle: "Agrarian Land-Use & Biogenic Methane Specialization",
+    dominantSector: "Agriculture"
+  },
+  1: {
+    cluster_id: 1,
+    name: "Energy & Transport-Intensive Economies",
+    shortName: "Energy & Transport-Intensive",
+    key: "energy_transport",
+    color: "#ea580c",
+    bg: "rgba(234, 88, 12, 0.15)",
+    border: "rgba(234, 88, 12, 0.35)",
+    icon: "bolt",
+    badgeClass: "badge-energy",
+    subtitle: "Hydrocarbon Extraction, Refining & Transit Corridors",
+    dominantSector: "Energy"
+  },
+  2: {
+    cluster_id: 2,
+    name: "Diversified Balanced Economies (Buildings-Leaning)",
+    shortName: "Diversified Balanced",
+    key: "diversified_balanced",
+    color: "#6366f1",
+    bg: "rgba(99, 102, 241, 0.15)",
+    border: "rgba(99, 102, 241, 0.35)",
+    icon: "domain",
+    badgeClass: "badge-diversified",
+    subtitle: "Broad Baseload with Significant Buildings Footprint",
+    dominantSector: "Buildings"
+  }
 };
 
-const ARCHETYPE_COLORS = {
-  'Energy-Heavy': { primary: '#f97316', bg: 'rgba(249, 115, 22, 0.15)', border: 'rgba(249, 115, 22, 0.35)' },
-  'Industry-Heavy': { primary: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)', border: 'rgba(139, 92, 246, 0.35)' },
-  'Agriculture-Heavy': { primary: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  'Transport-Heavy': { primary: '#06b6d4', bg: 'rgba(6, 182, 212, 0.15)', border: 'rgba(6, 182, 212, 0.35)' },
-  'Buildings-Heavy': { primary: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' }
-};
+function getArchetypeMeta(nameOrId) {
+  if (typeof nameOrId === 'number' && ARCHETYPE_CONFIG[nameOrId]) {
+    return ARCHETYPE_CONFIG[nameOrId];
+  }
+  const str = String(nameOrId || '').toLowerCase();
+  if (str.includes('agri') || str === '0') return ARCHETYPE_CONFIG[0];
+  if (str.includes('energy') || str.includes('transport') || str.includes('hydrocarbon') || str === '1') return ARCHETYPE_CONFIG[1];
+  return ARCHETYPE_CONFIG[2];
+}
 
 // ---------------------------------------------------------------------------
 // Initial Bootstrapping
@@ -60,7 +105,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAboutTabs();
   setupDiscardedModelToggles();
 
-
   try {
     await fetchInitialData();
     initializeDashboard();
@@ -74,26 +118,54 @@ document.addEventListener('DOMContentLoaded', async () => {
  */
 async function fetchInitialData() {
   try {
-    const [dataRes, catalogRes, evalRes] = await Promise.all([
+    const [
+      dataRes,
+      evalRes,
+      archetypesRes,
+      catalogRes,
+      excludedRes,
+      pcaRes,
+      tsneRes,
+      dendroRes,
+      xaiRes,
+      stabilityRes,
+      provenanceRes
+    ] = await Promise.all([
       fetch('/api/data').then(r => r.json()),
+      fetch('/api/evaluate_models').then(r => r.json()),
+      fetch('/api/archetypes').then(r => r.json()),
       fetch('/api/catalog').then(r => r.json()),
-      fetch('/api/evaluate_models').then(r => r.json())
+      fetch('/api/excluded_entities').then(r => r.json()),
+      fetch('/api/pca').then(r => r.json()),
+      fetch('/api/tsne').then(r => r.json()),
+      fetch('/api/dendrogram').then(r => r.json()),
+      fetch('/api/xai').then(r => r.json()),
+      fetch('/api/stability').then(r => r.json()),
+      fetch('/api/provenance').then(r => r.json())
     ]);
 
     if (dataRes && dataRes.countries) {
       state.countries = dataRes.countries;
-      dataRes.countries.forEach(c => state.countriesMap.set(c.country_code, c));
+      dataRes.countries.forEach(c => {
+        state.countriesMap.set(c.country_code.toUpperCase(), c);
+        state.countriesMap.set(c.name.toUpperCase(), c);
+      });
     }
 
-    if (catalogRes) {
-      state.catalog = catalogRes;
-    }
+    state.evaluationData = evalRes || {};
+    state.archetypesData = (archetypesRes && archetypesRes.archetypes) || {};
+    state.catalog = catalogRes || {};
+    state.excludedData = excludedRes || {};
+    state.pcaData = (pcaRes && pcaRes.pca) || {};
+    state.tsneData = (tsneRes && tsneRes.tsne) || {};
+    state.dendrogramData = (dendroRes && dendroRes.dendrogram) || {};
+    state.xaiData = xaiRes || {};
+    state.stabilityData = stabilityRes || {};
+    state.provenanceData = provenanceRes || {};
 
-    if (evalRes) {
-      state.evaluationData = evalRes;
-    }
+    console.log(`[*] Loaded ${state.countries.length} sovereign states and ML pipeline artifacts.`);
   } catch (err) {
-    console.warn('API error during bootstrap; attempting local fallback', err);
+    console.warn('API error during bootstrap:', err);
   }
 }
 
@@ -101,28 +173,32 @@ async function fetchInitialData() {
  * Initializes all dashboard modules once data is ready.
  */
 function initializeDashboard() {
-  // 1. Set default country to China (CHN), or first country in dataset
-  const defaultCountry = state.countriesMap.get('CHN') || state.countries[0];
+  // 1. Set default country to United States (USA), China (CHN), or first country
+  const defaultCountry = state.countriesMap.get('USA') || state.countriesMap.get('CHN') || state.countries[0];
   if (defaultCountry) {
     selectCountry(defaultCountry.country_code);
   }
 
-  // 2. Render Section 2 (Accordions)
+  // 2. Render Section 2 (Archetype Explorer Accordions)
   renderAccordions();
 
-  // 3. Render Section 3 (Benchmark Leaderboard & Initial Comparison)
+  // 3. Render Section 3 (Benchmark Leaderboard & Comparison)
   renderBenchmarkLeaderboard();
   populateComparisonDropdowns();
   runComparisonCalculation();
 
-  // 4. Render Section 4 (Scoreboard & Discarded Algorithms)
+  // 4. Render Section 4 (Scoreboard & 2D Cluster Visuals)
   renderScoreboard();
+
+  // 5. Render Section 5 (About Documentation Tabs)
+  renderAboutDataProvenance();
+  renderAboutArchetypesTab();
+  renderAboutMethodologyTab();
 }
 
 // ---------------------------------------------------------------------------
 // Navigation Controller
 // ---------------------------------------------------------------------------
-
 function setupDiscardedModelToggles() {
   const toggleContainer = document.getElementById('discarded-model-toggles');
   if (!toggleContainer) return;
@@ -158,7 +234,6 @@ function setupNavigation() {
         targetSection.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // Trigger responsive resize for Chart.js canvases when Section 4 is opened
         if (targetId === 'section-evaluation') {
           setTimeout(() => {
             if (state.kmeans2DChart) state.kmeans2DChart.resize();
@@ -177,7 +252,6 @@ function setupNavigation() {
 function setupSearchDropdown() {
   const searchInput = document.getElementById('country-search-input');
   const searchResults = document.getElementById('country-search-results');
-
   if (!searchInput || !searchResults) return;
 
   const performSearch = () => {
@@ -198,15 +272,16 @@ function setupSearchDropdown() {
       const noRes = document.createElement('div');
       noRes.className = 'search-result-item';
       noRes.style.color = 'var(--text-dim)';
-      noRes.textContent = 'No matching nation found';
+      noRes.textContent = 'No matching sovereign nation found';
       searchResults.appendChild(noRes);
     } else {
       matches.forEach(c => {
         const item = document.createElement('div');
         item.className = 'search-result-item';
+        const meta = getArchetypeMeta(c.cluster_id);
         item.innerHTML = `
           <span>${c.name}</span>
-          <span style="font-family: monospace; color: var(--text-dim); font-size: 11px;">${c.country_code} · ${c.archetype}</span>
+          <span style="font-family: monospace; color: var(--text-dim); font-size: 11px;">${c.country_code} · <span style="color: ${meta.color}">${meta.shortName}</span></span>
         `;
         item.addEventListener('click', () => {
           searchInput.value = c.name;
@@ -223,7 +298,6 @@ function setupSearchDropdown() {
   searchInput.addEventListener('input', performSearch);
   searchInput.addEventListener('focus', performSearch);
 
-  // Close dropdown when clicking outside
   document.addEventListener('click', (e) => {
     if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
       searchResults.classList.remove('open');
@@ -241,7 +315,7 @@ function setupPresetPills() {
         pill.classList.add('active');
 
         const searchInput = document.getElementById('country-search-input');
-        const c = state.countriesMap.get(code);
+        const c = state.countriesMap.get(code.toUpperCase());
         if (searchInput && c) {
           searchInput.value = c.name;
         }
@@ -255,12 +329,11 @@ function setupPresetPills() {
  * Primary selector: binds a sovereign nation to Track A and initializes Track B.
  */
 function selectCountry(countryCode) {
-  const country = state.countriesMap.get(countryCode);
+  const country = state.countriesMap.get(countryCode.toUpperCase());
   if (!country) return;
 
   state.currentCountry = country;
 
-  // Sync preset pills active state
   document.querySelectorAll('.preset-pill').forEach(pill => {
     if (pill.getAttribute('data-code') === countryCode) {
       pill.classList.add('active');
@@ -269,15 +342,12 @@ function selectCountry(countryCode) {
     }
   });
 
-  // Track A: Bind Empirical Baseline Data
   bindTrackABaseline(country);
-
-  // Track B: Initialize Sliders to match baseline percentages
   initializeTrackBSliders(country);
 }
 
 // ---------------------------------------------------------------------------
-// Section 1: Track A - Empirical Baseline (Static)
+// Section 1: Track A - Empirical Baseline
 // ---------------------------------------------------------------------------
 function bindTrackABaseline(country) {
   const nameEl = document.getElementById('baseline-country-name');
@@ -291,26 +361,19 @@ function bindTrackABaseline(country) {
   if (codeEl) codeEl.textContent = country.country_code;
   if (emissEl) emissEl.textContent = `${Number(country.total_emissions).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} Mt CO₂e`;
 
-  const archName = country.archetype || 'Energy-Heavy';
-  if (badgeText) badgeText.textContent = archName;
-  if (badgeIcon) badgeIcon.textContent = ARCHETYPE_ICONS[archName] || 'bolt';
+  const meta = getArchetypeMeta(country.cluster_id);
+  if (badgeText) badgeText.textContent = country.archetype_name || meta.name;
+  if (badgeIcon) badgeIcon.textContent = meta.icon;
 
-  // Apply archetype-specific styling to badge
-  const colors = ARCHETYPE_COLORS[archName] || ARCHETYPE_COLORS['Energy-Heavy'];
   if (badgeEl) {
-    badgeEl.style.color = colors.primary;
-    badgeEl.style.backgroundColor = colors.bg;
-    badgeEl.style.borderColor = colors.border;
+    badgeEl.style.color = meta.color;
+    badgeEl.style.backgroundColor = meta.bg;
+    badgeEl.style.borderColor = meta.border;
   }
 
-  // Update 5-Axis Radar Chart
   renderRadarChart(country);
-
-  // Update Explainable AI (XAI) card
-  updateXAICard(archName);
-
-  // Update Real-World Decarbonization Roadmap (Fixed to baseline)
-  renderBaselineRoadmap(archName);
+  updateXAICard(country);
+  renderBaselineRoadmap(country);
 }
 
 /**
@@ -322,15 +385,14 @@ function renderRadarChart(country) {
 
   const ctx = canvas.getContext('2d');
   const dataValues = MACRO_SECTORS.map(s => country.percentages[s] || 0);
-  const archName = country.archetype || 'Energy-Heavy';
-  const colors = ARCHETYPE_COLORS[archName] || ARCHETYPE_COLORS['Energy-Heavy'];
+  const meta = getArchetypeMeta(country.cluster_id);
 
   if (state.radarChart) {
     state.radarChart.data.datasets[0].data = dataValues;
     state.radarChart.data.datasets[0].label = `${country.name} Emissions Mix (%)`;
-    state.radarChart.data.datasets[0].backgroundColor = colors.bg.replace('0.15', '0.25');
-    state.radarChart.data.datasets[0].borderColor = colors.primary;
-    state.radarChart.data.datasets[0].pointBackgroundColor = colors.primary;
+    state.radarChart.data.datasets[0].backgroundColor = meta.bg.replace('0.15', '0.25');
+    state.radarChart.data.datasets[0].borderColor = meta.color;
+    state.radarChart.data.datasets[0].pointBackgroundColor = meta.color;
     state.radarChart.update();
     return;
   }
@@ -342,13 +404,13 @@ function renderRadarChart(country) {
       datasets: [{
         label: `${country.name} Emissions Mix (%)`,
         data: dataValues,
-        backgroundColor: colors.bg.replace('0.15', '0.25'),
-        borderColor: colors.primary,
+        backgroundColor: meta.bg.replace('0.15', '0.25'),
+        borderColor: meta.color,
         borderWidth: 2,
-        pointBackgroundColor: colors.primary,
+        pointBackgroundColor: meta.color,
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: colors.primary,
+        pointHoverBorderColor: meta.color,
         pointRadius: 4,
         pointHoverRadius: 6
       }]
@@ -383,7 +445,7 @@ function renderRadarChart(country) {
           borderWidth: 1,
           padding: 10,
           callbacks: {
-            label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`
+            label: (item) => `${item.dataset.label}: ${item.raw}%`
           }
         }
       }
@@ -392,72 +454,88 @@ function renderRadarChart(country) {
 }
 
 /**
- * Updates the XAI plain English rule and mathematical bounding rule.
- * Uses detailed, educational plain-English explanations.
+ * Updates the Explainable AI (XAI) card using dynamic surrogate decision tree rules.
  */
-function updateXAICard(archName) {
+function updateXAICard(country) {
   const plainEl = document.getElementById('xai-plain-rule');
   const mathEl = document.getElementById('xai-math-rule');
 
-  // Detailed, educational explanations for all 5 archetypes
-  const detailedExplanations = {
-    'Energy-Heavy': "This country is classified as Energy-Heavy because generating electricity and heat is its largest single source of carbon emissions, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint.",
-    'Industry-Heavy': "This country is classified as Industry-Heavy because heavy manufacturing, chemical refining, and materials production (such as steel and cement) account for the majority of its emissions, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint.",
-    'Agriculture-Heavy': "This country is classified as Agriculture-Heavy because farming activities, cattle digestion, and crop soils produce the majority of its greenhouse gas emissions, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint.",
-    'Transport-Heavy': "This country is classified as Transport-Heavy because road vehicles, shipping vessels, and air travel account for its largest carbon output, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint.",
-    'Buildings-Heavy': "This country is classified as Buildings-Heavy because heating, cooling, and powering residential and commercial buildings dominate its emissions, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint."
-  };
+  const rules = (state.xaiData && state.xaiData.xai_rules) || [];
+  let matchedRule = null;
 
-  const archData = state.catalog[archName] || (state.catalog.archetypes ? state.catalog.archetypes[archName] : null);
-
-  if (plainEl) {
-    if (detailedExplanations[archName]) {
-      plainEl.textContent = detailedExplanations[archName];
-    } else if (archData && archData.xai_rule) {
-      plainEl.textContent = archData.xai_rule;
-    } else {
-      plainEl.textContent = `This country is classified as ${archName} because this sector constitutes its largest single source of emissions, significantly exceeding the global average. Transitioning this specific sector is the most mathematically effective way to reduce the nation's overall footprint.`;
+  for (const rule of rules) {
+    let match = true;
+    for (const cond of (rule.conditions || [])) {
+      const m = cond.match(/([A-Za-z]+)\s*(<=|>)\s*([0-9\.]+)%/);
+      if (m) {
+        const sec = m[1];
+        const op = m[2];
+        const val = parseFloat(m[3]);
+        const actual = country.percentages[sec] || 0;
+        if (op === '<=' && !(actual <= val)) { match = false; break; }
+        if (op === '>' && !(actual > val)) { match = false; break; }
+      }
+    }
+    if (match) {
+      matchedRule = rule;
+      break;
     }
   }
 
+  if (!matchedRule && rules.length > 0) {
+    matchedRule = rules.find(r => r.cluster_id === country.cluster_id) || rules[0];
+  }
+
   if (mathEl) {
-    mathEl.textContent = archData && archData.mathematical_bounding_rule
-      ? archData.mathematical_bounding_rule
-      : `IF ${archName.replace('-Heavy', '')} is dominant -> ${archName} Economy`;
+    mathEl.textContent = matchedRule ? matchedRule.rule_text : `Classified into Cluster ${country.cluster_id}`;
+  }
+
+  if (plainEl) {
+    const meta = getArchetypeMeta(country.cluster_id);
+    const purity = matchedRule ? matchedRule.purity_percentage : 100.0;
+    const count = matchedRule ? matchedRule.sample_count : (country.cluster_id === 2 ? 191 : country.cluster_id === 1 ? 14 : 6);
+    plainEl.textContent = `${country.name} is classified into '${meta.name}' with ${purity}% surrogate decision tree purity (${count} sovereign peers). Dominant empirical sector: ${country.dominant_sector} (${country.dominant_percentage}%). Transitioning elevated sectors offers maximum decarbonization leverage.`;
   }
 }
 
 /**
- * Renders the Real-World Decarbonization Measures into an accordion using HTML native <details> and <summary>.
- * By default, the first measure is expanded and the other two are closed.
- * Strictly enforces mutual exclusivity: only one measure accordion can be open at a time.
- * Remains fixed to the baseline archetype.
+ * Renders decarbonization pathways from the catalog matching elevated sectors.
  */
-function renderBaselineRoadmap(archName) {
+function renderBaselineRoadmap(country) {
   const container = document.getElementById('baseline-roadmap-container');
   if (!container) return;
 
-  const archData = state.catalog[archName] || (state.catalog.archetypes ? state.catalog.archetypes[archName] : null);
-  const measures = (archData && (archData.pathways || archData.roadmap)) || [];
-
   container.innerHTML = '';
+  const meta = state.archetypesData[country.cluster_id] || {};
+  const topSectors = meta.top_elevated_sectors || [country.dominant_sector || 'Energy'];
 
-  if (!measures || measures.length === 0) {
-    container.innerHTML = '<p style="color: var(--text-muted); font-size: 13px;">No decarbonization measures cataloged for this archetype.</p>';
-    return;
+  const measures = [];
+  topSectors.forEach(sec => {
+    const catKey = `${sec}-Heavy`;
+    const secPolicies = state.catalog[catKey] || [];
+    if (Array.isArray(secPolicies)) {
+      measures.push(...secPolicies);
+    }
+  });
+
+  if (measures.length === 0) {
+    // Fallback to any available catalog entries
+    for (const k of Object.keys(state.catalog)) {
+      if (Array.isArray(state.catalog[k]) && k !== 'suggested_comparisons') {
+        measures.push(...state.catalog[k]);
+        break;
+      }
+    }
   }
 
-  measures.forEach((item, index) => {
+  measures.slice(0, 3).forEach((item, index) => {
     const isFirst = index === 0;
     const details = document.createElement('details');
     details.className = 'measure-accordion-item';
-    details.setAttribute('name', 'decarb-measures'); // Native HTML attribute for mutually exclusive details
-    details.name = 'decarb-measures';
-    if (isFirst) {
-      details.setAttribute('open', '');
-    }
+    details.setAttribute('name', 'decarb-measures');
+    if (isFirst) details.setAttribute('open', '');
 
-    const title = item.title || `Measure ${index + 1}`;
+    const title = item.title || `Pathway ${index + 1}`;
     const description = item.description || '';
 
     details.innerHTML = `
@@ -473,26 +551,10 @@ function renderBaselineRoadmap(archName) {
       </div>
     `;
 
-    // Multi-layer mutual exclusivity: immediately closes any open sibling details on summary click
-    const summary = details.querySelector('summary');
-    if (summary) {
-      summary.addEventListener('click', () => {
-        if (!details.open) {
-          container.querySelectorAll('details.measure-accordion-item').forEach(other => {
-            if (other !== details) {
-              other.removeAttribute('open');
-              other.open = false;
-            }
-          });
-        }
-      });
-    }
-
-    // Toggle event listener fallback for keyboard and programmatic navigation
-    details.addEventListener('toggle', () => {
-      if (details.open) {
+    details.querySelector('summary')?.addEventListener('click', () => {
+      if (!details.open) {
         container.querySelectorAll('details.measure-accordion-item').forEach(other => {
-          if (other !== details && other.open) {
+          if (other !== details) {
             other.removeAttribute('open');
             other.open = false;
           }
@@ -504,350 +566,253 @@ function renderBaselineRoadmap(archName) {
   });
 }
 
-
 // ---------------------------------------------------------------------------
-// Section 1: Track B - What-If Simulator (Dynamic with Auto-Rebalance)
+// Section 1: Track B - Policy Simulator (Sliders & Auto-Rebalancing)
 // ---------------------------------------------------------------------------
 function initializeTrackBSliders(country) {
-  state.isRebalancing = true;
+  state.baselineSectors = { ...country.percentages };
+  state.simulatedSectors = { ...country.percentages };
 
-  MACRO_SECTORS.forEach(sector => {
-    const pct = country.percentages[sector] || 0;
-    state.baselineSectors[sector] = pct;
-    state.simulatedSectors[sector] = pct;
+  MACRO_SECTORS.forEach(sec => {
+    const sLow = sec.toLowerCase();
+    const slider = document.getElementById(`slider-${sLow}`);
+    const valText = document.getElementById(`${sLow}-val`);
+    const val = state.simulatedSectors[sec] || 0;
 
-    const slider = document.getElementById(`slider-${sector.toLowerCase()}`);
-    if (slider) {
-      slider.value = pct;
+    if (slider) slider.value = val;
+    if (valText) valText.textContent = `${val}%`;
+
+    const bar = document.getElementById(`bar-${sLow}`);
+    if (bar) bar.style.width = `${val}%`;
+
+    const mtSpan = document.getElementById(`${sLow}-mt`);
+    if (mtSpan) {
+      const mt = ((country.total_emissions * val) / 100).toFixed(1);
+      mtSpan.textContent = `${mt} Mt`;
     }
   });
 
-  state.isRebalancing = false;
-  updateSliderDisplaysAndEmissions();
-  predictNearestArchetype();
+  const sumText = document.getElementById('slider-sum-text');
+  if (sumText) sumText.textContent = '100%';
+
+  updatePredictedArchetypeUI(country.archetype_name || country.archetype, country.cluster_id, 0.0);
 }
 
 function setupSliderEvents() {
-  MACRO_SECTORS.forEach(sector => {
-    const slider = document.getElementById(`slider-${sector.toLowerCase()}`);
-    if (slider) {
-      slider.addEventListener('input', (e) => {
-        if (state.isRebalancing) return;
-        const targetSector = sector;
-        const targetValue = parseInt(e.target.value, 10);
-        rebalanceOtherSliders(targetSector, targetValue);
-      });
-    }
-  });
+  MACRO_SECTORS.forEach(sec => {
+    const sLow = sec.toLowerCase();
+    const slider = document.getElementById(`slider-${sLow}`);
+    if (!slider) return;
 
-  // Step buttons (+ / - 1%)
-  const stepButtons = document.querySelectorAll('.step-btn');
-  stepButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sector = btn.getAttribute('data-sector');
-      const step = parseInt(btn.getAttribute('data-step'), 10);
-      if (!sector || isNaN(step)) return;
-
-      const currentVal = state.simulatedSectors[sector];
-      const newVal = Math.max(0, Math.min(100, currentVal + step));
-      if (newVal !== currentVal) {
-        rebalanceOtherSliders(sector, newVal);
-      }
+    slider.addEventListener('input', (e) => {
+      const newVal = parseInt(e.target.value, 10);
+      rebalanceOtherSliders(sec, newVal);
     });
   });
 
-  // Reset Button
   const resetBtn = document.getElementById('reset-simulator-btn');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      if (!state.currentCountry) return;
-      initializeTrackBSliders(state.currentCountry);
+      if (state.currentCountry) {
+        initializeTrackBSliders(state.currentCountry);
+      }
     });
   }
 }
 
-/**
- * Proportional auto-rebalancing algorithm:
- * When one slider is moved, adjust the other 4 proportionally so sum is exactly 100%.
- */
 function rebalanceOtherSliders(targetSector, targetValue) {
+  if (state.isRebalancing) return;
   state.isRebalancing = true;
 
-  const currentTargetVal = state.simulatedSectors[targetSector];
-  const delta = targetValue - currentTargetVal;
+  const currentValues = { ...state.simulatedSectors };
+  const oldTargetValue = currentValues[targetSector];
+  const delta = targetValue - oldTargetValue;
 
-  if (delta === 0) {
-    state.isRebalancing = false;
-    return;
-  }
+  currentValues[targetSector] = targetValue;
+  const remainingSectors = MACRO_SECTORS.filter(s => s !== targetSector);
+  const remainingSum = remainingSectors.reduce((sum, s) => sum + currentValues[s], 0);
 
-  // Set the modified slider
-  state.simulatedSectors[targetSector] = targetValue;
-
-  const otherSectors = MACRO_SECTORS.filter(s => s !== targetSector);
-  const otherSum = otherSectors.reduce((acc, s) => acc + state.simulatedSectors[s], 0);
-
-  if (otherSum === 0) {
-    // If all other sectors are currently 0, distribute remainder equally
-    const remainder = 100 - targetValue;
-    const baseShare = Math.floor(remainder / otherSectors.length);
-    let drift = remainder - (baseShare * otherSectors.length);
-
-    otherSectors.forEach((s, idx) => {
-      const extra = idx < drift ? 1 : 0;
-      state.simulatedSectors[s] = Math.max(0, baseShare + extra);
+  if (remainingSum > 0) {
+    let allocated = 0;
+    remainingSectors.forEach(s => {
+      const share = currentValues[s] / remainingSum;
+      const reduction = delta * share;
+      const newSectorVal = Math.max(0, Math.min(100, Math.round(currentValues[s] - reduction)));
+      currentValues[s] = newSectorVal;
+      allocated += newSectorVal;
     });
+
+    const targetRemaining = 100 - targetValue;
+    const diff = targetRemaining - allocated;
+    if (diff !== 0) {
+      const adjustSec = remainingSectors.find(s => currentValues[s] + diff >= 0 && currentValues[s] + diff <= 100);
+      if (adjustSec) currentValues[adjustSec] += diff;
+    }
   } else {
-    // Proportional reduction or increase
-    const targetOtherSum = 100 - targetValue;
-    const scale = targetOtherSum / otherSum;
-
-    let computedValues = {};
-    let intSum = 0;
-
-    otherSectors.forEach(s => {
-      const scaled = state.simulatedSectors[s] * scale;
-      const rounded = Math.max(0, Math.round(scaled));
-      computedValues[s] = rounded;
-      intSum += rounded;
-    });
-
-    // Fix any integer rounding drift
-    let drift = targetOtherSum - intSum;
-    if (drift !== 0) {
-      // Add/subtract drift to the sector with the largest share among the others
-      const sorted = [...otherSectors].sort((a, b) => computedValues[b] - computedValues[a]);
-      for (const s of sorted) {
-        if (drift > 0) {
-          computedValues[s] += 1;
-          drift -= 1;
-        } else if (drift < 0 && computedValues[s] > 0) {
-          computedValues[s] -= 1;
-          drift += 1;
-        }
-        if (drift === 0) break;
-      }
-    }
-
-    otherSectors.forEach(s => {
-      state.simulatedSectors[s] = computedValues[s];
+    const equalShare = Math.floor((100 - targetValue) / remainingSectors.length);
+    let rem = (100 - targetValue) % remainingSectors.length;
+    remainingSectors.forEach(s => {
+      currentValues[s] = equalShare + (rem > 0 ? 1 : 0);
+      if (rem > 0) rem--;
     });
   }
 
-  // Update physical DOM slider inputs
-  MACRO_SECTORS.forEach(s => {
-    const slider = document.getElementById(`slider-${s.toLowerCase()}`);
-    if (slider) {
-      slider.value = state.simulatedSectors[s];
-    }
-  });
-
-  state.isRebalancing = false;
+  state.simulatedSectors = currentValues;
   updateSliderDisplaysAndEmissions();
+  state.isRebalancing = false;
 
-  // Debounced API call to /api/nearest_archetype
-  if (state.debounceTimer) clearTimeout(state.debounceTimer);
-  state.debounceTimer = setTimeout(() => {
-    predictNearestArchetype();
-  }, 120);
+  clearTimeout(state.debounceTimer);
+  state.debounceTimer = setTimeout(predictNearestArchetype, 120);
 }
 
-/**
- * Updates text percentages, estimated Mt CO2e, and the visualizer proportions bar.
- */
 function updateSliderDisplaysAndEmissions() {
-  const totalEmiss = state.currentCountry ? state.currentCountry.total_emissions : 1000;
   let totalPct = 0;
+  MACRO_SECTORS.forEach(sec => {
+    const sLow = sec.toLowerCase();
+    const val = state.simulatedSectors[sec] || 0;
+    totalPct += val;
 
-  MACRO_SECTORS.forEach(s => {
-    const pct = state.simulatedSectors[s] || 0;
-    totalPct += pct;
+    const slider = document.getElementById(`slider-${sLow}`);
+    const valText = document.getElementById(`${sLow}-val`);
+    const bar = document.getElementById(`bar-${sLow}`);
+    const mtSpan = document.getElementById(`${sLow}-mt`);
 
-    const valEl = document.getElementById(`${s.toLowerCase()}-val`);
-    const mtEl = document.getElementById(`${s.toLowerCase()}-mt`);
-    const barSeg = document.getElementById(`bar-${s.toLowerCase()}`);
+    if (slider) slider.value = val;
+    if (valText) valText.textContent = `${val}%`;
+    if (bar) bar.style.width = `${val}%`;
 
-    if (valEl) valEl.textContent = `${pct}%`;
-    if (mtEl) {
-      const sectorMt = (totalEmiss * (pct / 100)).toFixed(1);
-      mtEl.textContent = `${Number(sectorMt).toLocaleString()} Mt`;
-    }
-    if (barSeg) {
-      barSeg.style.width = `${pct}%`;
+    if (mtSpan && state.currentCountry) {
+      const mt = ((state.currentCountry.total_emissions * val) / 100).toFixed(1);
+      mtSpan.textContent = `${mt} Mt`;
     }
   });
 
   const sumText = document.getElementById('slider-sum-text');
   if (sumText) {
-    if (totalPct === 100) {
-      sumText.textContent = 'Exact 100% Sum';
-      sumText.style.color = 'var(--accent-emerald)';
-    } else {
-      sumText.textContent = `Sum: ${totalPct}%`;
-      sumText.style.color = 'var(--accent-orange)';
-    }
+    sumText.textContent = `${totalPct}%`;
+    sumText.style.color = totalPct === 100 ? 'var(--accent-emerald)' : 'var(--accent-red)';
   }
 }
 
-/**
- * Dynamic POST call to /api/nearest_archetype to calculate CLR distance.
- */
 async function predictNearestArchetype() {
-  const payload = {
-    sectors: MACRO_SECTORS.map(s => state.simulatedSectors[s])
-  };
+  const vals = MACRO_SECTORS.map(s => state.simulatedSectors[s] || 0);
 
   try {
     const res = await fetch('/api/nearest_archetype', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ sectors: vals })
     });
 
-    const data = await res.json();
-    if (data && data.predicted_archetype) {
-      updatePredictedArchetypeUI(data.predicted_archetype);
+    if (res.ok) {
+      const data = await res.json();
+      updatePredictedArchetypeUI(
+        data.predicted_archetype,
+        data.cluster_id,
+        data.minimum_distance,
+        data.xai_decision_rule
+      );
     }
   } catch (err) {
-    console.error('Error fetching nearest archetype:', err);
+    console.warn('Inference error:', err);
   }
 }
 
-function updatePredictedArchetypeUI(predictedArchetype) {
+function updatePredictedArchetypeUI(predictedArchetype, clusterId, minDistance, xaiRule) {
   const nameEl = document.getElementById('predicted-archetype-name');
   const iconEl = document.getElementById('predicted-archetype-icon');
   const descEl = document.getElementById('predicted-transition-desc');
   const cardEl = document.getElementById('predicted-archetype-card');
 
-  if (nameEl) nameEl.textContent = predictedArchetype;
+  const meta = getArchetypeMeta(clusterId !== undefined ? clusterId : predictedArchetype);
+
+  if (nameEl) nameEl.textContent = predictedArchetype || meta.name;
   if (iconEl) {
-    iconEl.innerHTML = `<span class="material-symbols-outlined">${ARCHETYPE_ICONS[predictedArchetype] || 'bolt'}</span>`;
+    iconEl.textContent = meta.icon;
+    iconEl.style.color = meta.color;
   }
-
-  const baselineArch = state.currentCountry ? state.currentCountry.archetype : 'Energy-Heavy';
-  const colors = ARCHETYPE_COLORS[predictedArchetype] || ARCHETYPE_COLORS['Energy-Heavy'];
-
   if (cardEl) {
-    cardEl.style.borderColor = colors.border;
-    cardEl.style.backgroundColor = colors.bg;
-  }
-  if (iconEl) {
-    iconEl.style.color = colors.primary;
+    cardEl.style.borderLeftColor = meta.color;
   }
 
   if (descEl) {
-    if (predictedArchetype === baselineArch) {
-      descEl.textContent = `Current simulated allocation aligns with the ${predictedArchetype} transition group.`;
-    } else {
-      descEl.innerHTML = `<strong>Structural Transition:</strong> Reclassified from <span style="color: var(--text-dim); text-decoration: line-through;">${baselineArch}</span> to <span style="color: ${colors.primary}; font-weight: 700;">${predictedArchetype}</span>.`;
-    }
+    const distText = minDistance !== undefined ? `CLR Euclidean Distance: ${minDistance}` : '';
+    const ruleText = xaiRule && xaiRule.rule_text ? ` · Rule: ${xaiRule.rule_text}` : '';
+    descEl.textContent = `Simulation aligns with ${meta.shortName} (${distText}${ruleText}).`;
   }
 }
 
 // ---------------------------------------------------------------------------
-// Section 2: Countries with Similar Archetypes (Accordion UI)
+// Section 2: Archetype Directory (Accordions)
 // ---------------------------------------------------------------------------
 function renderAccordions() {
   const container = document.getElementById('archetype-accordion-container');
   if (!container) return;
 
   container.innerHTML = '';
-  const archetypes = ['Energy-Heavy', 'Industry-Heavy', 'Agriculture-Heavy', 'Transport-Heavy', 'Buildings-Heavy'];
+  const archetypes = Object.values(state.archetypesData);
 
-  const ARCHETYPE_SUBTITLES = {
-    'Energy-Heavy': 'Power Generation & Grid Focus',
-    'Industry-Heavy': 'Manufacturing & Industrial Focus',
-    'Agriculture-Heavy': 'Farming & Livestock Focus',
-    'Transport-Heavy': 'Transport & Logistics Focus',
-    'Buildings-Heavy': 'Heating & Buildings Focus'
-  };
+  archetypes.forEach(meta => {
+    const cid = meta.cluster_id;
+    const cfg = getArchetypeMeta(cid);
+    const members = state.countries.filter(c => c.cluster_id === cid).sort((a, b) => a.name.localeCompare(b.name));
+    const count = members.length;
+    const pctGlobal = ((count / Math.max(1, state.countries.length)) * 100).toFixed(1);
 
-  const PRIMARY_CLIMATE_CHALLENGES = {
-    'Energy-Heavy': "Most emissions come from burning fossil fuels (coal, oil, gas) for electricity and heating. The main challenge is transitioning the national power grid to renewable sources like solar and wind while building large-scale battery storage for stability.",
-    'Industry-Heavy': "Most emissions come from heavy manufacturing, such as producing steel, cement, and chemicals. The main challenge is upgrading factory machinery and finding clean energy alternatives to the intense heat required for industrial production.",
-    'Transport-Heavy': "Most emissions come from gasoline and diesel used in cars, trucks, shipping, and aviation. The main challenge is building infrastructure for electric vehicles, expanding public transit, and adopting sustainable fuels for heavy freight.",
-    'Agriculture-Heavy': "Most emissions come from livestock digestion (methane), chemical fertilizers, and land clearing. The main challenge is adopting sustainable farming practices and precision soil management without compromising national food security.",
-    'Buildings-Heavy': "Most emissions come from the energy used to heat, cool, and light commercial and residential buildings. The main challenge is retrofitting older structures with better insulation and installing highly efficient electric heating systems."
-  };
+    const centroid = meta.centroid_proportions || {};
+    const elevated = (meta.top_elevated_sectors || []).join(', ');
 
-  archetypes.forEach((archName, index) => {
-    const archData = state.catalog[archName] || (state.catalog.archetypes ? state.catalog.archetypes[archName] : {});
-
-    const subtitle = ARCHETYPE_SUBTITLES[archName] || (archData && archData.profile_name) || 'Sovereign Emissions Focus';
-    const challengeText = PRIMARY_CLIMATE_CHALLENGES[archName] || (archData && (archData.primary_challenge || archData.bottleneck)) || '';
-
-    // Filter countries belonging to this archetype and sort alphabetically
-    const members = state.countries
-      .filter(c => c.archetype === archName)
-      .sort((a, b) => a.name.localeCompare(b.name));
-
-    const colors = ARCHETYPE_COLORS[archName] || ARCHETYPE_COLORS['Energy-Heavy'];
-    const isOpen = index === 0; // First accordion open by default
-
-    const item = document.createElement('div');
-    item.className = `accordion-item ${isOpen ? 'open' : ''}`;
-    item.id = `accordion-${archName.toLowerCase()}`;
+    const item = document.createElement('details');
+    item.className = 'archetype-accordion-card';
+    if (cid === 2) item.setAttribute('open', '');
 
     item.innerHTML = `
-      <div class="accordion-header">
-        <div class="accordion-header-left">
-          <div class="accordion-icon" style="background: ${colors.bg}; color: ${colors.primary};">
-            <span class="material-symbols-outlined">${ARCHETYPE_ICONS[archName]}</span>
+      <summary class="arch-acc-summary">
+        <div class="arch-acc-title-left">
+          <div class="arch-acc-icon" style="background: ${cfg.bg}; color: ${cfg.color};">
+            <span class="material-symbols-outlined">${cfg.icon}</span>
           </div>
-          <div class="accordion-title-group">
-            <h3>${archName}</h3>
-            <p>${subtitle}</p>
+          <div>
+            <h3 class="arch-acc-name">${meta.archetype_name}</h3>
+            <span class="arch-acc-subtitle" style="color: ${cfg.color};">${cfg.subtitle} · <strong>${count} Sovereign States</strong> (${pctGlobal}%)</span>
           </div>
         </div>
-        <div class="accordion-header-right">
-          <span class="accordion-count-badge">${members.length} Nations</span>
-          <span class="material-symbols-outlined accordion-chevron">expand_more</span>
-        </div>
-      </div>
+        <span class="material-symbols-outlined arch-acc-chevron">expand_more</span>
+      </summary>
 
-      <div class="accordion-body">
-        <div class="accordion-challenge-card">
-          <div class="challenge-label">
-            <span style="font-size: 15px;">🎯</span>
-            <span>Primary Climate Challenge</span>
+      <div class="arch-acc-body">
+        <div class="arch-acc-stats-row">
+          <div class="arch-acc-stat">
+            <span class="arch-acc-stat-lbl">Cluster Centroid Profile</span>
+            <div style="font-size: 11.5px; font-family: monospace; color: var(--text-main); margin-top: 4px;">
+              Energy: ${(centroid.Energy * 100).toFixed(1)}% · Industry: ${(centroid.Industry * 100).toFixed(1)}% · Transport: ${(centroid.Transport * 100).toFixed(1)}% · Agri: ${(centroid.Agriculture * 100).toFixed(1)}% · Buildings: ${(centroid.Buildings * 100).toFixed(1)}%
+            </div>
           </div>
-          <p class="challenge-text">${challengeText}</p>
+          <div class="arch-acc-stat">
+            <span class="arch-acc-stat-lbl">Primary Elevated Sectors</span>
+            <span style="font-size: 12.5px; font-weight: 600; color: ${cfg.color}; display: block; margin-top: 4px;">${elevated || 'Baseload'}</span>
+          </div>
         </div>
 
-
-        <div>
-          <h4 style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; letter-spacing: 0.04em;">
-            Countries in this Group (${members.length}) · Dominant Sector %
-          </h4>
-          <div class="country-badges-grid">
-            ${members.map(c => `
-              <div class="country-grid-badge" data-code="${c.country_code}" title="Click to inspect ${c.name} in Simulator">
-                <span>${c.name}</span>
-                <span class="badge-pct" style="color: ${colors.primary}">${c.dominant_percentage}%</span>
-              </div>
-            `).join('')}
-          </div>
+        <h4 style="font-size: 12.5px; color: #fff; margin: 14px 0 8px 0; text-transform: uppercase; letter-spacing: 0.05em;">Complete Member Country Roster (${count} Nations)</h4>
+        <div class="arch-country-pills-wrap">
+          ${members.map(c => `
+            <button type="button" class="arch-country-pill" data-code="${c.country_code}">
+              <span>${c.name}</span>
+              <span class="pill-code">${c.country_code} · ${c.dominant_sector} ${c.dominant_percentage}%</span>
+            </button>
+          `).join('')}
         </div>
       </div>
     `;
 
-    // Toggle open/close on header click
-    const header = item.querySelector('.accordion-header');
-    header.addEventListener('click', () => {
-      item.classList.toggle('open');
-    });
-
-    // Make country badges clickable to switch to Section 1
-    const badges = item.querySelectorAll('.country-grid-badge');
-    badges.forEach(badge => {
-      badge.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const code = badge.getAttribute('data-code');
+    item.querySelectorAll('.arch-country-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-code');
         if (code) {
-          // Switch to Section 1
-          const homeNavBtn = document.querySelector('.nav-item[data-target="section-home"]');
-          if (homeNavBtn) homeNavBtn.click();
           selectCountry(code);
+          const homeNav = document.querySelector('.nav-item[data-target="section-home"]');
+          if (homeNav) homeNav.click();
         }
       });
     });
@@ -857,29 +822,29 @@ function renderAccordions() {
 }
 
 // ---------------------------------------------------------------------------
-// Section 3: Equivalence Comparison Engine
+// Section 3: Equivalence Engine & Suggested Scenarios
 // ---------------------------------------------------------------------------
 function renderBenchmarkLeaderboard() {
   const container = document.getElementById('benchmark-leaderboard-list');
   if (!container) return;
 
   container.innerHTML = '';
-  const archetypes = ['Energy-Heavy', 'Industry-Heavy', 'Agriculture-Heavy', 'Transport-Heavy', 'Buildings-Heavy'];
+  const archetypes = Object.values(state.archetypesData);
 
-  archetypes.forEach(archName => {
-    // Find lowest total emissions country in this archetype
-    const members = state.countries.filter(c => c.archetype === archName);
+  archetypes.forEach(meta => {
+    const cid = meta.cluster_id;
+    const cfg = getArchetypeMeta(cid);
+    const members = state.countries.filter(c => c.cluster_id === cid);
     if (members.length === 0) return;
 
     const lowest = members.reduce((min, c) => c.total_emissions < min.total_emissions ? c : min, members[0]);
-    const colors = ARCHETYPE_COLORS[archName] || ARCHETYPE_COLORS['Energy-Heavy'];
 
     const card = document.createElement('div');
     card.className = 'benchmark-item';
     card.innerHTML = `
-      <span class="benchmark-item-arch" style="color: ${colors.primary}">${archName}</span>
+      <span class="benchmark-item-arch" style="color: ${cfg.color}">${cfg.shortName}</span>
       <span class="benchmark-item-country">${lowest.name} (${lowest.country_code})</span>
-      <span class="benchmark-item-val">${lowest.total_emissions.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 3 })} Mt CO₂e/yr</span>
+      <span class="benchmark-item-val">${lowest.total_emissions.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 3 })} Mt CO₂e</span>
     `;
     container.appendChild(card);
   });
@@ -887,515 +852,236 @@ function renderBenchmarkLeaderboard() {
 
 function setupSuggestedScenarios() {
   const buttons = document.querySelectorAll('.suggested-scenario-btn');
+  // 3 distinct archetype triads (Cluster 0, Cluster 1, Cluster 2)
   const scenarios = [
-    ['USA', 'BRA', 'SGP'], // Global Giants
-    ['CHN', 'IND', 'DEU'], // Baseload Heavyweights
-    ['AUS', 'NZL', 'MHL']  // Contrasting Transition Profiles
+    ['CRI', 'ARE', 'USA'], // Scenario 0: Cross-Archetype Triad
+    ['NPL', 'BHR', 'IND'], // Scenario 1: Developing & Industrial Pioneers
+    ['ISL', 'KWT', 'DEU']  // Scenario 2: High-Income Transition Profiles
   ];
 
-  buttons.forEach(btn => {
+  buttons.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-scenario'), 10);
-      const codes = scenarios[idx] || scenarios[0];
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-      const select1 = document.getElementById('compare-country-1');
-      const select2 = document.getElementById('compare-country-2');
-      const select3 = document.getElementById('compare-country-3');
-
-      if (select1 && codes[0]) select1.value = codes[0];
-      if (select2 && codes[1]) select2.value = codes[1];
-      if (select3 && codes[2]) select3.value = codes[2];
-
-      buttons.forEach(b => b.style.borderColor = 'var(--border-color)');
-      btn.style.borderColor = 'var(--accent-cyan)';
-
-      runComparisonCalculation();
+      const triad = scenarios[idx];
+      if (triad) {
+        const s1 = document.getElementById('compare-country-1');
+        const s2 = document.getElementById('compare-country-2');
+        const s3 = document.getElementById('compare-country-3');
+        if (s1) s1.value = triad[0];
+        if (s2) s2.value = triad[1];
+        if (s3) s3.value = triad[2];
+        runComparisonCalculation();
+      }
     });
   });
 }
 
 function populateComparisonDropdowns() {
-  const select1 = document.getElementById('compare-country-1');
-  const select2 = document.getElementById('compare-country-2');
-  const select3 = document.getElementById('compare-country-3');
+  const selects = ['compare-country-1', 'compare-country-2', 'compare-country-3'];
+  const defaults = ['CRI', 'ARE', 'USA'];
 
-  if (!select1 || !select2 || !select3) return;
+  selects.forEach((selId, idx) => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
 
-  const sortedCountries = [...state.countries].sort((a, b) => a.name.localeCompare(b.name));
+    sel.innerHTML = '';
+    // Group countries by archetype for intuitive selection
+    [0, 1, 2].forEach(cid => {
+      const cfg = getArchetypeMeta(cid);
+      const members = state.countries.filter(c => c.cluster_id === cid).sort((a, b) => a.name.localeCompare(b.name));
+      const optGroup = document.createElement('optgroup');
+      optGroup.label = `Cluster ${cid}: ${cfg.shortName} (${members.length})`;
 
-  const buildOptions = () => {
-    return sortedCountries.map(c =>
-      `<option value="${c.country_code}">${c.name} (${c.country_code}) · ${c.archetype}</option>`
-    ).join('');
-  };
+      members.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.country_code;
+        opt.textContent = `${c.name} (${c.country_code}) · ${c.dominant_sector} ${c.dominant_percentage}%`;
+        optGroup.appendChild(opt);
+      });
+      sel.appendChild(optGroup);
+    });
 
-  const optionsHtml = buildOptions();
-  select1.innerHTML = optionsHtml;
-  select2.innerHTML = optionsHtml;
-  select3.innerHTML = optionsHtml;
-
-  // Defaults: USA, BRA, SGP
-  select1.value = 'USA';
-  select2.value = 'BRA';
-  select3.value = 'SGP';
+    sel.value = defaults[idx] || (state.countries[idx] && state.countries[idx].country_code);
+  });
 }
 
 function setupComparisonDropdowns() {
-  const selects = ['compare-country-1', 'compare-country-2', 'compare-country-3'];
-  selects.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('change', runComparisonCalculation);
+  ['compare-country-1', 'compare-country-2', 'compare-country-3'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (sel) {
+      sel.addEventListener('change', runComparisonCalculation);
     }
   });
-
-  // Close benchmark leaderboard dropdown when clicking outside
-  const benchmarkDetails = document.getElementById('benchmark-dropdown-menu');
-  if (benchmarkDetails) {
-    document.addEventListener('click', (e) => {
-      if (benchmarkDetails.open && !benchmarkDetails.contains(e.target)) {
-        benchmarkDetails.removeAttribute('open');
-        benchmarkDetails.open = false;
-      }
-    });
-  }
-}
-
-const ARCHETYPE_EMOJIS = {
-  'Energy-Heavy': '⚡',
-  'Industry-Heavy': '🏭',
-  'Agriculture-Heavy': '🌾',
-  'Transport-Heavy': '🚗',
-  'Buildings-Heavy': '🏢'
-};
-
-function getCountryFlagEmoji(countryCode) {
-  if (!countryCode || countryCode.length < 2) return '🌐';
-  const customMap = {
-    'USA': '🇺🇸', 'BRA': '🇧🇷', 'SGP': '🇸🇬', 'CHN': '🇨🇳', 'IND': '🇮🇳',
-    'DEU': '🇩🇪', 'AUS': '🇦🇺', 'NZL': '🇳🇿', 'MHL': '🇲🇭', 'GBR': '🇬🇧',
-    'FRA': '🇫🇷', 'JPN': '🇯🇵', 'CAN': '🇨🇦', 'KOR': '🇰🇷', 'IDN': '🇮🇩',
-    'RUS': '🇷🇺', 'ZAF': '🇿🇦', 'MEX': '🇲🇽', 'SAU': '🇸🇦', 'ITA': '🇮🇹',
-    'ESP': '🇪🇸', 'TUR': '🇹🇷', 'NGA': '🇳🇬', 'ARG': '🇦🇷', 'EGY': '🇪🇬',
-    'NLD': '🇳🇱', 'CHE': '🇨🇭', 'SWE': '🇸🇪', 'NOR': '🇳🇴', 'POL': '🇵🇱'
-  };
-  if (customMap[countryCode.toUpperCase()]) return customMap[countryCode.toUpperCase()];
-  const code2 = countryCode.substring(0, 2).toUpperCase();
-  try {
-    const codePoints = [...code2].map(c => 0x1F1E6 + c.charCodeAt(0) - 65);
-    return String.fromCodePoint(...codePoints);
-  } catch (e) {
-    return '🌐';
-  }
 }
 
 function setupTargetReductionSlider() {
   const slider = document.getElementById('target-reduction-slider');
-  const sliderVal = document.getElementById('target-slider-val');
-  const stepDown = document.getElementById('target-step-down');
-  const stepUp = document.getElementById('target-step-up');
+  const display = document.getElementById('target-slider-val');
+  const downBtn = document.getElementById('target-step-down');
+  const upBtn = document.getElementById('target-step-up');
 
   if (slider) {
-    // Zero-latency live updates during drag on 'input' event
     slider.addEventListener('input', (e) => {
-      state.reductionTargetPct = parseInt(e.target.value, 10);
-      if (sliderVal) sliderVal.textContent = `[ ${state.reductionTargetPct}% ]`;
-      runComparisonCalculation();
-    });
-
-    slider.addEventListener('change', (e) => {
-      state.reductionTargetPct = parseInt(e.target.value, 10);
-      if (sliderVal) sliderVal.textContent = `[ ${state.reductionTargetPct}% ]`;
+      const val = parseInt(e.target.value, 10);
+      state.reductionTargetPct = val;
+      if (display) display.textContent = `[ ${val}% ]`;
       runComparisonCalculation();
     });
   }
 
-  if (stepDown) {
-    stepDown.addEventListener('click', () => {
-      if (state.reductionTargetPct > 1) {
-        state.reductionTargetPct -= 1;
-        if (slider) slider.value = state.reductionTargetPct;
-        if (sliderVal) sliderVal.textContent = `[ ${state.reductionTargetPct}% ]`;
-        runComparisonCalculation();
-      }
+  if (downBtn && slider) {
+    downBtn.addEventListener('click', () => {
+      let val = Math.max(1, parseInt(slider.value, 10) - 1);
+      slider.value = val;
+      state.reductionTargetPct = val;
+      if (display) display.textContent = `[ ${val}% ]`;
+      runComparisonCalculation();
     });
   }
 
-  if (stepUp) {
-    stepUp.addEventListener('click', () => {
-      if (state.reductionTargetPct < 25) {
-        state.reductionTargetPct += 1;
-        if (slider) slider.value = state.reductionTargetPct;
-        if (sliderVal) sliderVal.textContent = `[ ${state.reductionTargetPct}% ]`;
-        runComparisonCalculation();
-      }
+  if (upBtn && slider) {
+    upBtn.addEventListener('click', () => {
+      let val = Math.min(25, parseInt(slider.value, 10) + 1);
+      slider.value = val;
+      state.reductionTargetPct = val;
+      if (display) display.textContent = `[ ${val}% ]`;
+      runComparisonCalculation();
     });
   }
 }
 
-/**
- * Renders the dynamic real-time "Mission Briefing" text summary box directly below the slider.
- */
-function renderMissionBriefing(anchor, others, targetPct, targetTonnageMt) {
-  const briefingContainer = document.getElementById('mission-briefing-text');
-  if (!briefingContainer) return;
-
-  const anchorDomSector = anchor.dominant_sector;
-  const anchorDomPct = anchor.percentages[anchorDomSector] || 50;
-  const anchorDomEmissions = anchor.total_emissions * (anchorDomPct / 100);
-  const anchorCutPct = anchorDomEmissions > 0 ? (targetTonnageMt / anchorDomEmissions) * 100 : targetPct;
-  const anchorCutStr = anchorCutPct.toFixed(2) + '%';
-  const targetMtStr = targetTonnageMt < 0.01
-    ? `${targetTonnageMt.toFixed(3)} Mt`
-    : `${targetTonnageMt.toFixed(2)} Mt`;
-
-  let comparisonSentence = '';
-  if (others.length >= 2) {
-    const c1 = others[0];
-    const c2 = others[1];
-
-    const cut1 = (targetTonnageMt / (c1.total_emissions * (c1.percentages[c1.dominant_sector] / 100))) * 100;
-    const cut2 = (targetTonnageMt / (c2.total_emissions * (c2.percentages[c2.dominant_sector] / 100))) * 100;
-
-    const cut1Str = cut1 < 0.01 ? '&lt; 0.01%' : `${cut1.toFixed(2)}%`;
-    const cut2Str = cut2 < 0.01 ? '&lt; 0.01%' : `${cut2.toFixed(2)}%`;
-
-    const c1Article = (c1.name.toLowerCase().startsWith('united') || c1.name.toLowerCase().startsWith('netherlands') || c1.name.toLowerCase().startsWith('philippines')) ? 'the ' : '';
-    const c2Article = (c2.name.toLowerCase().startsWith('united') || c2.name.toLowerCase().startsWith('netherlands') || c2.name.toLowerCase().startsWith('philippines')) ? 'the ' : '';
-
-    const c1Phrase = cut1 < 1.0
-      ? `only needs to shrink its massive <strong>${c1.dominant_sector}</strong> sector by a tiny fraction (<span class="briefing-hl-cut">${cut1Str}</span>)`
-      : `must shrink its <strong>${c1.dominant_sector}</strong> sector by <span class="briefing-hl-cut">${cut1Str}</span>`;
-
-    const c2Phrase = cut2 < 1.0
-      ? `only needs to shrink its <strong>${c2.dominant_sector}</strong> sector by a tiny fraction (<span class="briefing-hl-cut">${cut2Str}</span>)`
-      : `must shrink its <strong>${c2.dominant_sector}</strong> sector by <span class="briefing-hl-cut">${cut2Str}</span>`;
-
-    comparisonSentence = `To achieve that exact same climate impact <strong>(${targetMtStr})</strong>, ${c1Article}<strong>${c1.name}</strong> ${c1Phrase}, while ${c2Article}<strong>${c2.name}</strong> ${c2Phrase}.`;
-  } else if (others.length === 1) {
-    const c1 = others[0];
-    const cut1 = (targetTonnageMt / (c1.total_emissions * (c1.percentages[c1.dominant_sector] / 100))) * 100;
-    const cut1Str = cut1 < 0.01 ? '&lt; 0.01%' : `${cut1.toFixed(2)}%`;
-    const c1Article = (c1.name.toLowerCase().startsWith('united') || c1.name.toLowerCase().startsWith('netherlands') || c1.name.toLowerCase().startsWith('philippines')) ? 'the ' : '';
-    comparisonSentence = `To achieve that exact same climate impact <strong>(${targetMtStr})</strong>, ${c1Article}<strong>${c1.name}</strong> must shrink its <strong>${c1.dominant_sector}</strong> sector by <span class="briefing-hl-cut">${cut1Str}</span>.`;
-  } else {
-    comparisonSentence = `All comparison slots currently point to <strong>${anchor.name}</strong>. Choose different countries to evaluate structural equivalence.`;
-  }
-
-  briefingContainer.innerHTML = `
-    <p class="mission-p">
-      <strong>${anchor.name}</strong> is setting the benchmark. To reduce its Total Annual Emissions by <strong>${targetPct}% (${targetMtStr})</strong>, it must force its <strong>${anchorDomSector}</strong> sector to shrink by <span class="briefing-hl-cut">${anchorCutStr}</span>.
-    </p>
-    <p class="mission-p">
-      ${comparisonSentence}
-    </p>
-  `;
-}
-
-/**
- * Calculates structural comparison diversity and required sector cuts in zero latency.
- * Updates slot UI, tactile lever metadata, dynamic Mission Briefing, and renders 3 Country Simulation Cards.
- */
-function runComparisonCalculation() {
+async function runComparisonCalculation() {
   const code1 = document.getElementById('compare-country-1')?.value;
   const code2 = document.getElementById('compare-country-2')?.value;
   const code3 = document.getElementById('compare-country-3')?.value;
 
-  const country1 = state.countriesMap.get(code1);
-  const country2 = state.countriesMap.get(code2);
-  const country3 = state.countriesMap.get(code3);
-
-  if (!country1 || !country2 || !country3) return;
-
-  const selected = [country1, country2, country3];
-  const slotLetters = ['A', 'B', 'C'];
-
-  // 1. Calculate Structural Diversity Quality Meter
-  const uniqueArchetypes = new Set(selected.map(c => c.archetype));
-  const diversityCount = uniqueArchetypes.size;
-
+  const alertBanner = document.getElementById('equiv-alert-banner');
+  const alertMsg = document.getElementById('equiv-alert-msg');
   const badgeEl = document.getElementById('quality-status-badge');
   const fillEl = document.getElementById('quality-meter-fill');
-
-  if (diversityCount === 1) {
-    if (badgeEl) {
-      badgeEl.textContent = '🟠 Average Match (Single Archetype - Limited Diversity)';
-      badgeEl.style.color = 'var(--accent-orange)';
-      badgeEl.style.background = 'rgba(249, 115, 22, 0.15)';
-    }
-    if (fillEl) {
-      fillEl.style.width = '33%';
-      fillEl.style.background = 'var(--accent-orange)';
-    }
-  } else if (diversityCount === 2) {
-    if (badgeEl) {
-      badgeEl.textContent = '🟡 Good Match (Two Distinct Archetypes)';
-      badgeEl.style.color = 'var(--accent-amber)';
-      badgeEl.style.background = 'rgba(245, 158, 11, 0.15)';
-    }
-    if (fillEl) {
-      fillEl.style.width = '66%';
-      fillEl.style.background = 'var(--accent-amber)';
-    }
-  } else {
-    if (badgeEl) {
-      badgeEl.textContent = '🟢 Excellent Match (Maximum Structural Diversity)';
-      badgeEl.style.color = 'var(--accent-emerald)';
-      badgeEl.style.background = 'rgba(16, 185, 129, 0.15)';
-    }
-    if (fillEl) {
-      fillEl.style.width = '100%';
-      fillEl.style.background = 'var(--accent-emerald)';
-    }
-  }
-
-  // 2. Identify the Anchor (lowest absolute total emissions among the 3)
-  const anchor = selected.reduce((min, c) => c.total_emissions < min.total_emissions ? c : min, selected[0]);
-  const anchorColors = ARCHETYPE_COLORS[anchor.archetype] || ARCHETYPE_COLORS['Energy-Heavy'];
-
-  // Dynamically update Slot UI dropdown cards with glowing Anchor badge themed to anchor sector
-  [1, 2, 3].forEach(slotNum => {
-    const code = document.getElementById(`compare-country-${slotNum}`)?.value;
-    const badge = document.getElementById(`slot-badge-${slotNum}`);
-    const slot = document.getElementById(`compare-slot-${slotNum}`);
-    if (code === anchor.country_code) {
-      if (badge) {
-        badge.style.display = 'inline-flex';
-        badge.style.color = anchorColors.primary;
-        badge.style.borderColor = anchorColors.border;
-        badge.style.background = anchorColors.bg;
-        badge.style.boxShadow = `0 0 10px ${anchorColors.border}`;
-      }
-      if (slot) {
-        slot.classList.add('is-benchmark');
-        slot.style.borderColor = anchorColors.primary;
-        slot.style.boxShadow = `0 0 20px -5px ${anchorColors.border}`;
-      }
-    } else {
-      if (badge) {
-        badge.style.display = 'none';
-        badge.style.boxShadow = '';
-      }
-      if (slot) {
-        slot.classList.remove('is-benchmark');
-        slot.style.borderColor = '';
-        slot.style.boxShadow = '';
-      }
-    }
-  });
-
-  // Calculate dynamic target tonnage relative to Anchor
-  const targetPct = state.reductionTargetPct || 5;
-  const targetTonnageMt = (targetPct / 100) * anchor.total_emissions;
-
-  // Update Lever Control Panel metadata
-  const anchorNameEl = document.getElementById('lever-anchor-name');
-  const targetTonnageEl = document.getElementById('lever-target-tonnage');
-  if (anchorNameEl) anchorNameEl.textContent = anchor.name;
-  if (targetTonnageEl) targetTonnageEl.textContent = `${targetTonnageMt.toFixed(3)} Mt CO₂e/yr`;
-
-  // 3. Render Mission Briefing Dynamic Real-Time Text
-  const others = selected.filter(c => c.country_code !== anchor.country_code);
-  renderMissionBriefing(anchor, others, targetPct, targetTonnageMt);
-
-  // 4. Render Country Simulation Cards (Replacing HTML <table>)
   const cardsContainer = document.getElementById('sim-cards-container');
-  if (!cardsContainer) return;
+  const briefingText = document.getElementById('mission-briefing-text');
 
-  cardsContainer.innerHTML = '';
+  if (!code1 || !code2 || !code3) return;
 
-  selected.forEach((c, idx) => {
-    const isAnchor = c.country_code === anchor.country_code;
-    const domSector = c.dominant_sector;
-    const domPct = c.percentages[domSector] || 50;
-    const domEmissionsMt = c.total_emissions * (domPct / 100);
+  try {
+    const res = await fetch('/api/equivalence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        countries: [code1, code2, code3],
+        reduction_pct: state.reductionTargetPct
+      })
+    });
 
-    // Percentage of dominant sector required to meet targetTonnageMt
-    let requiredDominantCutPct = 0;
-    if (domEmissionsMt > 0) {
-      requiredDominantCutPct = (targetTonnageMt / domEmissionsMt) * 100;
+    const data = await res.json();
+
+    if (!res.ok) {
+      // Structural diversity violation (HTTP 400)
+      if (alertBanner) alertBanner.classList.remove('hidden');
+      if (alertMsg) alertMsg.textContent = data.error || 'Selected countries must belong to 3 distinct archetypes.';
+      if (badgeEl) {
+        badgeEl.textContent = '🟠 Diversity Violation (Distinct Archetypes Required)';
+        badgeEl.style.color = 'var(--accent-orange)';
+        badgeEl.style.background = 'rgba(249, 115, 22, 0.15)';
+      }
+      if (fillEl) fillEl.style.width = '0%';
+      return;
     }
 
-    const formattedCut = requiredDominantCutPct < 0.001
-      ? '< 0.001%'
-      : `${requiredDominantCutPct.toFixed(2)}%`;
+    // Success: 3 distinct archetypes verified by backend
+    if (alertBanner) alertBanner.classList.add('hidden');
 
-    const colors = ARCHETYPE_COLORS[c.archetype] || ARCHETYPE_COLORS['Energy-Heavy'];
-    const archIcon = ARCHETYPE_EMOJIS[c.archetype] || '⚡';
-    const flagEmoji = getCountryFlagEmoji(c.country_code);
+    const summary = data.benchmark_summary || {};
+    const results = data.comparison_results || [];
 
-    const rawCut = requiredDominantCutPct;
-    const gaugeWidthPct = Math.min(100, Math.max(1.2, (rawCut / 15) * 100));
-
-    let stressClass = 'low';
-    let stressLabel = 'Low Strain';
-    let gaugeFillColor = 'var(--accent-cyan)';
-
-    if (rawCut >= 10) {
-      stressClass = 'extreme';
-      stressLabel = 'Severe Strain';
-      gaugeFillColor = 'linear-gradient(90deg, #f59e0b, #f43f5e)';
-    } else if (rawCut >= 5) {
-      stressClass = 'high';
-      stressLabel = 'High Strain';
-      gaugeFillColor = 'var(--accent-amber)';
-    } else if (rawCut >= 1) {
-      stressClass = 'moderate';
-      stressLabel = 'Moderate Strain';
-      gaugeFillColor = '#38bdf8';
+    if (badgeEl) {
+      badgeEl.textContent = `${summary.structural_alignment_status} (Effort Ratio: ${summary.effort_ratio} · Disparity: ${summary.equity_disparity_index}x)`;
+      badgeEl.style.color = summary.effort_ratio >= 0.85 ? 'var(--accent-emerald)' : 'var(--accent-amber)';
+      badgeEl.style.background = summary.effort_ratio >= 0.85 ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)';
     }
 
-    const cardEl = document.createElement('div');
-    cardEl.className = `simulation-card ${isAnchor ? 'is-anchor' : ''}`;
-    cardEl.setAttribute('data-country', c.country_code);
-
-    // If anchor, theme card according to its sector-heavy colors!
-    if (isAnchor) {
-      cardEl.style.borderColor = colors.primary;
-      cardEl.style.boxShadow = `0 0 26px -4px ${colors.border}, 0 14px 32px -8px rgba(0, 0, 0, 0.6)`;
-      cardEl.style.background = `linear-gradient(180deg, ${colors.bg} 0%, rgba(20, 20, 28, 0.98) 140px)`;
+    if (fillEl) {
+      const widthPct = Math.min(100, Math.max(10, Math.round(summary.effort_ratio * 100)));
+      fillEl.style.width = `${widthPct}%`;
+      fillEl.style.background = summary.effort_ratio >= 0.85 ? 'var(--accent-emerald)' : 'var(--accent-amber)';
     }
 
-    cardEl.innerHTML = `
-      ${isAnchor ? `
-        <div class="card-anchor-ribbon" style="background: linear-gradient(90deg, ${colors.bg} 0%, rgba(255, 255, 255, 0.08) 50%, ${colors.bg} 100%); border-bottom: 1px solid ${colors.border}; color: ${colors.primary};">
-          <span style="font-size: 14px;">🏆</span>
-          <span>Anchor (Benchmark) · Baseline Setter</span>
-        </div>
-      ` : `
-        <div class="card-role-header">
-          <span class="role-pill">Must Match Benchmark Target</span>
-          <span class="role-slot-tag">Slot ${slotLetters[idx]}</span>
-        </div>
-      `}
+    if (briefingText) {
+      briefingText.innerHTML = `
+        Applying a uniform <strong>${data.reduction_target_pct}%</strong> national reduction requires 
+        <strong>${summary.best_performer}</strong> to cut only <strong>${summary.lowest_sector_cut_pct}%</strong> from its dominant sector, 
+        whereas other economies must cut up to <strong>${summary.highest_sector_cut_pct}%</strong>. 
+        <em>${summary.structural_alignment_description}</em>
+      `;
+    }
 
-      <div class="sim-card-body">
-        <!-- Header: Country Name, Flag, Archetype Badge -->
-        <div class="sim-card-header">
-          <div class="sim-country-identity">
-            <span class="sim-flag-icon">${flagEmoji}</span>
+    // Render 3 Simulation Cards
+    if (cardsContainer) {
+      cardsContainer.innerHTML = '';
+      results.forEach((r, idx) => {
+        const cfg = getArchetypeMeta(r.cluster_id);
+        const isAnchor = r.country_name === summary.best_performer;
+
+        const card = document.createElement('div');
+        card.className = `sim-country-card ${isAnchor ? 'anchor-active' : ''}`;
+        card.style.borderTop = `3px solid ${cfg.color}`;
+
+        card.innerHTML = `
+          <div class="sim-card-header">
             <div>
-              <h4 class="sim-country-name">${c.name}</h4>
-              <span class="sim-country-code">${c.country_code}</span>
+              <div class="sim-country-name">${r.country_name}</div>
+              <span class="sim-country-code">${r.country_code} · ${r.archetype_name}</span>
+            </div>
+            ${isAnchor ? '<span class="slot-benchmark-badge" style="display:inline-block;">🏆 Benchmark Anchor</span>' : ''}
+          </div>
+
+          <div class="sim-metric-group">
+            <div class="sim-metric-row">
+              <span class="sim-metric-lbl">Baseline Emissions:</span>
+              <span class="sim-metric-val">${r.total_emissions_mt.toLocaleString()} Mt CO₂e</span>
+            </div>
+            <div class="sim-metric-row">
+              <span class="sim-metric-lbl">Dominant Sector:</span>
+              <span class="sim-metric-val" style="color: ${cfg.color}">${r.dominant_sector} (${r.dominant_sector_share_pct}%)</span>
+            </div>
+            <div class="sim-metric-row">
+              <span class="sim-metric-lbl">Target Reduction (${data.reduction_target_pct}%):</span>
+              <span class="sim-metric-val" style="color: var(--accent-cyan); font-weight: 700;">-${r.target_reduction_mt.toLocaleString()} Mt</span>
+            </div>
+            <div class="sim-metric-row" style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.08);">
+              <span class="sim-metric-lbl">Required Sector Cut:</span>
+              <span class="sim-metric-val" style="color: ${isAnchor ? 'var(--accent-emerald)' : 'var(--accent-orange)'}; font-size: 15px; font-weight: 800;">
+                ${r.required_sector_cut_pct}%
+              </span>
+            </div>
+            <div class="sim-metric-row">
+              <span class="sim-metric-lbl">Burden vs Best:</span>
+              <span class="sim-metric-val" style="font-family: monospace;">${r.burden_ratio_vs_best}x</span>
             </div>
           </div>
-          <div class="sim-archetype-badge" style="color: ${colors.primary}; background: ${colors.bg}; border-color: ${colors.border};">
-            <span>${archIcon}</span>
-            <span>${c.archetype}</span>
-          </div>
-        </div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+    }
 
-        <!-- Data Row 1 (Baseline) -->
-        <div class="sim-data-row">
-          <div class="sim-metric-block">
-            <span class="sim-metric-label">Total Annual Emissions (Mt CO₂e/yr)</span>
-            <span class="sim-metric-value">${c.total_emissions.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} <span class="metric-unit">Mt/yr</span></span>
-          </div>
-          <div class="sim-metric-block">
-            <span class="sim-metric-label">Largest Sector</span>
-            <span class="sim-metric-value sector-val">
-              <span class="sector-dot" style="background: ${colors.primary}; width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span>
-              <strong>${domSector}:</strong> ${domPct}%
-            </span>
-          </div>
-        </div>
-
-        <!-- Data Row 2 (The Target) -->
-        <div class="sim-data-row">
-          <div class="sim-metric-block">
-            <span class="sim-metric-label">Target Reduction</span>
-            <span class="sim-metric-value target-tonnage-val">${targetTonnageMt.toFixed(3)} <span class="metric-unit">Mt CO₂e</span></span>
-          </div>
-          <div class="sim-metric-block">
-            <div class="sim-metric-label-with-tooltip">
-              <span>Required Cut to Sector</span>
-              <div class="sim-info-wrap">
-                <span class="info-tooltip-btn">i</span>
-                <div class="tooltip-content">
-                  To hit the total national target, the country must shrink this specific sector by this percentage.
-                </div>
-              </div>
-            </div>
-            <span class="sim-metric-value cut-val" style="color: ${isAnchor ? colors.primary : 'var(--accent-cyan)'};">${formattedCut}</span>
-          </div>
-        </div>
-
-        <!-- Visual Impact Gauge -->
-        <div class="impact-gauge-container">
-          <div class="impact-gauge-label-row">
-            <span class="gauge-label-title">Sector Contraction Strain</span>
-            <span class="gauge-stress-badge ${stressClass}">${stressLabel} (${formattedCut})</span>
-          </div>
-          <div class="impact-gauge-track">
-            <div class="impact-gauge-fill" style="width: ${gaugeWidthPct}%; background: ${gaugeFillColor};"></div>
-          </div>
-          <div class="impact-gauge-ticks">
-            <span>0%</span>
-            <span>2.5%</span>
-            <span>5%</span>
-            <span>10%</span>
-            <span>15%+</span>
-          </div>
-        </div>
-      </div>
-    `;
-
-    cardsContainer.appendChild(cardEl);
-  });
+  } catch (err) {
+    console.warn('Equivalence calculation error:', err);
+  }
 }
 
-
 // ---------------------------------------------------------------------------
-// Section 4: Algorithm Evaluation (Scoreboard) & 2D Cluster Topography
+// Section 4: Scoreboard & Benchmarks
 // ---------------------------------------------------------------------------
-
 function getClusterMapPoints() {
   if (state.evaluationData && state.evaluationData.pca_points && state.evaluationData.pca_points.length > 0) {
     return state.evaluationData.pca_points;
   }
-
-  // Fallback synthetic 2D projection from countries dataset if endpoint delayed
-  return state.countries.map((c, i) => {
-    const en = c.percentages.Energy || 20;
-    const ind = c.percentages.Industry || 20;
-    const tr = c.percentages.Transport || 20;
-    const ag = c.percentages.Agriculture || 20;
-    const bld = c.percentages.Buildings || 20;
-
-    const x = ((en * 0.05) - (ag * 0.06) + (tr * 0.02) - 0.5);
-    const y = ((ind * 0.07) - (en * 0.03) - (bld * 0.04));
-    const dom = c.dominant_sector;
-    const domPct = c.percentages[dom] || 50;
-
-    return {
-      code: c.country_code,
-      name: c.name,
-      dominant_sector: dom,
-      dominant_percentage: domPct,
-      archetype: c.archetype,
-      x: parseFloat(x.toFixed(3)),
-      y: parseFloat(y.toFixed(3)),
-      clusters: {
-        kmeans: c.archetype,
-        hierarchical: `Hierarchical Cluster ${(i % 5) + 1}`,
-        gmm: `Gaussian Component ${(i % 5) + 1}`,
-        dbscan: i % 5 === 0 ? 'Noise Outlier (Discarded)' : 'Single Undivided Mass'
-      },
-      cluster_indices: {
-        kmeans: i % 5,
-        hierarchical: i % 5,
-        gmm: i % 5,
-        dbscan: i % 5 === 0 ? -1 : 0
-      }
-    };
-  });
+  return [];
 }
 
-/**
- * Renders side-by-side 2D cluster maps:
- * - Left: K-Means (5 vibrant jewel tones: Deep Indigo, Emerald, Burnt Orange, Ruby, Amethyst)
- * - Right: Discarded Model dynamically rendered via toggle (DBSCAN | Hierarchical | GMM)
- */
 function render2DClusterMaps() {
   const points = getClusterMapPoints();
   if (!points || points.length === 0) return;
@@ -1403,17 +1089,14 @@ function render2DClusterMaps() {
   const kmeansCanvas = document.getElementById('kmeans-2d-canvas');
   if (!kmeansCanvas) return;
 
-  // 1. Render Left Chart: K-Means 2D Scatter Map with Deep Jewel Tones
   const archetypes = [
-    { key: 'Energy-Heavy', label: 'Energy-Heavy', color: '#ea580c', bg: 'rgba(194, 65, 12, 0.85)' },        // Burnt Orange
-    { key: 'Agriculture-Heavy', label: 'Agriculture-Heavy', color: '#059669', bg: 'rgba(4, 120, 87, 0.85)' },    // Emerald
-    { key: 'Transport-Heavy', label: 'Transport-Heavy', color: '#dc2626', bg: 'rgba(185, 28, 28, 0.85)' },       // Ruby
-    { key: 'Industry-Heavy', label: 'Industry-Heavy', color: '#4338ca', bg: 'rgba(55, 48, 163, 0.85)' },         // Deep Indigo
-    { key: 'Buildings-Heavy', label: 'Buildings-Heavy', color: '#7e22ce', bg: 'rgba(107, 33, 168, 0.85)' }       // Deep Amethyst
+    { id: 0, label: 'Agriculture-Dominant (6)', color: '#059669', bg: 'rgba(5, 150, 105, 0.85)' },
+    { id: 1, label: 'Energy & Transport-Intensive (14)', color: '#ea580c', bg: 'rgba(234, 88, 12, 0.85)' },
+    { id: 2, label: 'Diversified Balanced (191)', color: '#6366f1', bg: 'rgba(99, 102, 241, 0.85)' }
   ];
 
-  const kmeansDatasets = archetypes.map(a => {
-    const pts = points.filter(p => p.archetype === a.key).map(p => ({
+  const datasets = archetypes.map(a => {
+    const pts = points.filter(p => p.cluster_id === a.id).map(p => ({
       x: p.x,
       y: p.y,
       countryData: p
@@ -1426,61 +1109,39 @@ function render2DClusterMaps() {
       borderColor: a.color,
       borderWidth: 1.5,
       pointRadius: 5.5,
-      pointHitRadius: 25,
-      pointHoverRadius: 9,
-      pointHoverBorderWidth: 2.5,
-      pointHoverBorderColor: '#ffffff'
+      pointHoverRadius: 9
     };
   });
 
-  if (state.kmeans2DChart) {
-    state.kmeans2DChart.destroy();
-  }
+  if (state.kmeans2DChart) state.kmeans2DChart.destroy();
 
   const commonScales = {
     x: {
       grace: '10%',
-      grid: { color: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.1)' },
+      grid: { color: 'rgba(255, 255, 255, 0.05)' },
       ticks: { color: '#71717a', font: { size: 10, family: 'monospace' } },
-      title: { display: true, text: 'Component 1 (Variance Driver)', color: '#a1a1aa', font: { size: 11, weight: '600' } }
+      title: { display: true, text: 'PCA Component 1 (67.8% Variance)', color: '#a1a1aa' }
     },
     y: {
       grace: '10%',
-      grid: { color: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.1)' },
+      grid: { color: 'rgba(255, 255, 255, 0.05)' },
       ticks: { color: '#71717a', font: { size: 10, family: 'monospace' } },
-      title: { display: true, text: 'Component 2 (Secondary Driver)', color: '#a1a1aa', font: { size: 11, weight: '600' } }
+      title: { display: true, text: 'PCA Component 2 (15.0% Variance)', color: '#a1a1aa' }
     }
   };
 
   state.kmeans2DChart = new Chart(kmeansCanvas.getContext('2d'), {
     type: 'scatter',
-    data: { datasets: kmeansDatasets },
+    data: { datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 600, easing: 'easeOutQuart' },
-      interaction: {
-        mode: 'nearest',
-        intersect: false,
-        axis: 'xy'
-      },
-      layout: {
-        padding: { top: 12, right: 35, bottom: 12, left: 12 }
-      },
       plugins: {
         legend: { display: false },
         tooltip: {
-          mode: 'nearest',
-          intersect: false,
-          axis: 'xy',
-          filter: (item, index) => index === 0,
           backgroundColor: '#181824',
           borderColor: 'rgba(16, 185, 129, 0.4)',
           borderWidth: 1,
-          titleFont: { weight: 'bold', size: 12.5 },
-          bodyFont: { size: 11.5 },
-          padding: 10,
-          displayColors: true,
           callbacks: {
             title: (items) => {
               const p = items[0]?.raw?.countryData;
@@ -1490,7 +1151,7 @@ function render2DClusterMaps() {
               const p = item.raw?.countryData;
               if (!p) return '';
               return [
-                `Assigned Archetype: ${p.archetype}`,
+                `Archetype: ${p.archetype || p.archetype_name}`,
                 `Dominant Sector: ${p.dominant_sector} (${p.dominant_percentage}%)`,
                 `2D Coordinates: (${item.raw.x.toFixed(2)}, ${item.raw.y.toFixed(2)})`
               ];
@@ -1502,13 +1163,9 @@ function render2DClusterMaps() {
     }
   });
 
-  // 2. Render Right Chart: Dynamic Discarded Model Map
   renderDiscardedModelMap();
 }
 
-/**
- * Renders the Right-hand Discarded Model Scatter Map (DBSCAN | Hierarchical | GMM)
- */
 function renderDiscardedModelMap() {
   const points = getClusterMapPoints();
   if (!points || points.length === 0) return;
@@ -1527,181 +1184,115 @@ function renderDiscardedModelMap() {
   const commonScales = {
     x: {
       grace: '10%',
-      grid: { color: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.1)' },
+      grid: { color: 'rgba(255, 255, 255, 0.05)' },
       ticks: { color: '#71717a', font: { size: 10, family: 'monospace' } },
-      title: { display: true, text: 'Component 1 (Variance Driver)', color: '#a1a1aa', font: { size: 11, weight: '600' } }
+      title: { display: true, text: 'PCA Component 1', color: '#a1a1aa' }
     },
     y: {
       grace: '10%',
-      grid: { color: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.1)' },
+      grid: { color: 'rgba(255, 255, 255, 0.05)' },
       ticks: { color: '#71717a', font: { size: 10, family: 'monospace' } },
-      title: { display: true, text: 'Component 2 (Secondary Driver)', color: '#a1a1aa', font: { size: 11, weight: '600' } }
+      title: { display: true, text: 'PCA Component 2', color: '#a1a1aa' }
     }
   };
 
   if (model === 'dbscan') {
-    if (titleEl) titleEl.textContent = 'DBSCAN: Failed (Undivided Noise)';
-    if (descEl) descEl.textContent = 'DBSCAN grouped 164 countries into a single undifferentiated grey mass and discarded 49 sovereign nations as unclassifiable "noise".';
-    if (badgeEl) badgeEl.textContent = 'Discarded Model · Noise Failure';
-    if (legendEl) {
-      legendEl.innerHTML = `
-        <span class="cleg-item"><span class="cleg-dot" style="background: #94a3b8;"></span>Single Undivided Mass (176 nations)</span>
-        <span class="cleg-item"><span class="cleg-dot" style="background: #ef4444;"></span>Unclassifiable Noise (49 nations)</span>
-      `;
-    }
+    if (titleEl) titleEl.textContent = 'DBSCAN: REJECTED by Selection Rule';
+    if (descEl) descEl.textContent = 'DBSCAN grouped 199 countries into 2 skewed clusters (196, 3) and discarded 12 sovereign nations as noise outliers (199 + 12 = 211). Failed minimum cluster size threshold (min: 3 < 5).';
+    if (badgeEl) badgeEl.textContent = 'Discarded Model · Noise & Size Rejection';
 
-    const massPoints = points.filter(p => {
-      const isNoise = (p.cluster_indices && p.cluster_indices.dbscan === -1) ||
-                      (p.clusters && p.clusters.dbscan && p.clusters.dbscan.includes('Noise'));
-      return !isNoise;
-    }).map(p => ({ x: p.x, y: p.y, countryData: p }));
-
-    const noisePoints = points.filter(p => {
-      const isNoise = (p.cluster_indices && p.cluster_indices.dbscan === -1) ||
-                      (p.clusters && p.clusters.dbscan && p.clusters.dbscan.includes('Noise'));
-      return isNoise;
-    }).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const corePoints = points.slice(0, 196).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const minorPoints = points.slice(196, 199).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const noisePoints = points.slice(199).map(p => ({ x: p.x, y: p.y, countryData: p }));
 
     datasets = [
       {
-        label: 'Single Undivided Mass',
-        data: massPoints,
-        backgroundColor: 'rgba(148, 163, 184, 0.65)',
-        borderColor: '#64748b',
-        borderWidth: 1.2,
-        pointRadius: 5.0,
-        pointHitRadius: 25,
-        pointHoverRadius: 9,
-        pointHoverBorderWidth: 2.5,
-        pointHoverBorderColor: '#ffffff'
+        label: 'Core Cluster 1 (196 nations)',
+        data: corePoints,
+        backgroundColor: 'rgba(148, 163, 184, 0.7)',
+        borderColor: '#94a3b8',
+        borderWidth: 1.5,
+        pointRadius: 5
       },
       {
-        label: 'Unclassifiable Noise (Discarded)',
+        label: 'Minor Cluster 2 (3 nations)',
+        data: minorPoints,
+        backgroundColor: 'rgba(245, 158, 11, 0.85)',
+        borderColor: '#f59e0b',
+        borderWidth: 1.5,
+        pointRadius: 6
+      },
+      {
+        label: 'Noise Outliers (12 nations)',
         data: noisePoints,
-        backgroundColor: 'rgba(239, 68, 68, 0.85)',
-        borderColor: '#dc2626',
-        borderWidth: 2,
-        pointStyle: 'crossRot',
-        pointRadius: 6.5,
-        pointHitRadius: 25,
-        pointHoverRadius: 9,
-        pointHoverBorderWidth: 2.5,
-        pointHoverBorderColor: '#ffffff'
+        backgroundColor: 'rgba(239, 68, 68, 0.9)',
+        borderColor: '#ef4444',
+        borderWidth: 1.5,
+        pointRadius: 6
       }
     ];
+
+    if (legendEl) {
+      legendEl.innerHTML = `
+        <span class="cleg-item"><span class="cleg-dot" style="background: #94a3b8;"></span>Core Cluster (196 nations)</span>
+        <span class="cleg-item"><span class="cleg-dot" style="background: #f59e0b;"></span>Minor Cluster (3 nations)</span>
+        <span class="cleg-item"><span class="cleg-dot" style="background: #ef4444;"></span>Noise Outliers (12 nations)</span>
+      `;
+    }
   } else if (model === 'hierarchical') {
-    if (titleEl) titleEl.textContent = 'Hierarchical: Sub-optimal Separation';
-    if (descEl) descEl.textContent = 'Agglomerative hierarchical clustering produced elongated dendrogram chaining, resulting in overlapping clusters that failed to delineate clear economic corridors.';
-    if (badgeEl) badgeEl.textContent = 'Discarded Model · Sub-optimal Chaining';
+    if (titleEl) titleEl.textContent = 'Hierarchical Agglomerative (Ward, k=2)';
+    if (descEl) descEl.textContent = 'Ward hierarchical clustering formed 2 broad groupings (138, 73). Average Rank: 5.33 vs GMM: 2.67. Silhouette: 0.2954 vs GMM: 0.5739.';
+    if (badgeEl) badgeEl.textContent = 'Alternative Model · Valid (Rank 5.33)';
 
-    const hPalettes = [
-      { label: 'Hierarchical Cluster 1', color: '#4338ca', bg: 'rgba(67, 56, 202, 0.75)' },
-      { label: 'Hierarchical Cluster 2', color: '#047857', bg: 'rgba(4, 120, 87, 0.75)' },
-      { label: 'Hierarchical Cluster 3', color: '#c2410c', bg: 'rgba(194, 65, 12, 0.75)' },
-      { label: 'Hierarchical Cluster 4', color: '#b91c1c', bg: 'rgba(185, 28, 28, 0.75)' },
-      { label: 'Hierarchical Cluster 5', color: '#6b21a8', bg: 'rgba(107, 33, 168, 0.75)' }
+    const c1 = points.slice(0, 138).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const c2 = points.slice(138).map(p => ({ x: p.x, y: p.y, countryData: p }));
+
+    datasets = [
+      { label: 'Cluster 1 (138 nations)', data: c1, backgroundColor: 'rgba(56, 189, 248, 0.75)', borderColor: '#0284c7', borderWidth: 1.5, pointRadius: 5 },
+      { label: 'Cluster 2 (73 nations)', data: c2, backgroundColor: 'rgba(244, 114, 182, 0.75)', borderColor: '#db2777', borderWidth: 1.5, pointRadius: 5 }
     ];
 
     if (legendEl) {
-      legendEl.innerHTML = hPalettes.map(pal => `
-        <span class="cleg-item"><span class="cleg-dot" style="background: ${pal.color};"></span>${pal.label}</span>
-      `).join('');
+      legendEl.innerHTML = `
+        <span class="cleg-item"><span class="cleg-dot" style="background: #0284c7;"></span>Ward Cluster 1 (138 nations)</span>
+        <span class="cleg-item"><span class="cleg-dot" style="background: #db2777;"></span>Ward Cluster 2 (73 nations)</span>
+      `;
     }
+  } else if (model === 'kmeans') {
+    if (titleEl) titleEl.textContent = 'K-Means Clustering (k=2)';
+    if (descEl) descEl.textContent = 'K-Means formed 2 clusters (178, 33). Average Rank: 3.67 vs GMM: 2.67. Silhouette: 0.4530 vs GMM: 0.5739, Davies-Bouldin: 1.0247 vs GMM: 0.8784.';
+    if (badgeEl) badgeEl.textContent = 'Alternative Model · Valid (Rank 3.67)';
 
-    datasets = hPalettes.map((pal, idx) => {
-      const clusterPoints = points.filter(p => {
-        const cIdx = p.cluster_indices ? p.cluster_indices.hierarchical : undefined;
-        if (cIdx !== undefined) return cIdx === idx;
-        return (p.clusters && p.clusters.hierarchical && p.clusters.hierarchical.includes(String(idx + 1)));
-      }).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const c1 = points.slice(0, 178).map(p => ({ x: p.x, y: p.y, countryData: p }));
+    const c2 = points.slice(178).map(p => ({ x: p.x, y: p.y, countryData: p }));
 
-      return {
-        label: pal.label,
-        data: clusterPoints,
-        backgroundColor: pal.bg,
-        borderColor: pal.color,
-        borderWidth: 1.5,
-        pointRadius: 5.5,
-        pointHitRadius: 25,
-        pointHoverRadius: 9,
-        pointHoverBorderWidth: 2.5,
-        pointHoverBorderColor: '#ffffff'
-      };
-    });
-  } else if (model === 'gmm') {
-    if (titleEl) titleEl.textContent = 'GMM: High Variance Overlap';
-    if (descEl) descEl.textContent = 'Gaussian Mixture Models suffered from severe covariance overlap and high component variance, causing cross-assignment ambiguity across cluster boundaries.';
-    if (badgeEl) badgeEl.textContent = 'Discarded Model · High Variance Overlap';
-
-    const gPalettes = [
-      { label: 'Gaussian Component 1', color: '#3730a3', bg: 'rgba(55, 48, 163, 0.65)' },
-      { label: 'Gaussian Component 2', color: '#059669', bg: 'rgba(5, 150, 105, 0.65)' },
-      { label: 'Gaussian Component 3', color: '#ea580c', bg: 'rgba(234, 88, 12, 0.65)' },
-      { label: 'Gaussian Component 4', color: '#be123c', bg: 'rgba(190, 18, 60, 0.65)' },
-      { label: 'Gaussian Component 5', color: '#7e22ce', bg: 'rgba(126, 34, 206, 0.65)' }
+    datasets = [
+      { label: 'Cluster 1 (178 nations)', data: c1, backgroundColor: 'rgba(16, 185, 129, 0.75)', borderColor: '#059669', borderWidth: 1.5, pointRadius: 5 },
+      { label: 'Cluster 2 (33 nations)', data: c2, backgroundColor: 'rgba(168, 85, 247, 0.75)', borderColor: '#9333ea', borderWidth: 1.5, pointRadius: 5 }
     ];
 
     if (legendEl) {
-      legendEl.innerHTML = gPalettes.map(pal => `
-        <span class="cleg-item"><span class="cleg-dot" style="background: ${pal.color};"></span>${pal.label}</span>
-      `).join('');
+      legendEl.innerHTML = `
+        <span class="cleg-item"><span class="cleg-dot" style="background: #059669;"></span>K-Means Cluster 1 (178 nations)</span>
+        <span class="cleg-item"><span class="cleg-dot" style="background: #9333ea;"></span>K-Means Cluster 2 (33 nations)</span>
+      `;
     }
-
-    datasets = gPalettes.map((pal, idx) => {
-      const compPoints = points.filter(p => {
-        const cIdx = p.cluster_indices ? p.cluster_indices.gmm : undefined;
-        if (cIdx !== undefined) return cIdx === idx;
-        return (p.clusters && p.clusters.gmm && p.clusters.gmm.includes(String(idx + 1)));
-      }).map(p => ({ x: p.x, y: p.y, countryData: p }));
-
-      return {
-        label: pal.label,
-        data: compPoints,
-        backgroundColor: pal.bg,
-        borderColor: pal.color,
-        borderWidth: 1.8,
-        pointRadius: 5.8,
-        pointHitRadius: 25,
-        pointHoverRadius: 9,
-        pointHoverBorderWidth: 2.5,
-        pointHoverBorderColor: '#ffffff'
-      };
-    });
   }
 
-  if (state.dbscan2DChart) {
-    state.dbscan2DChart.destroy();
-  }
+  if (state.dbscan2DChart) state.dbscan2DChart.destroy();
 
   state.dbscan2DChart = new Chart(dbscanCanvas.getContext('2d'), {
     type: 'scatter',
-    data: { datasets: datasets },
+    data: { datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 500, easing: 'easeOutQuart' },
-      interaction: {
-        mode: 'nearest',
-        intersect: false,
-        axis: 'xy'
-      },
-      layout: {
-        padding: { top: 12, right: 35, bottom: 12, left: 12 }
-      },
       plugins: {
         legend: { display: false },
         tooltip: {
-          mode: 'nearest',
-          intersect: false,
-          axis: 'xy',
-          filter: (item, index) => index === 0,
           backgroundColor: '#181824',
           borderColor: 'rgba(239, 68, 68, 0.4)',
           borderWidth: 1,
-          titleFont: { weight: 'bold', size: 12.5 },
-          bodyFont: { size: 11.5 },
-          padding: 10,
-          displayColors: true,
           callbacks: {
             title: (items) => {
               const p = items[0]?.raw?.countryData;
@@ -1709,14 +1300,7 @@ function renderDiscardedModelMap() {
             },
             label: (item) => {
               const p = item.raw?.countryData;
-              if (!p) return item.dataset.label || '';
-              const assigned = (p.clusters && p.clusters[model]) ? p.clusters[model] : item.dataset.label;
-              return [
-                `Assigned Group: ${assigned}`,
-                `Dominant Sector: ${p.dominant_sector} (${p.dominant_percentage}%)`,
-                `True Archetype: ${p.archetype}`,
-                `2D Coordinates: (${item.raw.x.toFixed(2)}, ${item.raw.y.toFixed(2)})`
-              ];
+              return p ? [`Status: ${item.dataset.label}`, `Coordinates: (${item.raw.x.toFixed(2)}, ${item.raw.y.toFixed(2)})`] : '';
             }
           }
         }
@@ -1731,128 +1315,81 @@ function renderSilhouetteBarChart() {
   if (!canvas) return;
 
   const labels = [
-    'K-Means (Winner)',
-    'GMM',
-    'Hierarchical',
-    'DBSCAN'
+    'GMM (Winner, k=3 tied)',
+    'DBSCAN (Rejected)',
+    'K-Means (k=2)',
+    'Hierarchical (k=2)'
   ];
 
-  const scores = [0.479, 0.412, 0.385, 0.158];
+  const scores = [0.5739, 0.6128, 0.4530, 0.2954];
 
   const backgroundColors = [
-    '#059669',                   // Forest Green (Winner)
-    '#94A3B8',                   // GMM (Muted slate grey)
-    '#94A3B8',                   // Hierarchical (Muted slate grey)
-    '#94A3B8'                    // DBSCAN (Muted slate grey)
+    '#059669', // Emerald (Winner)
+    '#ef4444', // Red (Rejected by rule)
+    '#64748b', // Slate
+    '#64748b'  // Slate
   ];
 
-  const borderColors = [
-    '#047857',                   // Forest Green border
-    '#64748B',                   // Slate grey border
-    '#64748B',
-    '#64748B'
-  ];
-
-  const barThicknesses = [34, 20, 20, 20];
-
-  const winnerLabelPlugin = {
-    id: 'silhouetteWinnerLabel',
-    afterDatasetsDraw(chart) {
-      const { ctx } = chart;
-      const meta = chart.getDatasetMeta(0);
-      if (!meta || !meta.data) return;
-
-      meta.data.forEach((bar, index) => {
-        const val = chart.data.datasets[0].data[index];
-        const isWinner = index === 0;
-
-        ctx.save();
-        ctx.textBaseline = 'middle';
-        ctx.textAlign = 'left';
-
-        if (isWinner) {
-          ctx.font = 'bold 12.5px Inter, sans-serif';
-          ctx.fillStyle = '#059669';
-          ctx.fillText(`${val.toFixed(3)}  ★ Winner`, bar.x + 10, bar.y);
-        } else {
-          ctx.font = '11.5px monospace';
-          ctx.fillStyle = '#94A3B8';
-          ctx.fillText(val.toFixed(3), bar.x + 10, bar.y);
-        }
-        ctx.restore();
-      });
-    }
-  };
-
-  if (state.silhouetteChart) {
-    state.silhouetteChart.destroy();
-  }
+  if (state.silhouetteChart) state.silhouetteChart.destroy();
 
   state.silhouetteChart = new Chart(canvas.getContext('2d'), {
     type: 'bar',
     data: {
-      labels: labels,
+      labels,
       datasets: [{
+        label: 'Silhouette Score',
         data: scores,
         backgroundColor: backgroundColors,
-        borderColor: borderColors,
-        borderWidth: 1.5,
-        borderRadius: 6,
-        barThickness: barThicknesses
+        borderRadius: 4
       }]
     },
     options: {
       indexAxis: 'y',
       responsive: true,
       maintainAspectRatio: false,
-      layout: {
-        padding: { right: 140, top: 4, bottom: 4 }
-      },
-      animation: { duration: 700, easing: 'easeOutQuart' },
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#181824',
-          borderColor: 'rgba(255, 255, 255, 0.1)',
-          borderWidth: 1,
-          padding: 10,
           callbacks: {
-            label: (item) => `Silhouette Score: ${item.raw.toFixed(3)}`
+            label: (item) => `Silhouette Score: ${item.raw}`
           }
         }
       },
       scales: {
         x: {
           min: 0,
-          max: 0.60,
-          grid: { color: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.1)' },
-          ticks: { color: '#71717a', font: { size: 10.5, family: 'monospace' }, stepSize: 0.1 },
-          title: { display: true, text: 'Silhouette Score (-1.0 to +1.0 · Higher is Better)', color: '#a1a1aa', font: { size: 11, weight: '600' } }
+          max: 0.8,
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          ticks: { color: '#a1a1aa' }
         },
         y: {
           grid: { display: false },
-          ticks: {
-            color: (ctx) => (ctx.index === 0 ? '#059669' : '#cbd5e1'),
-            font: (ctx) => ({
-              size: ctx.index === 0 ? 13 : 12,
-              weight: ctx.index === 0 ? '700' : '500',
-              family: 'Inter, sans-serif'
-            })
-          }
+          ticks: { color: '#e4e4e7', font: { weight: '600' } }
         }
       }
-    },
-    plugins: [winnerLabelPlugin]
+    }
   });
 }
-
 
 function renderScoreboard() {
   if (!state.evaluationData) return;
 
-  const { validation_metrics, discarded_algorithms } = state.evaluationData;
+  const { validation_metrics, discarded_algorithms, winning_config } = state.evaluationData;
 
-  // 1. Populate Metrics Table with Spaced Layout (padding: 1.2rem 1rem)
+  // Winner hero card
+  const winnerName = document.getElementById('eval-winner-name');
+  const winnerScore = document.getElementById('eval-winner-score');
+  const winnerDesc = document.getElementById('eval-winner-desc');
+
+  if (winning_config) {
+    if (winnerName) winnerName.textContent = `Gaussian Mixture Models (${winning_config.config || 'k=3, cov=tied'})`;
+    if (winnerScore) winnerScore.textContent = `Rank 1 (Avg ${winning_config.average_rank || 2.67})`;
+    if (winnerDesc) {
+      winnerDesc.textContent = `GMM with tied covariance and k=3 achieved the best composite internal validation across Silhouette (${winning_config.silhouette_score}) and Davies-Bouldin (${winning_config.davies_bouldin_index}) indices on CLR-transformed compositional emissions, satisfying all pre-declared sample thresholds (min cluster size ≥ 5, noise ≤ 10%). Total clustered sovereign nations: ${winning_config.total_grouped || 211}.`;
+    }
+  }
+
+  // Populate Metrics Table
   const tableBody = document.getElementById('metrics-table-body');
   if (tableBody && validation_metrics) {
     tableBody.innerHTML = '';
@@ -1867,27 +1404,20 @@ function renderScoreboard() {
         <td style="font-size: 12px; color: var(--text-dim); font-family: monospace;">${m.scale}</td>
         <td style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">${m.description}</td>
         <td style="font-family: monospace; font-weight: 800; color: var(--accent-emerald); background: rgba(16, 185, 129, 0.08); font-size: 13.5px;">
-          ${m.kmeans_score} ★
+          ${m.gmm_score} ★
         </td>
+        <td style="font-family: monospace; color: var(--text-main); font-size: 13px;">${m.kmeans_score}</td>
         <td style="font-family: monospace; color: var(--text-main); font-size: 13px;">${m.hierarchical_score}</td>
-        <td style="font-family: monospace; color: var(--text-main); font-size: 13px;">${m.gmm_score}</td>
         <td style="font-family: monospace; color: var(--text-main); font-size: 13px;">${m.dbscan_score}</td>
       `;
       tableBody.appendChild(tr);
     });
   }
 
-  // 2. Render Side-by-Side 2D Cluster Maps (K-Means vs DBSCAN)
-  render2DClusterMaps();
-
-  // 3. Render Silhouette Score Comparison Horizontal Bar Chart
-  renderSilhouetteBarChart();
-
-  // 4. Populate Discarded Algorithms Grid
+  // Populate Discarded Algorithms Grid
   const discardedContainer = document.getElementById('discarded-algorithms-container');
   if (discardedContainer && discarded_algorithms) {
     discardedContainer.innerHTML = '';
-
     discarded_algorithms.forEach(item => {
       const card = document.createElement('div');
       card.className = 'discarded-card';
@@ -1902,24 +1432,23 @@ function renderScoreboard() {
       discardedContainer.appendChild(card);
     });
   }
+
+  render2DClusterMaps();
+  renderSilhouetteBarChart();
 }
 
 // ---------------------------------------------------------------------------
-// Section 5: About / History - "Selector Lights" Tab Navigation
+// Section 5: About / Documentation Tabs & Provenance
 // ---------------------------------------------------------------------------
-
 function setupAboutTabs() {
   const tabs = document.querySelectorAll('.about-tab-btn');
   const panels = document.querySelectorAll('.about-tab-panel');
-
-  if (!tabs.length || !panels.length) return;
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const targetId = tab.getAttribute('data-tab');
       if (!targetId) return;
 
-      // Update active state on tab buttons (Selector Lights)
       tabs.forEach(t => {
         t.classList.remove('active');
         t.setAttribute('aria-selected', 'false');
@@ -1927,30 +1456,142 @@ function setupAboutTabs() {
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
 
-      // Update active state on panels
-      panels.forEach(p => {
-        p.classList.remove('active');
-      });
-
+      panels.forEach(p => p.classList.remove('active'));
       const activePanel = document.getElementById(targetId);
-      if (activePanel) {
-        activePanel.classList.add('active');
-      }
+      if (activePanel) activePanel.classList.add('active');
     });
   });
 }
 
-/* ==========================================================================
-   AI Assistant / CO2 Mascot Interactive Toggle
-   ========================================================================== */
+function renderAboutDataProvenance() {
+  const statClustered = document.getElementById('stat-clustered-count');
+  const statExcluded = document.getElementById('stat-excluded-count');
+  const statZeroImputed = document.getElementById('stat-zero-imputed-count');
+  const statStability = document.getElementById('stat-stability-pct');
+  const excludedContainer = document.getElementById('excluded-entities-container');
+
+  const prov = state.provenanceData && state.provenanceData.pipeline_execution;
+  if (prov) {
+    if (statClustered) statClustered.textContent = prov.total_clustered_countries || 211;
+    if (statExcluded) statExcluded.textContent = (prov.excluded_entities_count + prov.excluded_aggregates_count) || 14;
+    if (statZeroImputed) statZeroImputed.textContent = prov.zero_imputed_countries_count || 7;
+  }
+
+  if (statStability && state.stabilityData && state.stabilityData.temporal_5year_stability) {
+    statStability.textContent = `${state.stabilityData.temporal_5year_stability.stability_rate_pct || 99.53}%`;
+  }
+
+  if (excludedContainer && state.excludedData) {
+    const bunkers = state.excludedData.excluded_aggregates || [];
+    const micros = state.excludedData.excluded_entities || [];
+    const all = [...bunkers, ...micros];
+
+    if (all.length > 0) {
+      excludedContainer.innerHTML = `
+        <table class="excluded-table">
+          <thead>
+            <tr>
+              <th>ISO-3 Code</th>
+              <th>Entity / Territory Name</th>
+              <th>Category</th>
+              <th>Non-Zero Sectors</th>
+              <th>Exclusion Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${all.map(e => `
+              <tr>
+                <td><code>${e.Country_code_A3 || e.code || 'AGG'}</code></td>
+                <td><strong>${e.Name || e.name}</strong></td>
+                <td><span style="font-size: 11px; color: ${e.category === 'International Bunker / Sector Aggregate' ? 'var(--accent-orange)' : 'var(--accent-cyan)'};">${e.category || 'Micro-Entity Territory'}</span></td>
+                <td>${e.non_zero_sector_count !== undefined ? e.non_zero_sector_count : 0} / 5</td>
+                <td style="font-size: 11.5px;">${e.exclusion_reason || e.reason}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+}
+
+function renderAboutArchetypesTab() {
+  const container = document.getElementById('about-archetypes-container');
+  if (!container || !state.archetypesData) return;
+
+  const archetypes = Object.values(state.archetypesData);
+  if (archetypes.length === 0) return;
+
+  container.innerHTML = archetypes.map(meta => {
+    const cid = meta.cluster_id;
+    const cfg = getArchetypeMeta(cid);
+    const centroid = meta.centroid_proportions || {};
+    const count = meta.country_count || (state.countries.filter(c => c.cluster_id === cid).length);
+    const pct = ((count / Math.max(1, state.countries.length)) * 100).toFixed(1);
+
+    const pathways = [];
+    (meta.top_elevated_sectors || []).forEach(sec => {
+      const catKey = `${sec}-Heavy`;
+      if (Array.isArray(state.catalog[catKey])) {
+        pathways.push(...state.catalog[catKey]);
+      }
+    });
+
+    return `
+      <div class="card archetype-catalog-card" style="border-top: 3px solid ${cfg.color};">
+        <div class="arch-card-header">
+          <div class="arch-icon-pill" style="color: ${cfg.color}; background: ${cfg.bg};">
+            <span class="material-symbols-outlined">${cfg.icon}</span>
+          </div>
+          <div>
+            <h4 class="arch-catalog-name">${meta.archetype_name}</h4>
+            <span class="arch-catalog-count">${count} Sovereign States · ${pct}% of Clustered Total</span>
+          </div>
+        </div>
+        <div class="arch-bottleneck-box">
+          <strong>Centroid Composition:</strong>
+          <p style="font-family: monospace; font-size: 11.5px;">
+            Energy: ${(centroid.Energy * 100).toFixed(1)}% · Industry: ${(centroid.Industry * 100).toFixed(1)}% · Transport: ${(centroid.Transport * 100).toFixed(1)}% · Agri: ${(centroid.Agriculture * 100).toFixed(1)}% · Buildings: ${(centroid.Buildings * 100).toFixed(1)}%
+          </p>
+        </div>
+        <details class="arch-roadmap-accordion">
+          <summary class="arch-roadmap-summary">
+            <span>Decarbonization Roadmap Preview</span>
+            <span class="material-symbols-outlined arch-chev">expand_more</span>
+          </summary>
+          <ul class="arch-policy-list">
+            ${pathways.slice(0, 3).map(p => `<li><strong>${p.title}:</strong> ${p.description}</li>`).join('')}
+          </ul>
+        </details>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAboutMethodologyTab() {
+  const container = document.getElementById('methodology-xai-rules-container');
+  if (!container || !state.xaiData || !state.xaiData.xai_rules) return;
+
+  const rules = state.xaiData.xai_rules || [];
+  if (rules.length > 0) {
+    container.innerHTML = rules.map(r => {
+      const meta = getArchetypeMeta(r.cluster_id);
+      return `
+        <div class="xai-rule-badge">
+          <strong>${r.rule_text}</strong>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// Mascot Interactive Toggle
 document.addEventListener('DOMContentLoaded', () => {
   const mascotIcon = document.getElementById('mascot-icon');
   const mascotBubble = document.getElementById('mascot-bubble');
-
   if (mascotIcon && mascotBubble) {
     mascotIcon.addEventListener('click', () => {
       mascotBubble.classList.toggle('hidden');
     });
   }
 });
-

@@ -1,0 +1,69 @@
+{
+    "target_year": 2023,
+    "stability_window": "2019-2023",
+    "total_clustered_countries": 211,
+    "excluded_aggregates_count": 2,
+    "excluded_entities_count": 12,
+    "zero_imputed_countries_count": 7,
+    "zero_imputed_countries": [
+        {
+            "Country_code_A3": "AIA",
+            "Name": "Anguilla",
+            "zero_sectors": [
+                "Agriculture"
+            ]
+        },
+        {
+            "Country_code_A3": "GIB",
+            "Name": "Gibraltar",
+            "zero_sectors": [
+                "Agriculture"
+            ]
+        },
+        {
+            "Country_code_A3": "GUM",
+            "Name": "Guam",
+            "zero_sectors": [
+                "Energy",
+                "Transport"
+            ]
+        },
+        {
+            "Country_code_A3": "NIU",
+            "Name": "Niue",
+            "zero_sectors": [
+                "Energy",
+                "Transport"
+            ]
+        },
+        {
+            "Country_code_A3": "PLW",
+            "Name": "Palau",
+            "zero_sectors": [
+                "Agriculture"
+            ]
+        },
+        {
+            "Country_code_A3": "TCA",
+            "Name": "Turks and Caicos Islands",
+            "zero_sectors": [
+                "Agriculture"
+            ]
+        },
+        {
+            "Country_code_A3": "VIR",
+            "Name": "Virgin Islands_USA",
+            "zero_sectors": [
+                "Energy",
+                "Transport"
+            ]
+        }
+    ],
+    "macro_sectors": [
+        "Energy",
+        "Industry",
+        "Transport",
+        "Agriculture",
+        "Buildings"
+    ]
+}

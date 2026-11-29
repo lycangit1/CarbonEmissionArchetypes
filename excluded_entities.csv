@@ -1,0 +1,13 @@
+Country_code_A3,Name,non_zero_sector_count,active_sectors,exclusion_reason
+ASM,American Samoa,2,"Industry=0.3822 Gg, Agriculture=5.0134 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.3822 Gg, Agriculture=5.0134 Gg)"
+FRO,Faroe Islands,2,"Industry=0.6965 Gg, Agriculture=72.4196 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.6965 Gg, Agriculture=72.4196 Gg)"
+FSM,"Micronesia, Federated States of",2,"Industry=0.7688 Gg, Agriculture=52.6020 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.7688 Gg, Agriculture=52.6020 Gg)"
+MHL,Marshall Islands,1,Industry=0.3644 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.3644 Gg)
+MNP,Northern Mariana Islands,1,Industry=0.3865 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.3865 Gg)
+MYT,Mayotte,1,Industry=0.4782 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.4782 Gg)
+NFK,Norfolk Island,1,Industry=0.0027 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.0027 Gg)
+NRU,Nauru,2,"Industry=0.0840 Gg, Agriculture=0.5692 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0840 Gg, Agriculture=0.5692 Gg)"
+PCN,Pitcairn,1,Industry=0.0001 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.0001 Gg)
+TKL,Tokelau,2,"Industry=0.1045 Gg, Agriculture=0.5236 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.1045 Gg, Agriculture=0.5236 Gg)"
+TUV,Tuvalu,2,"Industry=0.0843 Gg, Agriculture=2.9526 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0843 Gg, Agriculture=2.9526 Gg)"
+WLF,Wallis and Futuna,2,"Industry=0.0894 Gg, Agriculture=7.1735 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0894 Gg, Agriculture=7.1735 Gg)"

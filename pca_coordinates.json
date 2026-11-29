@@ -1,0 +1,3657 @@
+{
+    "pca_2d": {
+        "explained_variance_ratio": [
+            0.6779019393505061,
+            0.1496479392282879
+        ],
+        "total_explained_variance": 0.827549878578794,
+        "loadings": {
+            "Energy": [
+                -0.44436458909157833,
+                -0.5068353468915461
+            ],
+            "Industry": [
+                -0.05857006492381922,
+                0.5255560205932951
+            ],
+            "Transport": [
+                -0.3732895377641213,
+                -0.18847925175533284
+            ],
+            "Agriculture": [
+                0.8095149521808134,
+                -0.37172523603062957
+            ],
+            "Buildings": [
+                0.06670923959870577,
+                0.5414838140842149
+            ]
+        },
+        "points": [
+            {
+                "country_code": "ABW",
+                "country_name": "Aruba",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.1737,
+                "y": 0.4293
+            },
+            {
+                "country_code": "AFG",
+                "country_name": "Afghanistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4575,
+                "y": -0.469
+            },
+            {
+                "country_code": "AGO",
+                "country_name": "Angola",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2945,
+                "y": -0.4748
+            },
+            {
+                "country_code": "AIA",
+                "country_name": "Anguilla",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -7.6654,
+                "y": 1.0172
+            },
+            {
+                "country_code": "ALB",
+                "country_name": "Albania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.2008,
+                "y": 1.051
+            },
+            {
+                "country_code": "ANT",
+                "country_name": "Netherlands Antilles",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.352,
+                "y": 1.294
+            },
+            {
+                "country_code": "ARE",
+                "country_name": "United Arab Emirates",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.5739,
+                "y": -0.3758
+            },
+            {
+                "country_code": "ARG",
+                "country_name": "Argentina",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1219,
+                "y": -0.0563
+            },
+            {
+                "country_code": "ARM",
+                "country_name": "Armenia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2449,
+                "y": 0.5634
+            },
+            {
+                "country_code": "ATG",
+                "country_name": "Antigua and Barbuda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.1915,
+                "y": -0.4719
+            },
+            {
+                "country_code": "AUS",
+                "country_name": "Australia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2304,
+                "y": -0.9686
+            },
+            {
+                "country_code": "AUT",
+                "country_name": "Austria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3377,
+                "y": 0.4516
+            },
+            {
+                "country_code": "AZE",
+                "country_name": "Azerbaijan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1289,
+                "y": 0.0992
+            },
+            {
+                "country_code": "BDI",
+                "country_name": "Burundi",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.8063,
+                "y": -0.3525
+            },
+            {
+                "country_code": "BEL",
+                "country_name": "Belgium",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2681,
+                "y": 1.1082
+            },
+            {
+                "country_code": "BEN",
+                "country_name": "Benin",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.878,
+                "y": -0.1203
+            },
+            {
+                "country_code": "BFA",
+                "country_name": "Burkina Faso",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9742,
+                "y": -0.244
+            },
+            {
+                "country_code": "BGD",
+                "country_name": "Bangladesh",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1126,
+                "y": -0.1213
+            },
+            {
+                "country_code": "BGR",
+                "country_name": "Bulgaria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2967,
+                "y": -0.6071
+            },
+            {
+                "country_code": "BHR",
+                "country_name": "Bahrain",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -4.6069,
+                "y": -0.0101
+            },
+            {
+                "country_code": "BHS",
+                "country_name": "Bahamas",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.3987,
+                "y": 0.076
+            },
+            {
+                "country_code": "BIH",
+                "country_name": "Bosnia and Herzegovina",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9647,
+                "y": -0.5128
+            },
+            {
+                "country_code": "BLR",
+                "country_name": "Belarus",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7742,
+                "y": -0.4293
+            },
+            {
+                "country_code": "BLZ",
+                "country_name": "Belize",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9343,
+                "y": -1.2593
+            },
+            {
+                "country_code": "BMU",
+                "country_name": "Bermuda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.4082,
+                "y": 0.3255
+            },
+            {
+                "country_code": "BOL",
+                "country_name": "Bolivia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3398,
+                "y": -0.7279
+            },
+            {
+                "country_code": "BRA",
+                "country_name": "Brazil",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5929,
+                "y": -0.4133
+            },
+            {
+                "country_code": "BRB",
+                "country_name": "Barbados",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9292,
+                "y": -0.0699
+            },
+            {
+                "country_code": "BRN",
+                "country_name": "Brunei Darussalam",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.8503,
+                "y": -0.9772
+            },
+            {
+                "country_code": "BTN",
+                "country_name": "Bhutan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8422,
+                "y": 1.5893
+            },
+            {
+                "country_code": "BWA",
+                "country_name": "Botswana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2842,
+                "y": -1.0528
+            },
+            {
+                "country_code": "CAF",
+                "country_name": "Central African Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.1352,
+                "y": -0.2436
+            },
+            {
+                "country_code": "CAN",
+                "country_name": "Canada",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4784,
+                "y": 0.1603
+            },
+            {
+                "country_code": "CHE",
+                "country_name": "Switzerland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2639,
+                "y": 1.0835
+            },
+            {
+                "country_code": "CHL",
+                "country_name": "Chile",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3201,
+                "y": 0.4779
+            },
+            {
+                "country_code": "CHN",
+                "country_name": "China",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7595,
+                "y": 0.2251
+            },
+            {
+                "country_code": "CIV",
+                "country_name": "Cote d'Ivoire",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1632,
+                "y": 0.1532
+            },
+            {
+                "country_code": "CMR",
+                "country_name": "Cameroon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8621,
+                "y": -0.1857
+            },
+            {
+                "country_code": "COD",
+                "country_name": "Congo_the Democratic Republic of the",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.364,
+                "y": -0.0661
+            },
+            {
+                "country_code": "COG",
+                "country_name": "Congo",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0298,
+                "y": -1.2714
+            },
+            {
+                "country_code": "COK",
+                "country_name": "Cook Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9688,
+                "y": 0.4165
+            },
+            {
+                "country_code": "COL",
+                "country_name": "Colombia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9215,
+                "y": -0.6235
+            },
+            {
+                "country_code": "COM",
+                "country_name": "Comoros",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.195,
+                "y": -0.3203
+            },
+            {
+                "country_code": "CPV",
+                "country_name": "Cape Verde",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0373,
+                "y": 0.0951
+            },
+            {
+                "country_code": "CRI",
+                "country_name": "Costa Rica",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 3.1289,
+                "y": 1.8661
+            },
+            {
+                "country_code": "CUB",
+                "country_name": "Cuba",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9931,
+                "y": -0.0244
+            },
+            {
+                "country_code": "CYM",
+                "country_name": "Cayman Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.1831,
+                "y": -0.0172
+            },
+            {
+                "country_code": "CYP",
+                "country_name": "Cyprus",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7867,
+                "y": 0.153
+            },
+            {
+                "country_code": "CZE",
+                "country_name": "Czech Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6443,
+                "y": 0.1621
+            },
+            {
+                "country_code": "DEU",
+                "country_name": "Germany",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4887,
+                "y": 0.6261
+            },
+            {
+                "country_code": "DJI",
+                "country_name": "Djibouti",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0155,
+                "y": -0.2267
+            },
+            {
+                "country_code": "DMA",
+                "country_name": "Dominica",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5005,
+                "y": -1.2291
+            },
+            {
+                "country_code": "DNK",
+                "country_name": "Denmark",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.576,
+                "y": -0.0477
+            },
+            {
+                "country_code": "DOM",
+                "country_name": "Dominican Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2081,
+                "y": -0.4111
+            },
+            {
+                "country_code": "DZA",
+                "country_name": "Algeria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0021,
+                "y": 0.3056
+            },
+            {
+                "country_code": "ECU",
+                "country_name": "Ecuador",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0123,
+                "y": -0.2919
+            },
+            {
+                "country_code": "EGY",
+                "country_name": "Egypt",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6614,
+                "y": 0.1227
+            },
+            {
+                "country_code": "ERI",
+                "country_name": "Eritrea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.3027,
+                "y": -1.4262
+            },
+            {
+                "country_code": "ESH",
+                "country_name": "Western Sahara",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3096,
+                "y": -0.3079
+            },
+            {
+                "country_code": "ESP",
+                "country_name": "Spain",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0228,
+                "y": 0.245
+            },
+            {
+                "country_code": "EST",
+                "country_name": "Estonia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0701,
+                "y": -1.435
+            },
+            {
+                "country_code": "ETH",
+                "country_name": "Ethiopia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.3751,
+                "y": -0.2906
+            },
+            {
+                "country_code": "FIN",
+                "country_name": "Finland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0686,
+                "y": 0.1832
+            },
+            {
+                "country_code": "FJI",
+                "country_name": "Fiji",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5789,
+                "y": 0.205
+            },
+            {
+                "country_code": "FLK",
+                "country_name": "Falkland Islands (Malvinas)",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.8283,
+                "y": -2.4103
+            },
+            {
+                "country_code": "FRA",
+                "country_name": "France",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4263,
+                "y": 0.6368
+            },
+            {
+                "country_code": "GAB",
+                "country_name": "Gabon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.4269,
+                "y": 0.1559
+            },
+            {
+                "country_code": "GBR",
+                "country_name": "United Kingdom",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0577,
+                "y": 0.4983
+            },
+            {
+                "country_code": "GEO",
+                "country_name": "Georgia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4175,
+                "y": 1.1616
+            },
+            {
+                "country_code": "GHA",
+                "country_name": "Ghana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0697,
+                "y": -0.7114
+            },
+            {
+                "country_code": "GIB",
+                "country_name": "Gibraltar",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.2958,
+                "y": -4.1042
+            },
+            {
+                "country_code": "GIN",
+                "country_name": "Guinea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0925,
+                "y": -0.2416
+            },
+            {
+                "country_code": "GLP",
+                "country_name": "Guadeloupe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3576,
+                "y": -0.6573
+            },
+            {
+                "country_code": "GMB",
+                "country_name": "Gambia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.2536,
+                "y": -0.8608
+            },
+            {
+                "country_code": "GNB",
+                "country_name": "Guinea-Bissau",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.2334,
+                "y": -0.8109
+            },
+            {
+                "country_code": "GNQ",
+                "country_name": "Equatorial Guinea",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.0502,
+                "y": 0.7497
+            },
+            {
+                "country_code": "GRC",
+                "country_name": "Greece",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4398,
+                "y": 0.088
+            },
+            {
+                "country_code": "GRD",
+                "country_name": "Grenada",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6655,
+                "y": -0.5886
+            },
+            {
+                "country_code": "GRL",
+                "country_name": "Greenland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6968,
+                "y": 2.0272
+            },
+            {
+                "country_code": "GTM",
+                "country_name": "Guatemala",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0672,
+                "y": 0.4425
+            },
+            {
+                "country_code": "GUF",
+                "country_name": "French Guiana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4826,
+                "y": -0.4837
+            },
+            {
+                "country_code": "GUM",
+                "country_name": "Guam",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.5556,
+                "y": 5.9648
+            },
+            {
+                "country_code": "GUY",
+                "country_name": "Guyana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2178,
+                "y": -1.0893
+            },
+            {
+                "country_code": "HKG",
+                "country_name": "Hong Kong",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -4.4852,
+                "y": 0.366
+            },
+            {
+                "country_code": "HND",
+                "country_name": "Honduras",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7428,
+                "y": -0.4759
+            },
+            {
+                "country_code": "HRV",
+                "country_name": "Croatia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2471,
+                "y": 0.824
+            },
+            {
+                "country_code": "HTI",
+                "country_name": "Haiti",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8737,
+                "y": -0.7501
+            },
+            {
+                "country_code": "HUN",
+                "country_name": "Hungary",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0554,
+                "y": 0.6644
+            },
+            {
+                "country_code": "IDN",
+                "country_name": "Indonesia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3156,
+                "y": -0.6409
+            },
+            {
+                "country_code": "IND",
+                "country_name": "India",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3951,
+                "y": -0.0972
+            },
+            {
+                "country_code": "IRL",
+                "country_name": "Ireland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1759,
+                "y": -0.0326
+            },
+            {
+                "country_code": "IRN",
+                "country_name": "Iran, Islamic Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0254,
+                "y": 0.8959
+            },
+            {
+                "country_code": "IRQ",
+                "country_name": "Iraq",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.9205,
+                "y": -0.5474
+            },
+            {
+                "country_code": "ISL",
+                "country_name": "Iceland",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 2.1272,
+                "y": 3.4863
+            },
+            {
+                "country_code": "ISR",
+                "country_name": "Israel",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.3039,
+                "y": -0.2046
+            },
+            {
+                "country_code": "ITA",
+                "country_name": "Italy",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4575,
+                "y": 0.6442
+            },
+            {
+                "country_code": "JAM",
+                "country_name": "Jamaica",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7369,
+                "y": 0.3595
+            },
+            {
+                "country_code": "JOR",
+                "country_name": "Jordan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.1681,
+                "y": 0.7722
+            },
+            {
+                "country_code": "JPN",
+                "country_name": "Japan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.14,
+                "y": 0.5193
+            },
+            {
+                "country_code": "KAZ",
+                "country_name": "Kazakhstan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3192,
+                "y": 0.0774
+            },
+            {
+                "country_code": "KEN",
+                "country_name": "Kenya",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9799,
+                "y": -0.4386
+            },
+            {
+                "country_code": "KGZ",
+                "country_name": "Kyrgyzstan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4943,
+                "y": 0.2692
+            },
+            {
+                "country_code": "KHM",
+                "country_name": "Cambodia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6481,
+                "y": -0.2793
+            },
+            {
+                "country_code": "KIR",
+                "country_name": "Kiribati",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6598,
+                "y": 0.2886
+            },
+            {
+                "country_code": "KNA",
+                "country_name": "Saint Kitts and Nevis",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6344,
+                "y": -0.7307
+            },
+            {
+                "country_code": "KOR",
+                "country_name": "Korea, Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2117,
+                "y": 0.283
+            },
+            {
+                "country_code": "KWT",
+                "country_name": "Kuwait",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.4983,
+                "y": 0.0711
+            },
+            {
+                "country_code": "LAO",
+                "country_name": "Lao People's Democratic Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7574,
+                "y": -1.1526
+            },
+            {
+                "country_code": "LBN",
+                "country_name": "Lebanon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9786,
+                "y": 0.5363
+            },
+            {
+                "country_code": "LBR",
+                "country_name": "Liberia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3521,
+                "y": 0.4766
+            },
+            {
+                "country_code": "LBY",
+                "country_name": "Libyan Arab Jamahiriya",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.762,
+                "y": -1.0351
+            },
+            {
+                "country_code": "LCA",
+                "country_name": "Saint Lucia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7559,
+                "y": 0.1
+            },
+            {
+                "country_code": "LKA",
+                "country_name": "Sri Lanka",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3091,
+                "y": -0.4885
+            },
+            {
+                "country_code": "LSO",
+                "country_name": "Lesotho",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1303,
+                "y": -0.4399
+            },
+            {
+                "country_code": "LTU",
+                "country_name": "Lithuania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.6756,
+                "y": 0.1758
+            },
+            {
+                "country_code": "LUX",
+                "country_name": "Luxembourg",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2966,
+                "y": 1.688
+            },
+            {
+                "country_code": "LVA",
+                "country_name": "Latvia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9441,
+                "y": 0.3947
+            },
+            {
+                "country_code": "MAC",
+                "country_name": "Macao",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.6809,
+                "y": 1.4628
+            },
+            {
+                "country_code": "MAR",
+                "country_name": "Morocco",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0129,
+                "y": 0.121
+            },
+            {
+                "country_code": "MDA",
+                "country_name": "Moldova, Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0976,
+                "y": -0.069
+            },
+            {
+                "country_code": "MDG",
+                "country_name": "Madagascar",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.1329,
+                "y": -0.6574
+            },
+            {
+                "country_code": "MDV",
+                "country_name": "Maldives",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -7.7817,
+                "y": 3.5408
+            },
+            {
+                "country_code": "MEX",
+                "country_name": "Mexico",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1005,
+                "y": -0.3658
+            },
+            {
+                "country_code": "MKD",
+                "country_name": "Macedonia, the former Yugoslav Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7917,
+                "y": -0.588
+            },
+            {
+                "country_code": "MLI",
+                "country_name": "Mali",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.629,
+                "y": -0.6829
+            },
+            {
+                "country_code": "MLT",
+                "country_name": "Malta",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.5307,
+                "y": -0.0368
+            },
+            {
+                "country_code": "MMR",
+                "country_name": "Myanmar",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0649,
+                "y": -0.565
+            },
+            {
+                "country_code": "MNG",
+                "country_name": "Mongolia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0671,
+                "y": -1.6166
+            },
+            {
+                "country_code": "MOZ",
+                "country_name": "Mozambique",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3223,
+                "y": -0.6
+            },
+            {
+                "country_code": "MRT",
+                "country_name": "Mauritania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.7029,
+                "y": -0.4575
+            },
+            {
+                "country_code": "MSR",
+                "country_name": "Montserrat",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6117,
+                "y": -1.7643
+            },
+            {
+                "country_code": "MTQ",
+                "country_name": "Martinique",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6766,
+                "y": -0.279
+            },
+            {
+                "country_code": "MUS",
+                "country_name": "Mauritius",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.868,
+                "y": 0.4154
+            },
+            {
+                "country_code": "MWI",
+                "country_name": "Malawi",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.685,
+                "y": -0.014
+            },
+            {
+                "country_code": "MYS",
+                "country_name": "Malaysia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6072,
+                "y": -0.2988
+            },
+            {
+                "country_code": "NAM",
+                "country_name": "Namibia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.8996,
+                "y": -0.3677
+            },
+            {
+                "country_code": "NCL",
+                "country_name": "New Caledonia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2015,
+                "y": 0.8767
+            },
+            {
+                "country_code": "NER",
+                "country_name": "Niger",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.0367,
+                "y": -0.6688
+            },
+            {
+                "country_code": "NGA",
+                "country_name": "Nigeria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4028,
+                "y": -0.76
+            },
+            {
+                "country_code": "NIC",
+                "country_name": "Nicaragua",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0059,
+                "y": -0.4198
+            },
+            {
+                "country_code": "NIU",
+                "country_name": "Niue",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.6891,
+                "y": 2.3011
+            },
+            {
+                "country_code": "NLD",
+                "country_name": "Netherlands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0904,
+                "y": 0.5535
+            },
+            {
+                "country_code": "NOR",
+                "country_name": "Norway",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5292,
+                "y": 0.0992
+            },
+            {
+                "country_code": "NPL",
+                "country_name": "Nepal",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 3.5566,
+                "y": 2.7211
+            },
+            {
+                "country_code": "NZL",
+                "country_name": "New Zealand",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6794,
+                "y": -0.2031
+            },
+            {
+                "country_code": "OMN",
+                "country_name": "Oman",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.7918,
+                "y": 1.3078
+            },
+            {
+                "country_code": "PAK",
+                "country_name": "Pakistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5765,
+                "y": -0.16
+            },
+            {
+                "country_code": "PAN",
+                "country_name": "Panama",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1755,
+                "y": -0.6262
+            },
+            {
+                "country_code": "PER",
+                "country_name": "Peru",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3657,
+                "y": -0.1923
+            },
+            {
+                "country_code": "PHL",
+                "country_name": "Philippines",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2582,
+                "y": -0.6706
+            },
+            {
+                "country_code": "PLW",
+                "country_name": "Palau",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.1217,
+                "y": 2.7103
+            },
+            {
+                "country_code": "PNG",
+                "country_name": "Papua New Guinea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0896,
+                "y": -0.455
+            },
+            {
+                "country_code": "POL",
+                "country_name": "Poland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.353,
+                "y": 0.1193
+            },
+            {
+                "country_code": "PRI",
+                "country_name": "Puerto Rico",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2823,
+                "y": -1.5094
+            },
+            {
+                "country_code": "PRK",
+                "country_name": "Korea, Democratic People's Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3758,
+                "y": 1.4545
+            },
+            {
+                "country_code": "PRT",
+                "country_name": "Portugal",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0202,
+                "y": 0.4104
+            },
+            {
+                "country_code": "PRY",
+                "country_name": "Paraguay",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.4514,
+                "y": -1.0206
+            },
+            {
+                "country_code": "PYF",
+                "country_name": "French Polynesia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2025,
+                "y": 0.5246
+            },
+            {
+                "country_code": "QAT",
+                "country_name": "Qatar",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.2418,
+                "y": -0.3983
+            },
+            {
+                "country_code": "REU",
+                "country_name": "Reunion",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0482,
+                "y": 0.3886
+            },
+            {
+                "country_code": "ROU",
+                "country_name": "Romania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2177,
+                "y": 0.4778
+            },
+            {
+                "country_code": "RUS",
+                "country_name": "Russian Federation",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9082,
+                "y": 0.3428
+            },
+            {
+                "country_code": "RWA",
+                "country_name": "Rwanda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1901,
+                "y": 0.0887
+            },
+            {
+                "country_code": "SAU",
+                "country_name": "Saudi Arabia",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.2299,
+                "y": -0.4255
+            },
+            {
+                "country_code": "SCG",
+                "country_name": "Serbia and Montenegro",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5804,
+                "y": -0.5897
+            },
+            {
+                "country_code": "SDN",
+                "country_name": "Sudan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0696,
+                "y": -1.3087
+            },
+            {
+                "country_code": "SEN",
+                "country_name": "Senegal",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1398,
+                "y": -0.5398
+            },
+            {
+                "country_code": "SGP",
+                "country_name": "Singapore",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -5.3298,
+                "y": 1.9127
+            },
+            {
+                "country_code": "SHN",
+                "country_name": "Saint Helena",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9987,
+                "y": -5.1371
+            },
+            {
+                "country_code": "SLB",
+                "country_name": "Solomon Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1889,
+                "y": 0.0541
+            },
+            {
+                "country_code": "SLE",
+                "country_name": "Sierra Leone",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3584,
+                "y": -0.6625
+            },
+            {
+                "country_code": "SLV",
+                "country_name": "El Salvador",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4977,
+                "y": 0.3979
+            },
+            {
+                "country_code": "SOM",
+                "country_name": "Somalia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.6017,
+                "y": -0.3642
+            },
+            {
+                "country_code": "SPM",
+                "country_name": "Saint Pierre and Miquelon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.247,
+                "y": 0.0143
+            },
+            {
+                "country_code": "STP",
+                "country_name": "Sao Tome and Principe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5966,
+                "y": 0.0605
+            },
+            {
+                "country_code": "SUR",
+                "country_name": "Suriname",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1362,
+                "y": -0.5217
+            },
+            {
+                "country_code": "SVK",
+                "country_name": "Slovakia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4396,
+                "y": 0.8723
+            },
+            {
+                "country_code": "SVN",
+                "country_name": "Slovenia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2729,
+                "y": 0.1096
+            },
+            {
+                "country_code": "SWE",
+                "country_name": "Sweden",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0493,
+                "y": -0.0091
+            },
+            {
+                "country_code": "SWZ",
+                "country_name": "Swaziland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.094,
+                "y": -0.8131
+            },
+            {
+                "country_code": "SYC",
+                "country_name": "Seychelles",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.828,
+                "y": 1.1982
+            },
+            {
+                "country_code": "SYR",
+                "country_name": "Syrian Arab Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0184,
+                "y": -0.1103
+            },
+            {
+                "country_code": "TCA",
+                "country_name": "Turks and Caicos Islands",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.1348,
+                "y": 2.7011
+            },
+            {
+                "country_code": "TCD",
+                "country_name": "Chad",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.4006,
+                "y": -1.5704
+            },
+            {
+                "country_code": "TGO",
+                "country_name": "Togo",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8265,
+                "y": -0.0647
+            },
+            {
+                "country_code": "THA",
+                "country_name": "Thailand",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0244,
+                "y": -0.1353
+            },
+            {
+                "country_code": "TJK",
+                "country_name": "Tajikistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5064,
+                "y": 0.1523
+            },
+            {
+                "country_code": "TKM",
+                "country_name": "Turkmenistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2264,
+                "y": 0.6227
+            },
+            {
+                "country_code": "TLS",
+                "country_name": "Timor-Leste",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5223,
+                "y": -1.064
+            },
+            {
+                "country_code": "TON",
+                "country_name": "Tonga",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7932,
+                "y": -0.3855
+            },
+            {
+                "country_code": "TTO",
+                "country_name": "Trinidad and Tobago",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.3366,
+                "y": 0.6893
+            },
+            {
+                "country_code": "TUN",
+                "country_name": "Tunisia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3034,
+                "y": 0.5151
+            },
+            {
+                "country_code": "TUR",
+                "country_name": "Turkey",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0743,
+                "y": 0.5076
+            },
+            {
+                "country_code": "TWN",
+                "country_name": "Taiwan_Province of China",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.1098,
+                "y": 0.2064
+            },
+            {
+                "country_code": "TZA",
+                "country_name": "Tanzania_United Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9144,
+                "y": -0.4085
+            },
+            {
+                "country_code": "UGA",
+                "country_name": "Uganda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.747,
+                "y": -0.4132
+            },
+            {
+                "country_code": "UKR",
+                "country_name": "Ukraine",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.1943,
+                "y": -0.0726
+            },
+            {
+                "country_code": "URY",
+                "country_name": "Uruguay",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.5773,
+                "y": -0.6558
+            },
+            {
+                "country_code": "USA",
+                "country_name": "United States",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.8156,
+                "y": 0.0662
+            },
+            {
+                "country_code": "UZB",
+                "country_name": "Uzbekistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7274,
+                "y": 0.002
+            },
+            {
+                "country_code": "VCT",
+                "country_name": "Saint Vincent and the Grenadines",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.762,
+                "y": -0.6567
+            },
+            {
+                "country_code": "VEN",
+                "country_name": "Venezuela",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4404,
+                "y": -0.9016
+            },
+            {
+                "country_code": "VGB",
+                "country_name": "Virgin Islands_British",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6569,
+                "y": -0.7249
+            },
+            {
+                "country_code": "VIR",
+                "country_name": "Virgin Islands_USA",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.7526,
+                "y": 2.4609
+            },
+            {
+                "country_code": "VNM",
+                "country_name": "Viet Nam",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2307,
+                "y": -0.2461
+            },
+            {
+                "country_code": "VUT",
+                "country_name": "Vanuatu",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3085,
+                "y": -0.5046
+            },
+            {
+                "country_code": "WSM",
+                "country_name": "Samoa",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5958,
+                "y": -0.2236
+            },
+            {
+                "country_code": "YEM",
+                "country_name": "Yemen",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0726,
+                "y": 0.6443
+            },
+            {
+                "country_code": "ZAF",
+                "country_name": "South Africa",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5885,
+                "y": -0.3518
+            },
+            {
+                "country_code": "ZMB",
+                "country_name": "Zambia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0362,
+                "y": -0.3732
+            },
+            {
+                "country_code": "ZWE",
+                "country_name": "Zimbabwe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4183,
+                "y": -0.1214
+            }
+        ]
+    },
+    "pca_3d": {
+        "explained_variance_ratio": [
+            0.6779019393505061,
+            0.1496479392282879,
+            0.09190191882515883
+        ],
+        "total_explained_variance": 0.9194517974039529,
+        "loadings": {
+            "Energy": [
+                -0.44436458909157833,
+                -0.5068353468915461,
+                -0.5535120711824769
+            ],
+            "Industry": [
+                -0.05857006492381922,
+                0.5255560205932951,
+                -0.30668112783407725
+            ],
+            "Transport": [
+                -0.3732895377641213,
+                -0.18847925175533284,
+                0.7712312989195886
+            ],
+            "Agriculture": [
+                0.8095149521808134,
+                -0.37172523603062957,
+                0.02427888804882644
+            ],
+            "Buildings": [
+                0.06670923959870577,
+                0.5414838140842149,
+                0.06468301204813878
+            ]
+        },
+        "points": [
+            {
+                "country_code": "ABW",
+                "country_name": "Aruba",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.1737,
+                "y": 0.4293,
+                "z": 0.2191
+            },
+            {
+                "country_code": "AFG",
+                "country_name": "Afghanistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4575,
+                "y": -0.469,
+                "z": 0.0482
+            },
+            {
+                "country_code": "AGO",
+                "country_name": "Angola",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2945,
+                "y": -0.4748,
+                "z": -0.3001
+            },
+            {
+                "country_code": "AIA",
+                "country_name": "Anguilla",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -7.6654,
+                "y": 1.0172,
+                "z": 2.0458
+            },
+            {
+                "country_code": "ALB",
+                "country_name": "Albania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.2008,
+                "y": 1.051,
+                "z": 0.7914
+            },
+            {
+                "country_code": "ANT",
+                "country_name": "Netherlands Antilles",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.352,
+                "y": 1.294,
+                "z": 0.6083
+            },
+            {
+                "country_code": "ARE",
+                "country_name": "United Arab Emirates",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.5739,
+                "y": -0.3758,
+                "z": -1.0322
+            },
+            {
+                "country_code": "ARG",
+                "country_name": "Argentina",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1219,
+                "y": -0.0563,
+                "z": -0.0216
+            },
+            {
+                "country_code": "ARM",
+                "country_name": "Armenia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2449,
+                "y": 0.5634,
+                "z": 0.3462
+            },
+            {
+                "country_code": "ATG",
+                "country_name": "Antigua and Barbuda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.1915,
+                "y": -0.4719,
+                "z": 0.2778
+            },
+            {
+                "country_code": "AUS",
+                "country_name": "Australia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2304,
+                "y": -0.9686,
+                "z": -0.3567
+            },
+            {
+                "country_code": "AUT",
+                "country_name": "Austria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3377,
+                "y": 0.4516,
+                "z": 0.2015
+            },
+            {
+                "country_code": "AZE",
+                "country_name": "Azerbaijan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1289,
+                "y": 0.0992,
+                "z": -0.1249
+            },
+            {
+                "country_code": "BDI",
+                "country_name": "Burundi",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.8063,
+                "y": -0.3525,
+                "z": -0.2717
+            },
+            {
+                "country_code": "BEL",
+                "country_name": "Belgium",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2681,
+                "y": 1.1082,
+                "z": 0.1031
+            },
+            {
+                "country_code": "BEN",
+                "country_name": "Benin",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.878,
+                "y": -0.1203,
+                "z": 0.5491
+            },
+            {
+                "country_code": "BFA",
+                "country_name": "Burkina Faso",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9742,
+                "y": -0.244,
+                "z": 0.1329
+            },
+            {
+                "country_code": "BGD",
+                "country_name": "Bangladesh",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1126,
+                "y": -0.1213,
+                "z": -1.0039
+            },
+            {
+                "country_code": "BGR",
+                "country_name": "Bulgaria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2967,
+                "y": -0.6071,
+                "z": -0.3089
+            },
+            {
+                "country_code": "BHR",
+                "country_name": "Bahrain",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -4.6069,
+                "y": -0.0101,
+                "z": -1.8061
+            },
+            {
+                "country_code": "BHS",
+                "country_name": "Bahamas",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.3987,
+                "y": 0.076,
+                "z": 0.2421
+            },
+            {
+                "country_code": "BIH",
+                "country_name": "Bosnia and Herzegovina",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9647,
+                "y": -0.5128,
+                "z": -0.6613
+            },
+            {
+                "country_code": "BLR",
+                "country_name": "Belarus",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7742,
+                "y": -0.4293,
+                "z": -0.4302
+            },
+            {
+                "country_code": "BLZ",
+                "country_name": "Belize",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9343,
+                "y": -1.2593,
+                "z": 0.2539
+            },
+            {
+                "country_code": "BMU",
+                "country_name": "Bermuda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.4082,
+                "y": 0.3255,
+                "z": 0.2766
+            },
+            {
+                "country_code": "BOL",
+                "country_name": "Bolivia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3398,
+                "y": -0.7279,
+                "z": 0.7544
+            },
+            {
+                "country_code": "BRA",
+                "country_name": "Brazil",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5929,
+                "y": -0.4133,
+                "z": 0.5731
+            },
+            {
+                "country_code": "BRB",
+                "country_name": "Barbados",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9292,
+                "y": -0.0699,
+                "z": -0.0769
+            },
+            {
+                "country_code": "BRN",
+                "country_name": "Brunei Darussalam",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.8503,
+                "y": -0.9772,
+                "z": -1.1612
+            },
+            {
+                "country_code": "BTN",
+                "country_name": "Bhutan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8422,
+                "y": 1.5893,
+                "z": -0.2459
+            },
+            {
+                "country_code": "BWA",
+                "country_name": "Botswana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2842,
+                "y": -1.0528,
+                "z": -0.2099
+            },
+            {
+                "country_code": "CAF",
+                "country_name": "Central African Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.1352,
+                "y": -0.2436,
+                "z": -0.7021
+            },
+            {
+                "country_code": "CAN",
+                "country_name": "Canada",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4784,
+                "y": 0.1603,
+                "z": -0.0961
+            },
+            {
+                "country_code": "CHE",
+                "country_name": "Switzerland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2639,
+                "y": 1.0835,
+                "z": 0.9608
+            },
+            {
+                "country_code": "CHL",
+                "country_name": "Chile",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3201,
+                "y": 0.4779,
+                "z": 0.145
+            },
+            {
+                "country_code": "CHN",
+                "country_name": "China",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7595,
+                "y": 0.2251,
+                "z": -1.55
+            },
+            {
+                "country_code": "CIV",
+                "country_name": "Cote d'Ivoire",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1632,
+                "y": 0.1532,
+                "z": -0.008
+            },
+            {
+                "country_code": "CMR",
+                "country_name": "Cameroon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8621,
+                "y": -0.1857,
+                "z": -0.551
+            },
+            {
+                "country_code": "COD",
+                "country_name": "Congo_the Democratic Republic of the",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.364,
+                "y": -0.0661,
+                "z": -0.4205
+            },
+            {
+                "country_code": "COG",
+                "country_name": "Congo",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0298,
+                "y": -1.2714,
+                "z": -1.2816
+            },
+            {
+                "country_code": "COK",
+                "country_name": "Cook Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9688,
+                "y": 0.4165,
+                "z": 0.8808
+            },
+            {
+                "country_code": "COL",
+                "country_name": "Colombia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9215,
+                "y": -0.6235,
+                "z": 0.116
+            },
+            {
+                "country_code": "COM",
+                "country_name": "Comoros",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.195,
+                "y": -0.3203,
+                "z": 0.5871
+            },
+            {
+                "country_code": "CPV",
+                "country_name": "Cape Verde",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0373,
+                "y": 0.0951,
+                "z": 1.1328
+            },
+            {
+                "country_code": "CRI",
+                "country_name": "Costa Rica",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 3.1289,
+                "y": 1.8661,
+                "z": 3.7464
+            },
+            {
+                "country_code": "CUB",
+                "country_name": "Cuba",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9931,
+                "y": -0.0244,
+                "z": -1.5585
+            },
+            {
+                "country_code": "CYM",
+                "country_name": "Cayman Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.1831,
+                "y": -0.0172,
+                "z": 0.2484
+            },
+            {
+                "country_code": "CYP",
+                "country_name": "Cyprus",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7867,
+                "y": 0.153,
+                "z": -0.244
+            },
+            {
+                "country_code": "CZE",
+                "country_name": "Czech Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6443,
+                "y": 0.1621,
+                "z": -0.3788
+            },
+            {
+                "country_code": "DEU",
+                "country_name": "Germany",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4887,
+                "y": 0.6261,
+                "z": -0.1629
+            },
+            {
+                "country_code": "DJI",
+                "country_name": "Djibouti",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0155,
+                "y": -0.2267,
+                "z": 0.3981
+            },
+            {
+                "country_code": "DMA",
+                "country_name": "Dominica",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5005,
+                "y": -1.2291,
+                "z": 0.3033
+            },
+            {
+                "country_code": "DNK",
+                "country_name": "Denmark",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.576,
+                "y": -0.0477,
+                "z": 0.5493
+            },
+            {
+                "country_code": "DOM",
+                "country_name": "Dominican Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2081,
+                "y": -0.4111,
+                "z": -0.2647
+            },
+            {
+                "country_code": "DZA",
+                "country_name": "Algeria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0021,
+                "y": 0.3056,
+                "z": -0.3592
+            },
+            {
+                "country_code": "ECU",
+                "country_name": "Ecuador",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0123,
+                "y": -0.2919,
+                "z": 0.4329
+            },
+            {
+                "country_code": "EGY",
+                "country_name": "Egypt",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6614,
+                "y": 0.1227,
+                "z": -0.5831
+            },
+            {
+                "country_code": "ERI",
+                "country_name": "Eritrea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.3027,
+                "y": -1.4262,
+                "z": -0.1965
+            },
+            {
+                "country_code": "ESH",
+                "country_name": "Western Sahara",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3096,
+                "y": -0.3079,
+                "z": 0.9846
+            },
+            {
+                "country_code": "ESP",
+                "country_name": "Spain",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0228,
+                "y": 0.245,
+                "z": 0.4801
+            },
+            {
+                "country_code": "EST",
+                "country_name": "Estonia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0701,
+                "y": -1.435,
+                "z": -0.1414
+            },
+            {
+                "country_code": "ETH",
+                "country_name": "Ethiopia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.3751,
+                "y": -0.2906,
+                "z": -0.3093
+            },
+            {
+                "country_code": "FIN",
+                "country_name": "Finland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0686,
+                "y": 0.1832,
+                "z": -0.1396
+            },
+            {
+                "country_code": "FJI",
+                "country_name": "Fiji",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5789,
+                "y": 0.205,
+                "z": 0.6369
+            },
+            {
+                "country_code": "FLK",
+                "country_name": "Falkland Islands (Malvinas)",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.8283,
+                "y": -2.4103,
+                "z": 0.3059
+            },
+            {
+                "country_code": "FRA",
+                "country_name": "France",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4263,
+                "y": 0.6368,
+                "z": 0.7636
+            },
+            {
+                "country_code": "GAB",
+                "country_name": "Gabon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.4269,
+                "y": 0.1559,
+                "z": -2.9879
+            },
+            {
+                "country_code": "GBR",
+                "country_name": "United Kingdom",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0577,
+                "y": 0.4983,
+                "z": 0.4624
+            },
+            {
+                "country_code": "GEO",
+                "country_name": "Georgia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4175,
+                "y": 1.1616,
+                "z": 0.6145
+            },
+            {
+                "country_code": "GHA",
+                "country_name": "Ghana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0697,
+                "y": -0.7114,
+                "z": -0.1551
+            },
+            {
+                "country_code": "GIB",
+                "country_name": "Gibraltar",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.2958,
+                "y": -4.1042,
+                "z": 2.1944
+            },
+            {
+                "country_code": "GIN",
+                "country_name": "Guinea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0925,
+                "y": -0.2416,
+                "z": 0.3425
+            },
+            {
+                "country_code": "GLP",
+                "country_name": "Guadeloupe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3576,
+                "y": -0.6573,
+                "z": 0.0954
+            },
+            {
+                "country_code": "GMB",
+                "country_name": "Gambia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.2536,
+                "y": -0.8608,
+                "z": 0.549
+            },
+            {
+                "country_code": "GNB",
+                "country_name": "Guinea-Bissau",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.2334,
+                "y": -0.8109,
+                "z": 0.4502
+            },
+            {
+                "country_code": "GNQ",
+                "country_name": "Equatorial Guinea",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.0502,
+                "y": 0.7497,
+                "z": -1.7826
+            },
+            {
+                "country_code": "GRC",
+                "country_name": "Greece",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4398,
+                "y": 0.088,
+                "z": 0.075
+            },
+            {
+                "country_code": "GRD",
+                "country_name": "Grenada",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6655,
+                "y": -0.5886,
+                "z": 0.2172
+            },
+            {
+                "country_code": "GRL",
+                "country_name": "Greenland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6968,
+                "y": 2.0272,
+                "z": 0.4034
+            },
+            {
+                "country_code": "GTM",
+                "country_name": "Guatemala",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0672,
+                "y": 0.4425,
+                "z": 0.9929
+            },
+            {
+                "country_code": "GUF",
+                "country_name": "French Guiana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4826,
+                "y": -0.4837,
+                "z": -0.0268
+            },
+            {
+                "country_code": "GUM",
+                "country_name": "Guam",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.5556,
+                "y": 5.9648,
+                "z": -2.1067
+            },
+            {
+                "country_code": "GUY",
+                "country_name": "Guyana",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2178,
+                "y": -1.0893,
+                "z": -0.619
+            },
+            {
+                "country_code": "HKG",
+                "country_name": "Hong Kong",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -4.4852,
+                "y": 0.366,
+                "z": -0.2032
+            },
+            {
+                "country_code": "HND",
+                "country_name": "Honduras",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7428,
+                "y": -0.4759,
+                "z": 0.3844
+            },
+            {
+                "country_code": "HRV",
+                "country_name": "Croatia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2471,
+                "y": 0.824,
+                "z": 0.3607
+            },
+            {
+                "country_code": "HTI",
+                "country_name": "Haiti",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8737,
+                "y": -0.7501,
+                "z": -0.3711
+            },
+            {
+                "country_code": "HUN",
+                "country_name": "Hungary",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0554,
+                "y": 0.6644,
+                "z": 0.2033
+            },
+            {
+                "country_code": "IDN",
+                "country_name": "Indonesia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3156,
+                "y": -0.6409,
+                "z": -0.908
+            },
+            {
+                "country_code": "IND",
+                "country_name": "India",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3951,
+                "y": -0.0972,
+                "z": -1.0525
+            },
+            {
+                "country_code": "IRL",
+                "country_name": "Ireland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1759,
+                "y": -0.0326,
+                "z": 0.4078
+            },
+            {
+                "country_code": "IRN",
+                "country_name": "Iran, Islamic Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0254,
+                "y": 0.8959,
+                "z": -0.5559
+            },
+            {
+                "country_code": "IRQ",
+                "country_name": "Iraq",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.9205,
+                "y": -0.5474,
+                "z": -0.9825
+            },
+            {
+                "country_code": "ISL",
+                "country_name": "Iceland",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 2.1272,
+                "y": 3.4863,
+                "z": 2.6205
+            },
+            {
+                "country_code": "ISR",
+                "country_name": "Israel",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.3039,
+                "y": -0.2046,
+                "z": -0.2541
+            },
+            {
+                "country_code": "ITA",
+                "country_name": "Italy",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4575,
+                "y": 0.6442,
+                "z": 0.2799
+            },
+            {
+                "country_code": "JAM",
+                "country_name": "Jamaica",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7369,
+                "y": 0.3595,
+                "z": 0.1077
+            },
+            {
+                "country_code": "JOR",
+                "country_name": "Jordan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.1681,
+                "y": 0.7722,
+                "z": -0.0147
+            },
+            {
+                "country_code": "JPN",
+                "country_name": "Japan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.14,
+                "y": 0.5193,
+                "z": -0.5357
+            },
+            {
+                "country_code": "KAZ",
+                "country_name": "Kazakhstan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3192,
+                "y": 0.0774,
+                "z": -0.931
+            },
+            {
+                "country_code": "KEN",
+                "country_name": "Kenya",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9799,
+                "y": -0.4386,
+                "z": 0.2967
+            },
+            {
+                "country_code": "KGZ",
+                "country_name": "Kyrgyzstan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4943,
+                "y": 0.2692,
+                "z": -0.2356
+            },
+            {
+                "country_code": "KHM",
+                "country_name": "Cambodia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6481,
+                "y": -0.2793,
+                "z": 0.2942
+            },
+            {
+                "country_code": "KIR",
+                "country_name": "Kiribati",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6598,
+                "y": 0.2886,
+                "z": 0.8285
+            },
+            {
+                "country_code": "KNA",
+                "country_name": "Saint Kitts and Nevis",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6344,
+                "y": -0.7307,
+                "z": 0.2963
+            },
+            {
+                "country_code": "KOR",
+                "country_name": "Korea, Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2117,
+                "y": 0.283,
+                "z": -0.6433
+            },
+            {
+                "country_code": "KWT",
+                "country_name": "Kuwait",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.4983,
+                "y": 0.0711,
+                "z": -1.2989
+            },
+            {
+                "country_code": "LAO",
+                "country_name": "Lao People's Democratic Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7574,
+                "y": -1.1526,
+                "z": -1.2746
+            },
+            {
+                "country_code": "LBN",
+                "country_name": "Lebanon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9786,
+                "y": 0.5363,
+                "z": 0.664
+            },
+            {
+                "country_code": "LBR",
+                "country_name": "Liberia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3521,
+                "y": 0.4766,
+                "z": -0.2823
+            },
+            {
+                "country_code": "LBY",
+                "country_name": "Libyan Arab Jamahiriya",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.762,
+                "y": -1.0351,
+                "z": -0.5237
+            },
+            {
+                "country_code": "LCA",
+                "country_name": "Saint Lucia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7559,
+                "y": 0.1,
+                "z": -0.1879
+            },
+            {
+                "country_code": "LKA",
+                "country_name": "Sri Lanka",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3091,
+                "y": -0.4885,
+                "z": 0.5086
+            },
+            {
+                "country_code": "LSO",
+                "country_name": "Lesotho",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1303,
+                "y": -0.4399,
+                "z": 0.6524
+            },
+            {
+                "country_code": "LTU",
+                "country_name": "Lithuania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.6756,
+                "y": 0.1758,
+                "z": 0.5761
+            },
+            {
+                "country_code": "LUX",
+                "country_name": "Luxembourg",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2966,
+                "y": 1.688,
+                "z": 2.1147
+            },
+            {
+                "country_code": "LVA",
+                "country_name": "Latvia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.9441,
+                "y": 0.3947,
+                "z": 0.7672
+            },
+            {
+                "country_code": "MAC",
+                "country_name": "Macao",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -3.6809,
+                "y": 1.4628,
+                "z": 0.57
+            },
+            {
+                "country_code": "MAR",
+                "country_name": "Morocco",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0129,
+                "y": 0.121,
+                "z": -0.0339
+            },
+            {
+                "country_code": "MDA",
+                "country_name": "Moldova, Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0976,
+                "y": -0.069,
+                "z": 0.0277
+            },
+            {
+                "country_code": "MDG",
+                "country_name": "Madagascar",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.1329,
+                "y": -0.6574,
+                "z": -0.4469
+            },
+            {
+                "country_code": "MDV",
+                "country_name": "Maldives",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -7.7817,
+                "y": 3.5408,
+                "z": 0.678
+            },
+            {
+                "country_code": "MEX",
+                "country_name": "Mexico",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1005,
+                "y": -0.3658,
+                "z": -0.245
+            },
+            {
+                "country_code": "MKD",
+                "country_name": "Macedonia, the former Yugoslav Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.7917,
+                "y": -0.588,
+                "z": -0.2737
+            },
+            {
+                "country_code": "MLI",
+                "country_name": "Mali",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.629,
+                "y": -0.6829,
+                "z": 0.7556
+            },
+            {
+                "country_code": "MLT",
+                "country_name": "Malta",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.5307,
+                "y": -0.0368,
+                "z": 0.3136
+            },
+            {
+                "country_code": "MMR",
+                "country_name": "Myanmar",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0649,
+                "y": -0.565,
+                "z": 0.5025
+            },
+            {
+                "country_code": "MNG",
+                "country_name": "Mongolia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0671,
+                "y": -1.6166,
+                "z": -1.3438
+            },
+            {
+                "country_code": "MOZ",
+                "country_name": "Mozambique",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3223,
+                "y": -0.6,
+                "z": -0.473
+            },
+            {
+                "country_code": "MRT",
+                "country_name": "Mauritania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.7029,
+                "y": -0.4575,
+                "z": 0.5278
+            },
+            {
+                "country_code": "MSR",
+                "country_name": "Montserrat",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6117,
+                "y": -1.7643,
+                "z": 0.3649
+            },
+            {
+                "country_code": "MTQ",
+                "country_name": "Martinique",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6766,
+                "y": -0.279,
+                "z": 0.2015
+            },
+            {
+                "country_code": "MUS",
+                "country_name": "Mauritius",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.868,
+                "y": 0.4154,
+                "z": -0.5046
+            },
+            {
+                "country_code": "MWI",
+                "country_name": "Malawi",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.685,
+                "y": -0.014,
+                "z": -0.4088
+            },
+            {
+                "country_code": "MYS",
+                "country_name": "Malaysia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.6072,
+                "y": -0.2988,
+                "z": -0.5928
+            },
+            {
+                "country_code": "NAM",
+                "country_name": "Namibia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.8996,
+                "y": -0.3677,
+                "z": 0.6856
+            },
+            {
+                "country_code": "NCL",
+                "country_name": "New Caledonia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2015,
+                "y": 0.8767,
+                "z": -0.2287
+            },
+            {
+                "country_code": "NER",
+                "country_name": "Niger",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.0367,
+                "y": -0.6688,
+                "z": 0.3446
+            },
+            {
+                "country_code": "NGA",
+                "country_name": "Nigeria",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4028,
+                "y": -0.76,
+                "z": -0.1552
+            },
+            {
+                "country_code": "NIC",
+                "country_name": "Nicaragua",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0059,
+                "y": -0.4198,
+                "z": 0.7685
+            },
+            {
+                "country_code": "NIU",
+                "country_name": "Niue",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.6891,
+                "y": 2.3011,
+                "z": -1.416
+            },
+            {
+                "country_code": "NLD",
+                "country_name": "Netherlands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0904,
+                "y": 0.5535,
+                "z": -0.2439
+            },
+            {
+                "country_code": "NOR",
+                "country_name": "Norway",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5292,
+                "y": 0.0992,
+                "z": -0.1961
+            },
+            {
+                "country_code": "NPL",
+                "country_name": "Nepal",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 3.5566,
+                "y": 2.7211,
+                "z": 2.4447
+            },
+            {
+                "country_code": "NZL",
+                "country_name": "New Zealand",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.6794,
+                "y": -0.2031,
+                "z": 0.7725
+            },
+            {
+                "country_code": "OMN",
+                "country_name": "Oman",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.7918,
+                "y": 1.3078,
+                "z": -0.9394
+            },
+            {
+                "country_code": "PAK",
+                "country_name": "Pakistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5765,
+                "y": -0.16,
+                "z": -0.2845
+            },
+            {
+                "country_code": "PAN",
+                "country_name": "Panama",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1755,
+                "y": -0.6262,
+                "z": 0.3822
+            },
+            {
+                "country_code": "PER",
+                "country_name": "Peru",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.3657,
+                "y": -0.1923,
+                "z": 0.4137
+            },
+            {
+                "country_code": "PHL",
+                "country_name": "Philippines",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2582,
+                "y": -0.6706,
+                "z": -0.4546
+            },
+            {
+                "country_code": "PLW",
+                "country_name": "Palau",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.1217,
+                "y": 2.7103,
+                "z": 0.6093
+            },
+            {
+                "country_code": "PNG",
+                "country_name": "Papua New Guinea",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0896,
+                "y": -0.455,
+                "z": 0.0713
+            },
+            {
+                "country_code": "POL",
+                "country_name": "Poland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.353,
+                "y": 0.1193,
+                "z": -0.2255
+            },
+            {
+                "country_code": "PRI",
+                "country_name": "Puerto Rico",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2823,
+                "y": -1.5094,
+                "z": -0.2336
+            },
+            {
+                "country_code": "PRK",
+                "country_name": "Korea, Democratic People's Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3758,
+                "y": 1.4545,
+                "z": -1.3189
+            },
+            {
+                "country_code": "PRT",
+                "country_name": "Portugal",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0202,
+                "y": 0.4104,
+                "z": 0.5499
+            },
+            {
+                "country_code": "PRY",
+                "country_name": "Paraguay",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.4514,
+                "y": -1.0206,
+                "z": 1.4285
+            },
+            {
+                "country_code": "PYF",
+                "country_name": "French Polynesia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.2025,
+                "y": 0.5246,
+                "z": 0.8678
+            },
+            {
+                "country_code": "QAT",
+                "country_name": "Qatar",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -3.2418,
+                "y": -0.3983,
+                "z": -1.6372
+            },
+            {
+                "country_code": "REU",
+                "country_name": "Reunion",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -1.0482,
+                "y": 0.3886,
+                "z": 0.7345
+            },
+            {
+                "country_code": "ROU",
+                "country_name": "Romania",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2177,
+                "y": 0.4778,
+                "z": 0.1126
+            },
+            {
+                "country_code": "RUS",
+                "country_name": "Russian Federation",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9082,
+                "y": 0.3428,
+                "z": -0.8919
+            },
+            {
+                "country_code": "RWA",
+                "country_name": "Rwanda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1901,
+                "y": 0.0887,
+                "z": -0.1613
+            },
+            {
+                "country_code": "SAU",
+                "country_name": "Saudi Arabia",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.2299,
+                "y": -0.4255,
+                "z": -0.8367
+            },
+            {
+                "country_code": "SCG",
+                "country_name": "Serbia and Montenegro",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5804,
+                "y": -0.5897,
+                "z": -0.5588
+            },
+            {
+                "country_code": "SDN",
+                "country_name": "Sudan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.0696,
+                "y": -1.3087,
+                "z": 0.4969
+            },
+            {
+                "country_code": "SEN",
+                "country_name": "Senegal",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.1398,
+                "y": -0.5398,
+                "z": 0.1639
+            },
+            {
+                "country_code": "SGP",
+                "country_name": "Singapore",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -5.3298,
+                "y": 1.9127,
+                "z": -1.5163
+            },
+            {
+                "country_code": "SHN",
+                "country_name": "Saint Helena",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.9987,
+                "y": -5.1371,
+                "z": 1.3026
+            },
+            {
+                "country_code": "SLB",
+                "country_name": "Solomon Islands",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1889,
+                "y": 0.0541,
+                "z": 0.8623
+            },
+            {
+                "country_code": "SLE",
+                "country_name": "Sierra Leone",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3584,
+                "y": -0.6625,
+                "z": 0.0162
+            },
+            {
+                "country_code": "SLV",
+                "country_name": "El Salvador",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4977,
+                "y": 0.3979,
+                "z": 0.8424
+            },
+            {
+                "country_code": "SOM",
+                "country_name": "Somalia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.6017,
+                "y": -0.3642,
+                "z": -1.304
+            },
+            {
+                "country_code": "SPM",
+                "country_name": "Saint Pierre and Miquelon",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.247,
+                "y": 0.0143,
+                "z": 0.2462
+            },
+            {
+                "country_code": "STP",
+                "country_name": "Sao Tome and Principe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5966,
+                "y": 0.0605,
+                "z": 0.7506
+            },
+            {
+                "country_code": "SUR",
+                "country_name": "Suriname",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.1362,
+                "y": -0.5217,
+                "z": 0.6634
+            },
+            {
+                "country_code": "SVK",
+                "country_name": "Slovakia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.4396,
+                "y": 0.8723,
+                "z": -0.2187
+            },
+            {
+                "country_code": "SVN",
+                "country_name": "Slovenia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.2729,
+                "y": 0.1096,
+                "z": 0.2957
+            },
+            {
+                "country_code": "SWE",
+                "country_name": "Sweden",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0493,
+                "y": -0.0091,
+                "z": 0.2006
+            },
+            {
+                "country_code": "SWZ",
+                "country_name": "Swaziland",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.094,
+                "y": -0.8131,
+                "z": 1.034
+            },
+            {
+                "country_code": "SYC",
+                "country_name": "Seychelles",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.828,
+                "y": 1.1982,
+                "z": 1.0439
+            },
+            {
+                "country_code": "SYR",
+                "country_name": "Syrian Arab Republic",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.0184,
+                "y": -0.1103,
+                "z": -0.8628
+            },
+            {
+                "country_code": "TCA",
+                "country_name": "Turks and Caicos Islands",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -8.1348,
+                "y": 2.7011,
+                "z": 0.0702
+            },
+            {
+                "country_code": "TCD",
+                "country_name": "Chad",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 3.4006,
+                "y": -1.5704,
+                "z": -0.3576
+            },
+            {
+                "country_code": "TGO",
+                "country_name": "Togo",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.8265,
+                "y": -0.0647,
+                "z": -0.3785
+            },
+            {
+                "country_code": "THA",
+                "country_name": "Thailand",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0244,
+                "y": -0.1353,
+                "z": -0.2417
+            },
+            {
+                "country_code": "TJK",
+                "country_name": "Tajikistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5064,
+                "y": 0.1523,
+                "z": -0.0466
+            },
+            {
+                "country_code": "TKM",
+                "country_name": "Turkmenistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2264,
+                "y": 0.6227,
+                "z": -0.7985
+            },
+            {
+                "country_code": "TLS",
+                "country_name": "Timor-Leste",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.5223,
+                "y": -1.064,
+                "z": 0.6575
+            },
+            {
+                "country_code": "TON",
+                "country_name": "Tonga",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7932,
+                "y": -0.3855,
+                "z": 0.9152
+            },
+            {
+                "country_code": "TTO",
+                "country_name": "Trinidad and Tobago",
+                "cluster_id": 1,
+                "archetype_name": "Energy & Transport-Intensive Economies",
+                "x": -2.3366,
+                "y": 0.6893,
+                "z": -1.3867
+            },
+            {
+                "country_code": "TUN",
+                "country_name": "Tunisia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.3034,
+                "y": 0.5151,
+                "z": -0.1163
+            },
+            {
+                "country_code": "TUR",
+                "country_name": "Turkey",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.0743,
+                "y": 0.5076,
+                "z": -0.2788
+            },
+            {
+                "country_code": "TWN",
+                "country_name": "Taiwan_Province of China",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -2.1098,
+                "y": 0.2064,
+                "z": -1.0339
+            },
+            {
+                "country_code": "TZA",
+                "country_name": "Tanzania_United Republic of",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.9144,
+                "y": -0.4085,
+                "z": 0.2782
+            },
+            {
+                "country_code": "UGA",
+                "country_name": "Uganda",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.747,
+                "y": -0.4132,
+                "z": -0.2962
+            },
+            {
+                "country_code": "UKR",
+                "country_name": "Ukraine",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.1943,
+                "y": -0.0726,
+                "z": -0.7538
+            },
+            {
+                "country_code": "URY",
+                "country_name": "Uruguay",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 2.5773,
+                "y": -0.6558,
+                "z": 1.0825
+            },
+            {
+                "country_code": "USA",
+                "country_name": "United States",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.8156,
+                "y": 0.0662,
+                "z": 0.1097
+            },
+            {
+                "country_code": "UZB",
+                "country_name": "Uzbekistan",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.7274,
+                "y": 0.002,
+                "z": -0.6884
+            },
+            {
+                "country_code": "VCT",
+                "country_name": "Saint Vincent and the Grenadines",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.762,
+                "y": -0.6567,
+                "z": 0.2595
+            },
+            {
+                "country_code": "VEN",
+                "country_name": "Venezuela",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.4404,
+                "y": -0.9016,
+                "z": -0.801
+            },
+            {
+                "country_code": "VGB",
+                "country_name": "Virgin Islands_British",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.6569,
+                "y": -0.7249,
+                "z": 0.2921
+            },
+            {
+                "country_code": "VIR",
+                "country_name": "Virgin Islands_USA",
+                "cluster_id": 0,
+                "archetype_name": "Agriculture-Dominant Economies",
+                "x": 9.7526,
+                "y": 2.4609,
+                "z": -1.271
+            },
+            {
+                "country_code": "VNM",
+                "country_name": "Viet Nam",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.2307,
+                "y": -0.2461,
+                "z": -1.0737
+            },
+            {
+                "country_code": "VUT",
+                "country_name": "Vanuatu",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.3085,
+                "y": -0.5046,
+                "z": 0.9269
+            },
+            {
+                "country_code": "WSM",
+                "country_name": "Samoa",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 0.5958,
+                "y": -0.2236,
+                "z": 0.9138
+            },
+            {
+                "country_code": "YEM",
+                "country_name": "Yemen",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0726,
+                "y": 0.6443,
+                "z": -0.4644
+            },
+            {
+                "country_code": "ZAF",
+                "country_name": "South Africa",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": -0.5885,
+                "y": -0.3518,
+                "z": -1.1281
+            },
+            {
+                "country_code": "ZMB",
+                "country_name": "Zambia",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.0362,
+                "y": -0.3732,
+                "z": -0.8905
+            },
+            {
+                "country_code": "ZWE",
+                "country_name": "Zimbabwe",
+                "cluster_id": 2,
+                "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
+                "x": 1.4183,
+                "y": -0.1214,
+                "z": -0.5028
+            }
+        ]
+    }
+}
