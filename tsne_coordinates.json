@@ -4,1690 +4,1634 @@
         {
             "country_code": "ABW",
             "country_name": "Aruba",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.584400177001953,
-            "y": 12.020500183105469
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.6790909767,
+            "y": 13.4251871109
         },
         {
             "country_code": "AFG",
             "country_name": "Afghanistan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.678100109100342,
-            "y": -6.212800025939941
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.7524011135,
+            "y": -10.1671714783
         },
         {
             "country_code": "AGO",
             "country_name": "Angola",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.0525999069213867,
-            "y": -3.6377999782562256
-        },
-        {
-            "country_code": "AIA",
-            "country_name": "Anguilla",
             "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 10.373000144958496,
-            "y": 12.713500022888184
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.0356788635,
+            "y": -0.8226338029
         },
         {
             "country_code": "ALB",
             "country_name": "Albania",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.771699905395508,
-            "y": -1.479099988937378
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.5466173887,
+            "y": -3.8137366772
         },
         {
             "country_code": "ANT",
             "country_name": "Netherlands Antilles",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.797999858856201,
-            "y": 13.112299919128418
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.8287858963,
+            "y": 14.60206604
         },
         {
             "country_code": "ARE",
             "country_name": "United Arab Emirates",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 10.551300048828125,
-            "y": 8.432100296020508
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 8.7720794678,
+            "y": 10.7339868546
         },
         {
             "country_code": "ARG",
             "country_name": "Argentina",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.9491000175476074,
-            "y": -9.027099609375
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.7586550713,
+            "y": -7.6092147827
         },
         {
             "country_code": "ARM",
             "country_name": "Armenia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.2962000072002411,
-            "y": -1.2304999828338623
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.4331220388,
+            "y": 0.1020960957
         },
         {
             "country_code": "ATG",
             "country_name": "Antigua and Barbuda",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.777599811553955,
-            "y": 1.705399990081787
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -4.412706852,
+            "y": 6.0091795921
         },
         {
             "country_code": "AUS",
             "country_name": "Australia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.338500022888184,
-            "y": 4.737599849700928
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 7.0944166183,
+            "y": -3.7138564587
         },
         {
             "country_code": "AUT",
             "country_name": "Austria",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.48649999499320984,
-            "y": 2.9958999156951904
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.1731891632,
+            "y": 2.818056345
         },
         {
             "country_code": "AZE",
             "country_name": "Azerbaijan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.3664000034332275,
-            "y": -2.885200023651123
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.4552912712,
+            "y": -0.0437966213
         },
         {
             "country_code": "BDI",
             "country_name": "Burundi",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.573899984359741,
-            "y": -11.902400016784668
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -6.0607223511,
+            "y": -10.2408666611
         },
         {
             "country_code": "BEL",
             "country_name": "Belgium",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.18150000274181366,
-            "y": 1.7268999814987183
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.9912702441,
+            "y": 1.9423415661
         },
         {
             "country_code": "BEN",
             "country_name": "Benin",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.922599792480469,
-            "y": -3.913599967956543
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.1834112406,
+            "y": -6.8470621109
         },
         {
             "country_code": "BFA",
             "country_name": "Burkina Faso",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.084199905395508,
-            "y": -10.246999740600586
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.4752347469,
+            "y": -10.9264364243
         },
         {
             "country_code": "BGD",
             "country_name": "Bangladesh",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.12300000339746475,
-            "y": -9.729999542236328
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.9598865509,
+            "y": -5.6142663956
         },
         {
             "country_code": "BGR",
             "country_name": "Bulgaria",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.332200050354004,
-            "y": 5.209000110626221
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.6516036987,
+            "y": -1.1104792356
         },
         {
             "country_code": "BHR",
             "country_name": "Bahrain",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.944000244140625,
-            "y": 10.288599967956543
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.6481013298,
+            "y": 12.5508823395
         },
         {
             "country_code": "BHS",
             "country_name": "Bahamas",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.010200023651123,
-            "y": 11.282500267028809
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.2074360847,
+            "y": 12.6164312363
         },
         {
             "country_code": "BIH",
             "country_name": "Bosnia and Herzegovina",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.268499851226807,
-            "y": 4.368899822235107
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -2.0527598858,
+            "y": 7.6124148369
         },
         {
             "country_code": "BLR",
             "country_name": "Belarus",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.055399999022483826,
-            "y": -8.162699699401855
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.3287892342,
+            "y": -5.983935833
         },
         {
             "country_code": "BLZ",
             "country_name": "Belize",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.4648000001907349,
-            "y": -6.030900001525879
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -8.2458686829,
+            "y": -6.6988596916
         },
         {
             "country_code": "BMU",
             "country_name": "Bermuda",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.654799938201904,
-            "y": 11.630200386047363
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.7429580688,
+            "y": 12.9351081848
         },
         {
             "country_code": "BOL",
             "country_name": "Bolivia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.246200084686279,
-            "y": -7.653600215911865
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.2322816849,
+            "y": -10.0287857056
         },
         {
             "country_code": "BRA",
             "country_name": "Brazil",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.950200080871582,
-            "y": -7.171299934387207
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.0034097389,
+            "y": -11.0457706451
         },
         {
             "country_code": "BRB",
             "country_name": "Barbados",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 4.308899879455566,
-            "y": 4.798699855804443
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.5253651142,
+            "y": 6.1455597878
         },
         {
             "country_code": "BRN",
             "country_name": "Brunei Darussalam",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.022600173950195,
-            "y": 7.902699947357178
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.2012643814,
+            "y": 10.0913038254
         },
         {
             "country_code": "BTN",
             "country_name": "Bhutan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.8917999267578125,
-            "y": 0.642799973487854
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.830116272,
+            "y": -1.4232294559
         },
         {
             "country_code": "BWA",
             "country_name": "Botswana",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.671599864959717,
-            "y": 4.657100200653076
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 7.2002239227,
+            "y": -4.2243313789
         },
         {
             "country_code": "CAF",
             "country_name": "Central African Republic",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.809599876403809,
-            "y": -13.844200134277344
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.031042099,
+            "y": -12.596206665
         },
         {
             "country_code": "CAN",
             "country_name": "Canada",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.9921998977661133,
-            "y": 2.555999994277954
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.1543458849,
+            "y": 4.8862586021
         },
         {
             "country_code": "CHE",
             "country_name": "Switzerland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.672800064086914,
-            "y": -0.6678000092506409
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.1854029298,
+            "y": -1.5297335386
         },
         {
             "country_code": "CHL",
             "country_name": "Chile",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.12370000034570694,
-            "y": 3.6131999492645264
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.9200832844,
+            "y": 2.9616057873
         },
         {
             "country_code": "CHN",
             "country_name": "China",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.060100000351667404,
-            "y": 9.484399795532227
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -1.0397074223,
+            "y": 9.2201967239
         },
         {
             "country_code": "CIV",
             "country_name": "Cote d'Ivoire",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.996999979019165,
-            "y": 0.21150000393390656
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.6370786428,
+            "y": 1.6378766298
         },
         {
             "country_code": "CMR",
             "country_name": "Cameroon",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.39890000224113464,
-            "y": -8.766599655151367
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.5290136337,
+            "y": -6.2558660507
         },
         {
             "country_code": "COD",
             "country_name": "Congo_the Democratic Republic of the",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.6370999813079834,
-            "y": -4.167699813842773
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.4724149704,
+            "y": -1.0344537497
         },
         {
             "country_code": "COG",
             "country_name": "Congo",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 7.810299873352051,
-            "y": 3.2574000358581543
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -3.5715258121,
+            "y": 8.1254615784
         },
         {
             "country_code": "COK",
             "country_name": "Cook Islands",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.0,
-            "y": 6.193299770355225
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.6888451576,
+            "y": 3.530138731
         },
         {
             "country_code": "COL",
             "country_name": "Colombia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.9770002365112305,
-            "y": -4.883699893951416
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.6549737453,
+            "y": -8.4226970673
         },
         {
             "country_code": "COM",
             "country_name": "Comoros",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 4.0432000160217285,
-            "y": -1.1500999927520752
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.2170171738,
+            "y": 2.2266728878
         },
         {
             "country_code": "CPV",
             "country_name": "Cape Verde",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.3355000019073486,
-            "y": -2.1333000659942627
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.7030284405,
+            "y": -1.7412339449
         },
         {
             "country_code": "CRI",
             "country_name": "Costa Rica",
-            "cluster_id": 0,
+            "cluster_id": 1,
             "archetype_name": "Agriculture-Dominant Economies",
-            "x": -10.972200393676758,
-            "y": -3.583899974822998
+            "x": 3.9120271206,
+            "y": -13.1357307434
         },
         {
             "country_code": "CUB",
             "country_name": "Cuba",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.8421000242233276,
-            "y": -10.230400085449219
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 5.8007102013,
+            "y": -7.3347349167
         },
         {
             "country_code": "CYM",
             "country_name": "Cayman Islands",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.880499839782715,
-            "y": 10.810099601745605
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.1138780117,
+            "y": 12.1113891602
         },
         {
             "country_code": "CYP",
             "country_name": "Cyprus",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.8220999240875244,
-            "y": 5.62529993057251
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.6834905148,
+            "y": 5.9721388817
         },
         {
             "country_code": "CZE",
             "country_name": "Czech Republic",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.275700092315674,
-            "y": 4.0121002197265625
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.8235062361,
+            "y": 6.072851181
         },
         {
             "country_code": "DEU",
             "country_name": "Germany",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.093899965286255,
-            "y": 2.2683000564575195
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.3253710568,
+            "y": 4.0670461655
         },
         {
             "country_code": "DJI",
             "country_name": "Djibouti",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.027599811553955,
-            "y": -5.005199909210205
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.727920413,
+            "y": -7.7748427391
         },
         {
             "country_code": "DMA",
             "country_name": "Dominica",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.1437000036239624,
-            "y": -5.677800178527832
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -8.4369812012,
+            "y": -6.1236772537
         },
         {
             "country_code": "DNK",
             "country_name": "Denmark",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.2957000732421875,
-            "y": -3.7978999614715576
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.0341430306,
+            "y": -5.927303791
         },
         {
             "country_code": "DOM",
             "country_name": "Dominican Republic",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.908999919891357,
-            "y": 4.340400218963623
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 6.2498993874,
+            "y": -2.3651528358
         },
         {
             "country_code": "DZA",
             "country_name": "Algeria",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.86080002784729,
-            "y": 8.081500053405762
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.0658185482,
+            "y": 7.364303112
         },
         {
             "country_code": "ECU",
             "country_name": "Ecuador",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.801100015640259,
-            "y": -1.0687999725341797
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.0782072544,
+            "y": 1.3743032217
         },
         {
             "country_code": "EGY",
             "country_name": "Egypt",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.615600109100342,
-            "y": 6.0183000564575195
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.2292408943,
+            "y": 6.0620002747
         },
         {
             "country_code": "ERI",
             "country_name": "Eritrea",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.899899959564209,
-            "y": -12.763899803161621
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.9269294739,
+            "y": -12.8274316788
         },
         {
             "country_code": "ESH",
             "country_name": "Western Sahara",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.458799839019775,
-            "y": -6.740799903869629
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.4437866509,
+            "y": -9.537815094
         },
         {
             "country_code": "ESP",
             "country_name": "Spain",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.1187000274658203,
-            "y": 0.8895999789237976
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.4387778044,
+            "y": 0.3945873082
         },
         {
             "country_code": "EST",
             "country_name": "Estonia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.553100109100342,
-            "y": -1.2969000339508057
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -8.4509973526,
+            "y": -3.5761203766
         },
         {
             "country_code": "ETH",
             "country_name": "Ethiopia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.39169979095459,
-            "y": -12.809399604797363
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -6.221113205,
+            "y": -11.4781970978
         },
         {
             "country_code": "FIN",
             "country_name": "Finland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.2538999915122986,
-            "y": 3.0666000843048096
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 2.6871523857,
+            "y": 2.2271945477
         },
         {
             "country_code": "FJI",
             "country_name": "Fiji",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.2027997970581055,
-            "y": -2.6919000148773193
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.9924288988,
+            "y": -5.2078852654
         },
         {
             "country_code": "FLK",
             "country_name": "Falkland Islands (Malvinas)",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.632599830627441,
-            "y": -13.03950023651123
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.1895580292,
+            "y": -14.5524435043
         },
         {
             "country_code": "FRA",
             "country_name": "France",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.5290000438690186,
-            "y": -1.1969000101089478
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.2457488328,
+            "y": -2.0338811874
         },
         {
             "country_code": "GAB",
             "country_name": "Gabon",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.20630000531673431,
-            "y": 10.62399959564209
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -1.5682638884,
+            "y": 10.2139558792
         },
         {
             "country_code": "GBR",
             "country_name": "United Kingdom",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.04989999905228615,
-            "y": -0.9283000230789185
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.0740658045,
+            "y": 0.1376668811
         },
         {
             "country_code": "GEO",
             "country_name": "Georgia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.810499906539917,
-            "y": -0.2296999990940094
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.7742658854,
+            "y": -1.508571744
         },
         {
             "country_code": "GHA",
             "country_name": "Ghana",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.415800094604492,
-            "y": 4.601099967956543
-        },
-        {
-            "country_code": "GIB",
-            "country_name": "Gibraltar",
             "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 10.955100059509277,
-            "y": 12.359299659729004
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 6.6321763992,
+            "y": -2.8310565948
         },
         {
             "country_code": "GIN",
             "country_name": "Guinea",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.863100051879883,
-            "y": -10.20419979095459
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.0212779045,
+            "y": -11.7328500748
         },
         {
             "country_code": "GLP",
             "country_name": "Guadeloupe",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.149099826812744,
-            "y": 2.100100040435791
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -2.8617324829,
+            "y": 4.4921832085
         },
         {
             "country_code": "GMB",
             "country_name": "Gambia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.510700225830078,
-            "y": -9.836600303649902
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.8235077858,
+            "y": -8.6572723389
         },
         {
             "country_code": "GNB",
             "country_name": "Guinea-Bissau",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.283599853515625,
-            "y": -11.958000183105469
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.7776865959,
+            "y": -10.6990003586
         },
         {
             "country_code": "GNQ",
             "country_name": "Equatorial Guinea",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.03969955444336,
-            "y": 9.562800407409668
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.9429693222,
+            "y": 11.6636400223
         },
         {
             "country_code": "GRC",
             "country_name": "Greece",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.0852999687194824,
-            "y": 3.777400016784668
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.7493617535,
+            "y": 3.9284038544
         },
         {
             "country_code": "GRD",
             "country_name": "Grenada",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.831699848175049,
-            "y": 1.1549999713897705
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -3.9951434135,
+            "y": 4.8924460411
         },
         {
             "country_code": "GRL",
             "country_name": "Greenland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.7197999954223633,
-            "y": 11.78219985961914
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.9135288,
+            "y": 12.4129800797
         },
         {
             "country_code": "GTM",
             "country_name": "Guatemala",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.673500061035156,
-            "y": -2.4695000648498535
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.1323124915,
+            "y": -4.5692696571
         },
         {
             "country_code": "GUF",
             "country_name": "French Guiana",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.369200229644775,
-            "y": 1.519700050354004
-        },
-        {
-            "country_code": "GUM",
-            "country_name": "Guam",
             "cluster_id": 0,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "x": -12.836400032043457,
-            "y": -9.545999526977539
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -3.3389692307,
+            "y": 5.0098280907
         },
         {
             "country_code": "GUY",
             "country_name": "Guyana",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.4745001792907715,
-            "y": 5.395100116729736
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 7.7650198936,
+            "y": -3.6069808006
         },
         {
             "country_code": "HKG",
             "country_name": "Hong Kong",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 7.6691999435424805,
-            "y": 12.20930004119873
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.7640938759,
+            "y": 13.6998653412
         },
         {
             "country_code": "HND",
             "country_name": "Honduras",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.0345001220703125,
-            "y": -4.473599910736084
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.6990851164,
+            "y": -7.4404540062
         },
         {
             "country_code": "HRV",
             "country_name": "Croatia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.5663999915122986,
-            "y": 2.1988000869750977
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.9840558767,
+            "y": 1.5786556005
         },
         {
             "country_code": "HTI",
             "country_name": "Haiti",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.5401999950408936,
-            "y": -7.814000129699707
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -6.3190226555,
+            "y": -5.9471340179
         },
         {
             "country_code": "HUN",
             "country_name": "Hungary",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.07989999651908875,
-            "y": 0.48489999771118164
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.1088640913,
+            "y": 1.0810215473
         },
         {
             "country_code": "IDN",
             "country_name": "Indonesia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.680799961090088,
-            "y": 6.248499870300293
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.6152963638,
+            "y": -1.2856698036
         },
         {
             "country_code": "IND",
             "country_name": "India",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.8173999786376953,
-            "y": 7.304699897766113
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 8.9680938721,
+            "y": -1.0617291927
         },
         {
             "country_code": "IRL",
             "country_name": "Ireland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.063000202178955,
-            "y": -7.356400012969971
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -2.5726358891,
+            "y": -7.7043476105
         },
         {
             "country_code": "IRN",
             "country_name": "Iran, Islamic Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.8973000049591064,
-            "y": 9.299200057983398
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.1963874102,
+            "y": 8.8468799591
         },
         {
             "country_code": "IRQ",
             "country_name": "Iraq",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 7.806600093841553,
-            "y": 7.393899917602539
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.9763684273,
+            "y": 9.6622648239
         },
         {
             "country_code": "ISL",
             "country_name": "Iceland",
-            "cluster_id": 0,
+            "cluster_id": 1,
             "archetype_name": "Agriculture-Dominant Economies",
-            "x": -10.943099975585938,
-            "y": -3.450200080871582
+            "x": 4.048500061,
+            "y": -13.0745363235
         },
         {
             "country_code": "ISR",
             "country_name": "Israel",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.165800094604492,
-            "y": 6.589399814605713
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.2361717224,
+            "y": 7.9488620758
         },
         {
             "country_code": "ITA",
             "country_name": "Italy",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.0785000324249268,
-            "y": 2.248300075531006
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.0695874691,
+            "y": 2.6571307182
         },
         {
             "country_code": "JAM",
             "country_name": "Jamaica",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.312700033187866,
-            "y": 4.69920015335083
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.9285960197,
+            "y": 4.8211297989
         },
         {
             "country_code": "JOR",
             "country_name": "Jordan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.7430999279022217,
-            "y": 7.231400012969971
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.170996666,
+            "y": 7.5535111427
         },
         {
             "country_code": "JPN",
             "country_name": "Japan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.441499948501587,
-            "y": 8.38759994506836
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.7912675142,
+            "y": 8.098988533
         },
         {
             "country_code": "KAZ",
             "country_name": "Kazakhstan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.9114000201225281,
-            "y": 7.599999904632568
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -0.9855963588,
+            "y": 6.3818907738
         },
         {
             "country_code": "KEN",
             "country_name": "Kenya",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.973499774932861,
-            "y": -9.745400428771973
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -2.636916399,
+            "y": -11.4145545959
         },
         {
             "country_code": "KGZ",
             "country_name": "Kyrgyzstan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.1809000968933105,
-            "y": -11.281200408935547
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.9094281197,
+            "y": -8.7258615494
         },
         {
             "country_code": "KHM",
             "country_name": "Cambodia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -8.121299743652344,
-            "y": -6.809299945831299
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.4035150409,
+            "y": -10.8961677551
         },
         {
             "country_code": "KIR",
             "country_name": "Kiribati",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.8701000213623047,
-            "y": 5.5395002365112305
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.1696686745,
+            "y": 3.1631681919
         },
         {
             "country_code": "KNA",
             "country_name": "Saint Kitts and Nevis",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.002699851989746,
-            "y": 0.5131999850273132
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -4.5525798798,
+            "y": 4.5437617302
         },
         {
             "country_code": "KOR",
             "country_name": "Korea, Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.955199956893921,
-            "y": 8.18589973449707
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.219949007,
+            "y": 8.202293396
         },
         {
             "country_code": "KWT",
             "country_name": "Kuwait",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.88659954071045,
-            "y": 9.47659969329834
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.8298974037,
+            "y": 11.719877243
         },
         {
             "country_code": "LAO",
             "country_name": "Lao People's Democratic Republic",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.630300045013428,
-            "y": 6.775100231170654
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 9.1556997299,
+            "y": -3.2742893696
         },
         {
             "country_code": "LBN",
             "country_name": "Lebanon",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.6140000224113464,
-            "y": 5.288899898529053
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.0796914101,
+            "y": 5.7383728027
         },
         {
             "country_code": "LBR",
             "country_name": "Liberia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.917799949645996,
-            "y": -4.865600109100342
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -6.2973809242,
+            "y": -0.9247664213
         },
         {
             "country_code": "LBY",
             "country_name": "Libyan Arab Jamahiriya",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 8.148200035095215,
-            "y": 6.537300109863281
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.7618765831,
+            "y": 8.8018760681
         },
         {
             "country_code": "LCA",
             "country_name": "Saint Lucia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.6445000171661377,
-            "y": 5.318600177764893
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.4407067299,
+            "y": 5.7043218613
         },
         {
             "country_code": "LKA",
             "country_name": "Sri Lanka",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.8782999515533447,
-            "y": -3.1182000637054443
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 2.5631332397,
+            "y": -6.2139062881
         },
         {
             "country_code": "LSO",
             "country_name": "Lesotho",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.250800132751465,
-            "y": -9.850299835205078
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.8054456711,
+            "y": -8.6487073898
         },
         {
             "country_code": "LTU",
             "country_name": "Lithuania",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.488800048828125,
-            "y": -2.5882999897003174
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.4721667767,
+            "y": -5.443256855
         },
         {
             "country_code": "LUX",
             "country_name": "Luxembourg",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.064899921417236,
-            "y": -0.43849998712539673
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.7124228477,
+            "y": -2.5539908409
         },
         {
             "country_code": "LVA",
             "country_name": "Latvia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.342199802398682,
-            "y": -2.6858999729156494
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.2816836834,
+            "y": -4.7887940407
         },
         {
             "country_code": "MAC",
             "country_name": "Macao",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.988500118255615,
-            "y": 12.839599609375
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.0897803307,
+            "y": 14.3020935059
         },
         {
             "country_code": "MAR",
             "country_name": "Morocco",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.8783999681472778,
-            "y": -0.1559000015258789
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.5310976505,
+            "y": 2.0285425186
         },
         {
             "country_code": "MDA",
             "country_name": "Moldova, Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.492500066757202,
-            "y": -2.0729000568389893
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.8445343971,
+            "y": 0.5673214197
         },
         {
             "country_code": "MDG",
             "country_name": "Madagascar",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.273399829864502,
-            "y": -12.486499786376953
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.8769311905,
+            "y": -11.299946785
         },
         {
             "country_code": "MDV",
             "country_name": "Maldives",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.442299842834473,
-            "y": 13.656800270080566
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.7822823524,
+            "y": 14.5122156143
         },
         {
             "country_code": "MEX",
             "country_name": "Mexico",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.9166998863220215,
-            "y": 4.141600131988525
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 5.9932875633,
+            "y": -2.4928998947
         },
         {
             "country_code": "MKD",
             "country_name": "Macedonia, the former Yugoslav Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.7606000900268555,
-            "y": 5.673299789428711
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.7019987106,
+            "y": 0.7098212838
         },
         {
             "country_code": "MLI",
             "country_name": "Mali",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -8.707300186157227,
-            "y": -10.308099746704102
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -2.0560283661,
+            "y": -13.6539011002
         },
         {
             "country_code": "MLT",
             "country_name": "Malta",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.512499809265137,
-            "y": 9.284199714660645
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.2117006779,
+            "y": 10.5161457062
         },
         {
             "country_code": "MMR",
             "country_name": "Myanmar",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.630899906158447,
-            "y": -9.824600219726562
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -2.5002188683,
+            "y": -12.4240694046
         },
         {
             "country_code": "MNG",
             "country_name": "Mongolia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.0371999740600586,
-            "y": -8.70199966430664
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.0317587852,
+            "y": -5.0990080833
         },
         {
             "country_code": "MOZ",
             "country_name": "Mozambique",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.710400104522705,
-            "y": 3.2544000148773193
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 5.6474604607,
+            "y": -4.4508547783
         },
         {
             "country_code": "MRT",
             "country_name": "Mauritania",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.654699802398682,
-            "y": -7.926400184631348
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.830568254,
+            "y": -11.2844457626
         },
         {
             "country_code": "MSR",
             "country_name": "Montserrat",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.075500011444092,
-            "y": -11.901100158691406
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.5929675102,
+            "y": -13.4471797943
         },
         {
             "country_code": "MTQ",
             "country_name": "Martinique",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.792900085449219,
-            "y": 9.641300201416016
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.1482708454,
+            "y": 10.9862632751
         },
         {
             "country_code": "MUS",
             "country_name": "Mauritius",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.716000080108643,
-            "y": 7.992700099945068
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.8948974609,
+            "y": 9.3039035797
         },
         {
             "country_code": "MWI",
             "country_name": "Malawi",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.979099988937378,
-            "y": -8.438799858093262
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.4456760883,
+            "y": -9.4310932159
         },
         {
             "country_code": "MYS",
             "country_name": "Malaysia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 7.103300094604492,
-            "y": 7.0152997970581055
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.7709035873,
+            "y": 8.795217514
         },
         {
             "country_code": "NAM",
             "country_name": "Namibia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.990900039672852,
-            "y": -9.108499526977539
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -2.0879576206,
+            "y": -11.6226358414
         },
         {
             "country_code": "NCL",
             "country_name": "New Caledonia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 4.598800182342529,
-            "y": 7.075900077819824
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.0572190285,
+            "y": 7.5368108749
         },
         {
             "country_code": "NER",
             "country_name": "Niger",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -8.520299911499023,
-            "y": -11.568900108337402
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.1495707035,
+            "y": -14.282037735
         },
         {
             "country_code": "NGA",
             "country_name": "Nigeria",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.088799953460693,
-            "y": 3.8935000896453857
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 6.3937945366,
+            "y": -4.1096653938
         },
         {
             "country_code": "NIC",
             "country_name": "Nicaragua",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.600800037384033,
-            "y": -9.230600357055664
-        },
-        {
-            "country_code": "NIU",
-            "country_name": "Niue",
-            "cluster_id": 0,
+            "cluster_id": 1,
             "archetype_name": "Agriculture-Dominant Economies",
-            "x": -12.805700302124023,
-            "y": -9.571999549865723
+            "x": -1.920674324,
+            "y": -12.2089719772
         },
         {
             "country_code": "NLD",
             "country_name": "Netherlands",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.5026999711990356,
-            "y": 1.2856999635696411
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -0.1950325966,
+            "y": 2.9497394562
         },
         {
             "country_code": "NOR",
             "country_name": "Norway",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.0248000621795654,
-            "y": 5.452199935913086
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 4.0285487175,
+            "y": 5.0892696381
         },
         {
             "country_code": "NPL",
             "country_name": "Nepal",
-            "cluster_id": 0,
+            "cluster_id": 1,
             "archetype_name": "Agriculture-Dominant Economies",
-            "x": -10.972000122070312,
-            "y": -3.552799940109253
+            "x": 3.9673719406,
+            "y": -13.1168956757
         },
         {
             "country_code": "NZL",
             "country_name": "New Zealand",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -8.430100440979004,
-            "y": -7.511499881744385
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.0051565627,
+            "y": -11.6556367874
         },
         {
             "country_code": "OMN",
             "country_name": "Oman",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.309499979019165,
-            "y": 10.218199729919434
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.384223938,
+            "y": 10.0148410797
         },
         {
             "country_code": "PAK",
             "country_name": "Pakistan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.2500998973846436,
-            "y": -8.520899772644043
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.1888387203,
+            "y": -9.4060249329
         },
         {
             "country_code": "PAN",
             "country_name": "Panama",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.837800025939941,
-            "y": 2.549999952316284
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 4.5017495155,
+            "y": -3.3142883778
         },
         {
             "country_code": "PER",
             "country_name": "Peru",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.488800048828125,
-            "y": -2.4474000930786133
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 2.598836422,
+            "y": -5.4928393364
         },
         {
             "country_code": "PHL",
             "country_name": "Philippines",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.389699935913086,
-            "y": 3.998199939727783
-        },
-        {
-            "country_code": "PLW",
-            "country_name": "Palau",
             "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.510000228881836,
-            "y": 13.580599784851074
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 6.2912697792,
+            "y": -3.7165887356
         },
         {
             "country_code": "PNG",
             "country_name": "Papua New Guinea",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.271699905395508,
-            "y": -2.12719988822937
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.36429739,
+            "y": 1.0143089294
         },
         {
             "country_code": "POL",
             "country_name": "Poland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.9491000175476074,
-            "y": 1.7725000381469727
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -0.6398730874,
+            "y": 4.6029691696
         },
         {
             "country_code": "PRI",
             "country_name": "Puerto Rico",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 8.047800064086914,
-            "y": 1.311900019645691
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -5.096280098,
+            "y": 7.1719617844
         },
         {
             "country_code": "PRK",
             "country_name": "Korea, Democratic People's Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.4909000396728516,
-            "y": 9.706100463867188
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.1208721697,
+            "y": 9.3591737747
         },
         {
             "country_code": "PRT",
             "country_name": "Portugal",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.7409000396728516,
-            "y": 2.0578999519348145
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 2.717646122,
+            "y": 0.4385246038
         },
         {
             "country_code": "PRY",
             "country_name": "Paraguay",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -9.567999839782715,
-            "y": -9.147899627685547
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.5431608558,
+            "y": -13.7727966309
         },
         {
             "country_code": "PYF",
             "country_name": "French Polynesia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.1900999546051025,
-            "y": 6.56879997253418
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 6.0039730072,
+            "y": 3.7973098755
         },
         {
             "country_code": "QAT",
             "country_name": "Qatar",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 10.325300216674805,
-            "y": 9.044699668884277
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 8.4077987671,
+            "y": 11.3608016968
         },
         {
             "country_code": "REU",
             "country_name": "Reunion",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.4589999914169312,
-            "y": 6.020199775695801
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.4778022766,
+            "y": 4.296289444
         },
         {
             "country_code": "ROU",
             "country_name": "Romania",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.05649999901652336,
-            "y": 0.5041999816894531
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 0.3018692136,
+            "y": 0.91020298
         },
         {
             "country_code": "RUS",
             "country_name": "Russian Federation",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.339400053024292,
-            "y": 8.602399826049805
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.6254816651,
+            "y": 8.0348300934
         },
         {
             "country_code": "RWA",
             "country_name": "Rwanda",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.9200999736785889,
-            "y": -10.331000328063965
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.3164892197,
+            "y": -7.9413557053
         },
         {
             "country_code": "SAU",
             "country_name": "Saudi Arabia",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 10.079099655151367,
-            "y": 8.139100074768066
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 8.3365325928,
+            "y": 10.3437147141
         },
         {
             "country_code": "SCG",
             "country_name": "Serbia and Montenegro",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.109399795532227,
-            "y": 3.5755999088287354
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -2.3987481594,
+            "y": 7.0345373154
         },
         {
             "country_code": "SDN",
             "country_name": "Sudan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.5040998458862305,
-            "y": -11.284700393676758
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.7988209724,
+            "y": -13.3770580292
         },
         {
             "country_code": "SEN",
             "country_name": "Senegal",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.73360013961792,
-            "y": -5.389100074768066
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.4638836384,
+            "y": -9.4876308441
         },
         {
             "country_code": "SGP",
             "country_name": "Singapore",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.690999984741211,
-            "y": 11.08329963684082
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.1057672501,
+            "y": 13.2939443588
         },
         {
             "country_code": "SHN",
             "country_name": "Saint Helena",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 9.7677001953125,
-            "y": 4.639999866485596
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 8.9416294098,
+            "y": -5.5190629959
         },
         {
             "country_code": "SLB",
             "country_name": "Solomon Islands",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.2532000541687012,
-            "y": -2.285599946975708
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.7813923359,
+            "y": -1.5048719645
         },
         {
             "country_code": "SLE",
             "country_name": "Sierra Leone",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.823199987411499,
-            "y": -10.796899795532227
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.1890091896,
+            "y": -9.2304468155
         },
         {
             "country_code": "SLV",
             "country_name": "El Salvador",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.501500129699707,
-            "y": -1.5023000240325928
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 1.7644193172,
+            "y": -4.3925046921
         },
         {
             "country_code": "SOM",
             "country_name": "Somalia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.163400173187256,
-            "y": -13.854999542236328
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -7.252623558,
+            "y": -12.1683082581
         },
         {
             "country_code": "SPM",
             "country_name": "Saint Pierre and Miquelon",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 5.879799842834473,
-            "y": 10.989899635314941
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 2.9428915977,
+            "y": 12.3113908768
         },
         {
             "country_code": "STP",
             "country_name": "Sao Tome and Principe",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 4.011499881744385,
-            "y": 0.11479999870061874
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -3.2738745213,
+            "y": 2.8471457958
         },
         {
             "country_code": "SUR",
             "country_name": "Suriname",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 4.436100006103516,
-            "y": -2.644200086593628
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.6039981842,
+            "y": 1.5598807335
         },
         {
             "country_code": "SVK",
             "country_name": "Slovakia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.0463999509811401,
-            "y": 3.773400068283081
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.7893769741,
+            "y": 3.9168148041
         },
         {
             "country_code": "SVN",
             "country_name": "Slovenia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.8335000276565552,
-            "y": 3.3501999378204346
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.3420538902,
+            "y": 2.092966795
         },
         {
             "country_code": "SWE",
             "country_name": "Sweden",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.3222999572753906,
-            "y": 3.2174999713897705
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 4.5159087181,
+            "y": -1.2710915804
         },
         {
             "country_code": "SWZ",
             "country_name": "Swaziland",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.696199893951416,
-            "y": -6.865799903869629
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.8247122169,
+            "y": -8.9236030579
         },
         {
             "country_code": "SYC",
             "country_name": "Seychelles",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.282800197601318,
-            "y": 12.946100234985352
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 3.3210294247,
+            "y": 14.3443145752
         },
         {
             "country_code": "SYR",
             "country_name": "Syrian Arab Republic",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.205899953842163,
-            "y": 7.2459001541137695
-        },
-        {
-            "country_code": "TCA",
-            "country_name": "Turks and Caicos Islands",
             "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.452099800109863,
-            "y": 13.6225004196167
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 8.6413354874,
+            "y": -0.5757813454
         },
         {
             "country_code": "TCD",
             "country_name": "Chad",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -7.06790018081665,
-            "y": -13.431500434875488
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.8863239288,
+            "y": -14.2158613205
         },
         {
             "country_code": "TGO",
             "country_name": "Togo",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.767300009727478,
-            "y": -8.5733003616333
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.3453092575,
+            "y": -6.5736970901
         },
         {
             "country_code": "THA",
             "country_name": "Thailand",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.690200090408325,
-            "y": 4.329100131988525
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 5.6638536453,
+            "y": -1.1358374357
         },
         {
             "country_code": "TJK",
             "country_name": "Tajikistan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.700500011444092,
-            "y": -9.223600387573242
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.7750635147,
+            "y": -8.672205925
         },
         {
             "country_code": "TKM",
             "country_name": "Turkmenistan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 2.478600025177002,
-            "y": -5.099400043487549
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -6.5778279305,
+            "y": -0.5669218302
         },
         {
             "country_code": "TLS",
             "country_name": "Timor-Leste",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.861199855804443,
-            "y": -8.75570011138916
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.923871994,
+            "y": -12.570186615
         },
         {
             "country_code": "TON",
             "country_name": "Tonga",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.4664998054504395,
-            "y": -5.352200031280518
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.8031093478,
+            "y": -7.1467418671
         },
         {
             "country_code": "TTO",
             "country_name": "Trinidad and Tobago",
-            "cluster_id": 1,
-            "archetype_name": "Energy & Transport-Intensive Economies",
-            "x": 9.461700439453125,
-            "y": 8.8818998336792
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 7.6062083244,
+            "y": 11.0366258621
         },
         {
             "country_code": "TUN",
             "country_name": "Tunisia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.3242000341415405,
-            "y": 2.697700023651123
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.1237629652,
+            "y": 3.4098689556
         },
         {
             "country_code": "TUR",
             "country_name": "Turkey",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.1783000230789185,
-            "y": 1.55840003490448
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 0.2416893393,
+            "y": 2.9182467461
         },
         {
             "country_code": "TWN",
             "country_name": "Taiwan_Province of China",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 7.5289998054504395,
-            "y": 8.247300148010254
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 5.5083999634,
+            "y": 10.0775756836
         },
         {
             "country_code": "TZA",
             "country_name": "Tanzania_United Republic of",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.361999988555908,
-            "y": -9.942099571228027
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -3.4303772449,
+            "y": -11.4428462982
         },
         {
             "country_code": "UGA",
             "country_name": "Uganda",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.525700092315674,
-            "y": -11.698399543762207
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.5099005699,
+            "y": -10.2248935699
         },
         {
             "country_code": "UKR",
             "country_name": "Ukraine",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.3004000186920166,
-            "y": 7.453400135040283
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -1.1316308975,
+            "y": 6.1202311516
         },
         {
             "country_code": "URY",
             "country_name": "Uruguay",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -9.074600219726562,
-            "y": -9.757200241088867
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.3641037941,
+            "y": -13.6557388306
         },
         {
             "country_code": "USA",
             "country_name": "United States",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 3.730600118637085,
-            "y": 3.520699977874756
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": 1.4458870888,
+            "y": 5.6037487984
         },
         {
             "country_code": "UZB",
             "country_name": "Uzbekistan",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 1.2956000566482544,
-            "y": -7.027100086212158
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -5.2651233673,
+            "y": -4.1740880013
         },
         {
             "country_code": "VCT",
             "country_name": "Saint Vincent and the Grenadines",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.412099838256836,
-            "y": 0.9009000062942505
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -4.6152119637,
+            "y": 5.1985888481
         },
         {
             "country_code": "VEN",
             "country_name": "Venezuela",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -6.162099838256836,
-            "y": 6.259099960327148
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 8.4513044357,
+            "y": -3.0133364201
         },
         {
             "country_code": "VGB",
             "country_name": "Virgin Islands_British",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 6.194499969482422,
-            "y": 0.5241000056266785
-        },
-        {
-            "country_code": "VIR",
-            "country_name": "Virgin Islands_USA",
             "cluster_id": 0,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "x": -12.806400299072266,
-            "y": -9.572199821472168
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -4.7519598007,
+            "y": 4.7474331856
         },
         {
             "country_code": "VNM",
             "country_name": "Viet Nam",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -4.873899936676025,
-            "y": 7.020500183105469
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 8.5927610397,
+            "y": -1.7820781469
         },
         {
             "country_code": "VUT",
             "country_name": "Vanuatu",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -5.581500053405762,
-            "y": -7.651299953460693
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -1.4895076752,
+            "y": -9.2753019333
         },
         {
             "country_code": "WSM",
             "country_name": "Samoa",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -3.838399887084961,
-            "y": -4.617400169372559
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -0.8906244636,
+            "y": -6.2384505272
         },
         {
             "country_code": "YEM",
             "country_name": "Yemen",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -2.0576999187469482,
-            "y": -7.673399925231934
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": 3.6636884212,
+            "y": -8.5640153885
         },
         {
             "country_code": "ZAF",
             "country_name": "South Africa",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -0.5745999813079834,
-            "y": 8.69540023803711
+            "cluster_id": 0,
+            "archetype_name": "Energy & Industry-Oriented Systems",
+            "x": -1.5450947285,
+            "y": 8.0530099869
         },
         {
             "country_code": "ZMB",
             "country_name": "Zambia",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": 0.31949999928474426,
-            "y": -9.190999984741211
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.7431030273,
+            "y": -5.5436086655
         },
         {
             "country_code": "ZWE",
             "country_name": "Zimbabwe",
-            "cluster_id": 2,
-            "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-            "x": -1.4240000247955322,
-            "y": -9.649700164794922
+            "cluster_id": 1,
+            "archetype_name": "Agriculture-Dominant Economies",
+            "x": -4.5188794136,
+            "y": -8.0208415985
         }
     ]
 }

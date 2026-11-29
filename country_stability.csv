@@ -1,0 +1,205 @@
+Country_code_A3,Name,reference_cluster,archetype_name,stability_score,status
+ABW,Aruba,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+AFG,Afghanistan,1,Agriculture-Dominant Economies,1.0000000000,stable
+AGO,Angola,1,Agriculture-Dominant Economies,1.0000000000,stable
+ALB,Albania,1,Agriculture-Dominant Economies,1.0000000000,stable
+ANT,Netherlands Antilles,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+ARE,United Arab Emirates,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+ARG,Argentina,1,Agriculture-Dominant Economies,1.0000000000,stable
+ARM,Armenia,1,Agriculture-Dominant Economies,1.0000000000,stable
+ATG,Antigua and Barbuda,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+AUS,Australia,1,Agriculture-Dominant Economies,1.0000000000,stable
+AUT,Austria,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+AZE,Azerbaijan,1,Agriculture-Dominant Economies,1.0000000000,stable
+BDI,Burundi,1,Agriculture-Dominant Economies,1.0000000000,stable
+BEL,Belgium,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+BEN,Benin,1,Agriculture-Dominant Economies,1.0000000000,stable
+BFA,Burkina Faso,1,Agriculture-Dominant Economies,1.0000000000,stable
+BGD,Bangladesh,1,Agriculture-Dominant Economies,1.0000000000,stable
+BGR,Bulgaria,0,Energy & Industry-Oriented Systems,0.4600000000,unstable
+BHR,Bahrain,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+BHS,Bahamas,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+BIH,Bosnia and Herzegovina,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+BLR,Belarus,1,Agriculture-Dominant Economies,1.0000000000,stable
+BLZ,Belize,1,Agriculture-Dominant Economies,1.0000000000,stable
+BMU,Bermuda,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+BOL,Bolivia,1,Agriculture-Dominant Economies,1.0000000000,stable
+BRA,Brazil,1,Agriculture-Dominant Economies,1.0000000000,stable
+BRB,Barbados,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+BRN,Brunei Darussalam,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+BTN,Bhutan,1,Agriculture-Dominant Economies,1.0000000000,stable
+BWA,Botswana,1,Agriculture-Dominant Economies,1.0000000000,stable
+CAF,Central African Republic,1,Agriculture-Dominant Economies,1.0000000000,stable
+CAN,Canada,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+CHE,Switzerland,1,Agriculture-Dominant Economies,1.0000000000,stable
+CHL,Chile,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+CHN,China,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+CIV,Cote d'Ivoire,1,Agriculture-Dominant Economies,1.0000000000,stable
+CMR,Cameroon,1,Agriculture-Dominant Economies,1.0000000000,stable
+COD,Congo_the Democratic Republic of the,1,Agriculture-Dominant Economies,1.0000000000,stable
+COG,Congo,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+COK,Cook Islands,0,Energy & Industry-Oriented Systems,0.8200000000,stable
+COL,Colombia,1,Agriculture-Dominant Economies,1.0000000000,stable
+COM,Comoros,1,Agriculture-Dominant Economies,0.9200000000,stable
+CPV,Cape Verde,1,Agriculture-Dominant Economies,1.0000000000,stable
+CRI,Costa Rica,1,Agriculture-Dominant Economies,1.0000000000,stable
+CUB,Cuba,1,Agriculture-Dominant Economies,1.0000000000,stable
+CYM,Cayman Islands,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+CYP,Cyprus,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+CZE,Czech Republic,0,Energy & Industry-Oriented Systems,0.8000000000,stable
+DEU,Germany,0,Energy & Industry-Oriented Systems,0.5600000000,unstable
+DJI,Djibouti,1,Agriculture-Dominant Economies,1.0000000000,stable
+DMA,Dominica,1,Agriculture-Dominant Economies,1.0000000000,stable
+DNK,Denmark,1,Agriculture-Dominant Economies,1.0000000000,stable
+DOM,Dominican Republic,1,Agriculture-Dominant Economies,1.0000000000,stable
+DZA,Algeria,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+ECU,Ecuador,1,Agriculture-Dominant Economies,1.0000000000,stable
+EGY,Egypt,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+ERI,Eritrea,1,Agriculture-Dominant Economies,1.0000000000,stable
+ESH,Western Sahara,1,Agriculture-Dominant Economies,1.0000000000,stable
+ESP,Spain,1,Agriculture-Dominant Economies,0.9400000000,stable
+EST,Estonia,1,Agriculture-Dominant Economies,1.0000000000,stable
+ETH,Ethiopia,1,Agriculture-Dominant Economies,1.0000000000,stable
+FIN,Finland,1,Agriculture-Dominant Economies,0.7400000000,stable
+FJI,Fiji,1,Agriculture-Dominant Economies,1.0000000000,stable
+FLK,Falkland Islands (Malvinas),1,Agriculture-Dominant Economies,1.0000000000,stable
+FRA,France,1,Agriculture-Dominant Economies,1.0000000000,stable
+GAB,Gabon,0,Energy & Industry-Oriented Systems,0.9800000000,stable
+GBR,United Kingdom,1,Agriculture-Dominant Economies,0.9600000000,stable
+GEO,Georgia,1,Agriculture-Dominant Economies,1.0000000000,stable
+GHA,Ghana,1,Agriculture-Dominant Economies,0.9600000000,stable
+GIN,Guinea,1,Agriculture-Dominant Economies,1.0000000000,stable
+GLP,Guadeloupe,0,Energy & Industry-Oriented Systems,0.4200000000,unstable
+GMB,Gambia,1,Agriculture-Dominant Economies,1.0000000000,stable
+GNB,Guinea-Bissau,1,Agriculture-Dominant Economies,1.0000000000,stable
+GNQ,Equatorial Guinea,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+GRC,Greece,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+GRD,Grenada,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+GRL,Greenland,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+GTM,Guatemala,1,Agriculture-Dominant Economies,1.0000000000,stable
+GUF,French Guiana,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+GUY,Guyana,1,Agriculture-Dominant Economies,1.0000000000,stable
+HKG,Hong Kong,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+HND,Honduras,1,Agriculture-Dominant Economies,1.0000000000,stable
+HRV,Croatia,0,Energy & Industry-Oriented Systems,0.5200000000,unstable
+HTI,Haiti,1,Agriculture-Dominant Economies,1.0000000000,stable
+HUN,Hungary,1,Agriculture-Dominant Economies,0.9400000000,stable
+IDN,Indonesia,0,Energy & Industry-Oriented Systems,0.5600000000,unstable
+IND,India,1,Agriculture-Dominant Economies,1.0000000000,stable
+IRL,Ireland,1,Agriculture-Dominant Economies,1.0000000000,stable
+IRN,"Iran, Islamic Republic of",0,Energy & Industry-Oriented Systems,0.8600000000,stable
+IRQ,Iraq,0,Energy & Industry-Oriented Systems,0.9800000000,stable
+ISL,Iceland,1,Agriculture-Dominant Economies,1.0000000000,stable
+ISR,Israel,0,Energy & Industry-Oriented Systems,0.9400000000,stable
+ITA,Italy,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+JAM,Jamaica,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+JOR,Jordan,0,Energy & Industry-Oriented Systems,0.9200000000,stable
+JPN,Japan,0,Energy & Industry-Oriented Systems,0.9200000000,stable
+KAZ,Kazakhstan,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+KEN,Kenya,1,Agriculture-Dominant Economies,1.0000000000,stable
+KGZ,Kyrgyzstan,1,Agriculture-Dominant Economies,1.0000000000,stable
+KHM,Cambodia,1,Agriculture-Dominant Economies,1.0000000000,stable
+KIR,Kiribati,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+KNA,Saint Kitts and Nevis,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+KOR,"Korea, Republic of",0,Energy & Industry-Oriented Systems,0.9400000000,stable
+KWT,Kuwait,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+LAO,Lao People's Democratic Republic,1,Agriculture-Dominant Economies,1.0000000000,stable
+LBN,Lebanon,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+LBR,Liberia,1,Agriculture-Dominant Economies,1.0000000000,stable
+LBY,Libyan Arab Jamahiriya,0,Energy & Industry-Oriented Systems,0.9800000000,stable
+LCA,Saint Lucia,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+LKA,Sri Lanka,1,Agriculture-Dominant Economies,1.0000000000,stable
+LSO,Lesotho,1,Agriculture-Dominant Economies,1.0000000000,stable
+LTU,Lithuania,1,Agriculture-Dominant Economies,1.0000000000,stable
+LUX,Luxembourg,1,Agriculture-Dominant Economies,0.9800000000,stable
+LVA,Latvia,1,Agriculture-Dominant Economies,1.0000000000,stable
+MAC,Macao,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+MAR,Morocco,1,Agriculture-Dominant Economies,0.9400000000,stable
+MDA,"Moldova, Republic of",1,Agriculture-Dominant Economies,1.0000000000,stable
+MDG,Madagascar,1,Agriculture-Dominant Economies,1.0000000000,stable
+MDV,Maldives,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+MEX,Mexico,1,Agriculture-Dominant Economies,0.9600000000,stable
+MKD,"Macedonia, the former Yugoslav Republic of",0,Energy & Industry-Oriented Systems,0.8400000000,stable
+MLI,Mali,1,Agriculture-Dominant Economies,1.0000000000,stable
+MLT,Malta,0,Energy & Industry-Oriented Systems,0.9400000000,stable
+MMR,Myanmar,1,Agriculture-Dominant Economies,1.0000000000,stable
+MNG,Mongolia,1,Agriculture-Dominant Economies,1.0000000000,stable
+MOZ,Mozambique,1,Agriculture-Dominant Economies,1.0000000000,stable
+MRT,Mauritania,1,Agriculture-Dominant Economies,1.0000000000,stable
+MSR,Montserrat,1,Agriculture-Dominant Economies,1.0000000000,stable
+MTQ,Martinique,0,Energy & Industry-Oriented Systems,0.9600000000,stable
+MUS,Mauritius,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+MWI,Malawi,1,Agriculture-Dominant Economies,1.0000000000,stable
+MYS,Malaysia,0,Energy & Industry-Oriented Systems,0.9800000000,stable
+NAM,Namibia,1,Agriculture-Dominant Economies,1.0000000000,stable
+NCL,New Caledonia,0,Energy & Industry-Oriented Systems,0.9600000000,stable
+NER,Niger,1,Agriculture-Dominant Economies,1.0000000000,stable
+NGA,Nigeria,1,Agriculture-Dominant Economies,1.0000000000,stable
+NIC,Nicaragua,1,Agriculture-Dominant Economies,1.0000000000,stable
+NLD,Netherlands,0,Energy & Industry-Oriented Systems,0.3800000000,unstable
+NOR,Norway,0,Energy & Industry-Oriented Systems,0.6000000000,stable
+NPL,Nepal,1,Agriculture-Dominant Economies,1.0000000000,stable
+NZL,New Zealand,1,Agriculture-Dominant Economies,1.0000000000,stable
+OMN,Oman,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+PAK,Pakistan,1,Agriculture-Dominant Economies,1.0000000000,stable
+PAN,Panama,1,Agriculture-Dominant Economies,1.0000000000,stable
+PER,Peru,1,Agriculture-Dominant Economies,1.0000000000,stable
+PHL,Philippines,1,Agriculture-Dominant Economies,1.0000000000,stable
+PNG,Papua New Guinea,1,Agriculture-Dominant Economies,1.0000000000,stable
+POL,Poland,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+PRI,Puerto Rico,0,Energy & Industry-Oriented Systems,0.8200000000,stable
+PRK,"Korea, Democratic People's Republic of",0,Energy & Industry-Oriented Systems,0.8400000000,stable
+PRT,Portugal,1,Agriculture-Dominant Economies,0.9400000000,stable
+PRY,Paraguay,1,Agriculture-Dominant Economies,1.0000000000,stable
+PYF,French Polynesia,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+QAT,Qatar,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+REU,Reunion,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+ROU,Romania,1,Agriculture-Dominant Economies,1.0000000000,stable
+RUS,Russian Federation,0,Energy & Industry-Oriented Systems,0.8600000000,stable
+RWA,Rwanda,1,Agriculture-Dominant Economies,1.0000000000,stable
+SAU,Saudi Arabia,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+SCG,Serbia and Montenegro,0,Energy & Industry-Oriented Systems,0.5600000000,unstable
+SDN,Sudan,1,Agriculture-Dominant Economies,1.0000000000,stable
+SEN,Senegal,1,Agriculture-Dominant Economies,1.0000000000,stable
+SGP,Singapore,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+SHN,Saint Helena,1,Agriculture-Dominant Economies,0.7200000000,stable
+SLB,Solomon Islands,1,Agriculture-Dominant Economies,1.0000000000,stable
+SLE,Sierra Leone,1,Agriculture-Dominant Economies,1.0000000000,stable
+SLV,El Salvador,1,Agriculture-Dominant Economies,1.0000000000,stable
+SOM,Somalia,1,Agriculture-Dominant Economies,1.0000000000,stable
+SPM,Saint Pierre and Miquelon,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+STP,Sao Tome and Principe,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+SUR,Suriname,1,Agriculture-Dominant Economies,1.0000000000,stable
+SVK,Slovakia,0,Energy & Industry-Oriented Systems,0.6400000000,stable
+SVN,Slovenia,0,Energy & Industry-Oriented Systems,0.4400000000,unstable
+SWE,Sweden,1,Agriculture-Dominant Economies,0.9200000000,stable
+SWZ,Swaziland,1,Agriculture-Dominant Economies,1.0000000000,stable
+SYC,Seychelles,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+SYR,Syrian Arab Republic,1,Agriculture-Dominant Economies,0.7600000000,stable
+TCD,Chad,1,Agriculture-Dominant Economies,1.0000000000,stable
+TGO,Togo,1,Agriculture-Dominant Economies,1.0000000000,stable
+THA,Thailand,1,Agriculture-Dominant Economies,0.7800000000,stable
+TJK,Tajikistan,1,Agriculture-Dominant Economies,1.0000000000,stable
+TKM,Turkmenistan,1,Agriculture-Dominant Economies,0.9400000000,stable
+TLS,Timor-Leste,1,Agriculture-Dominant Economies,1.0000000000,stable
+TON,Tonga,1,Agriculture-Dominant Economies,1.0000000000,stable
+TTO,Trinidad and Tobago,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+TUN,Tunisia,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+TUR,Turkey,0,Energy & Industry-Oriented Systems,0.3800000000,unstable
+TWN,Taiwan_Province of China,0,Energy & Industry-Oriented Systems,1.0000000000,stable
+TZA,Tanzania_United Republic of,1,Agriculture-Dominant Economies,1.0000000000,stable
+UGA,Uganda,1,Agriculture-Dominant Economies,1.0000000000,stable
+UKR,Ukraine,0,Energy & Industry-Oriented Systems,0.5200000000,unstable
+URY,Uruguay,1,Agriculture-Dominant Economies,1.0000000000,stable
+USA,United States,0,Energy & Industry-Oriented Systems,0.8200000000,stable
+UZB,Uzbekistan,1,Agriculture-Dominant Economies,1.0000000000,stable
+VCT,Saint Vincent and the Grenadines,0,Energy & Industry-Oriented Systems,0.5600000000,unstable
+VEN,Venezuela,1,Agriculture-Dominant Economies,1.0000000000,stable
+VGB,Virgin Islands_British,0,Energy & Industry-Oriented Systems,0.5400000000,unstable
+VNM,Viet Nam,1,Agriculture-Dominant Economies,0.9200000000,stable
+VUT,Vanuatu,1,Agriculture-Dominant Economies,1.0000000000,stable
+WSM,Samoa,1,Agriculture-Dominant Economies,1.0000000000,stable
+YEM,Yemen,1,Agriculture-Dominant Economies,1.0000000000,stable
+ZAF,South Africa,0,Energy & Industry-Oriented Systems,0.8400000000,stable
+ZMB,Zambia,1,Agriculture-Dominant Economies,1.0000000000,stable
+ZWE,Zimbabwe,1,Agriculture-Dominant Economies,1.0000000000,stable

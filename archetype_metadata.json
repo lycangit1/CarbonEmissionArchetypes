@@ -1,141 +1,96 @@
 {
     "0": {
         "cluster_id": 0,
-        "archetype_name": "Agriculture-Dominant Economies",
-        "country_count": 6,
+        "archetype_name": "Energy & Industry-Oriented Systems",
+        "country_count": 84,
         "centroid_proportions": {
-            "Energy": 0.0007,
-            "Industry": 0.1792,
-            "Transport": 0.1295,
-            "Agriculture": 0.6322,
-            "Buildings": 0.0584
+            "Energy": 0.4311984397,
+            "Industry": 0.1902250579,
+            "Transport": 0.2398909617,
+            "Agriculture": 0.0550107819,
+            "Buildings": 0.0836747587
         },
         "global_mean_proportions": {
-            "Energy": 0.3005,
-            "Industry": 0.1538,
-            "Transport": 0.2152,
-            "Agriculture": 0.243,
-            "Buildings": 0.0875
+            "Energy": 0.3056193199,
+            "Industry": 0.157110443,
+            "Transport": 0.2098407065,
+            "Agriculture": 0.2378274367,
+            "Buildings": 0.089602094
         },
         "difference_from_global_mean": {
-            "Energy": -0.2998,
-            "Industry": 0.0254,
-            "Transport": -0.0857,
-            "Agriculture": 0.3892,
-            "Buildings": -0.0291
+            "Energy": 0.1255791199,
+            "Industry": 0.0331146149,
+            "Transport": 0.0300502552,
+            "Agriculture": -0.1828166547,
+            "Buildings": -0.0059273353
         },
         "elevation_ratios": {
-            "Energy": 0.0,
-            "Industry": 1.17,
-            "Transport": 0.6,
-            "Agriculture": 2.6,
-            "Buildings": 0.67
+            "Energy": 1.4109004624,
+            "Industry": 1.2107728442,
+            "Transport": 1.1432050802,
+            "Agriculture": 0.2313054487,
+            "Buildings": 0.9338482505
         },
         "top_elevated_sectors": [
-            "Agriculture",
+            "Energy",
             "Industry"
         ],
         "example_countries": [
-            "Costa Rica",
-            "Guam",
-            "Iceland",
-            "Niue",
-            "Nepal",
-            "Virgin Islands_USA"
+            "Aruba",
+            "Netherlands Antilles",
+            "United Arab Emirates",
+            "Antigua and Barbuda",
+            "Austria",
+            "Belgium",
+            "Bulgaria",
+            "Bahrain"
         ]
     },
     "1": {
         "cluster_id": 1,
-        "archetype_name": "Energy & Transport-Intensive Economies",
-        "country_count": 14,
+        "archetype_name": "Agriculture-Dominant Economies",
+        "country_count": 120,
         "centroid_proportions": {
-            "Energy": 0.4588,
-            "Industry": 0.2228,
-            "Transport": 0.2889,
-            "Agriculture": 0.0034,
-            "Buildings": 0.0261
+            "Energy": 0.217713936,
+            "Industry": 0.1339302126,
+            "Transport": 0.1888055278,
+            "Agriculture": 0.365799095,
+            "Buildings": 0.0937512286
         },
         "global_mean_proportions": {
-            "Energy": 0.3005,
-            "Industry": 0.1538,
-            "Transport": 0.2152,
-            "Agriculture": 0.243,
-            "Buildings": 0.0875
+            "Energy": 0.3056193199,
+            "Industry": 0.157110443,
+            "Transport": 0.2098407065,
+            "Agriculture": 0.2378274367,
+            "Buildings": 0.089602094
         },
         "difference_from_global_mean": {
-            "Energy": 0.1583,
-            "Industry": 0.069,
-            "Transport": 0.0737,
-            "Agriculture": -0.2396,
-            "Buildings": -0.0614
+            "Energy": -0.0879053839,
+            "Industry": -0.0231802304,
+            "Transport": -0.0210351786,
+            "Agriculture": 0.1279716583,
+            "Buildings": 0.0041491347
         },
         "elevation_ratios": {
-            "Energy": 1.53,
-            "Industry": 1.45,
-            "Transport": 1.34,
-            "Agriculture": 0.01,
-            "Buildings": 0.3
+            "Energy": 0.7123696763,
+            "Industry": 0.8524590091,
+            "Transport": 0.8997564438,
+            "Agriculture": 1.5380861859,
+            "Buildings": 1.0463062246
         },
         "top_elevated_sectors": [
-            "Energy",
-            "Transport"
+            "Agriculture",
+            "Buildings"
         ],
         "example_countries": [
-            "Anguilla",
-            "United Arab Emirates",
-            "Bahrain",
-            "Brunei Darussalam",
-            "Gibraltar",
-            "Equatorial Guinea",
-            "Kuwait",
-            "Maldives"
-        ]
-    },
-    "2": {
-        "cluster_id": 2,
-        "archetype_name": "Diversified Balanced Economies (Buildings-Leaning)",
-        "country_count": 191,
-        "centroid_proportions": {
-            "Energy": 0.2983,
-            "Industry": 0.1479,
-            "Transport": 0.2125,
-            "Agriculture": 0.2483,
-            "Buildings": 0.0929
-        },
-        "global_mean_proportions": {
-            "Energy": 0.3005,
-            "Industry": 0.1538,
-            "Transport": 0.2152,
-            "Agriculture": 0.243,
-            "Buildings": 0.0875
-        },
-        "difference_from_global_mean": {
-            "Energy": -0.0022,
-            "Industry": -0.0059,
-            "Transport": -0.0027,
-            "Agriculture": 0.0053,
-            "Buildings": 0.0054
-        },
-        "elevation_ratios": {
-            "Energy": 0.99,
-            "Industry": 0.96,
-            "Transport": 0.99,
-            "Agriculture": 1.02,
-            "Buildings": 1.06
-        },
-        "top_elevated_sectors": [
-            "Buildings",
-            "Agriculture"
-        ],
-        "example_countries": [
-            "Aruba",
             "Afghanistan",
             "Angola",
             "Albania",
-            "Netherlands Antilles",
             "Argentina",
             "Armenia",
-            "Antigua and Barbuda"
+            "Australia",
+            "Azerbaijan",
+            "Burundi"
         ]
     }
 }

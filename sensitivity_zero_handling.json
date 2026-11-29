@@ -1,0 +1,54 @@
+{
+    "tested_epsilons": [
+        1e-05,
+        0.0001,
+        0.001
+    ],
+    "clean_countries_count": 204,
+    "zero_imputed_entities_count": 7,
+    "zero_imputed_entities": [
+        "AIA",
+        "GIB",
+        "GUM",
+        "NIU",
+        "PLW",
+        "TCA",
+        "VIR"
+    ],
+    "clustering_algorithm": "K-Means (k=2)",
+    "runs_by_epsilon": {
+        "1e-05": {
+            "epsilon": 1e-05,
+            "ari_on_common_countries_vs_clean": 0.1976560025,
+            "combined_cluster_counts": {
+                "1": 178,
+                "0": 33
+            },
+            "affected_entities_count": 7
+        },
+        "0.0001": {
+            "epsilon": 0.0001,
+            "ari_on_common_countries_vs_clean": 0.9417099886,
+            "combined_cluster_counts": {
+                "1": 124,
+                "0": 87
+            },
+            "affected_entities_count": 7
+        },
+        "0.001": {
+            "epsilon": 0.001,
+            "ari_on_common_countries_vs_clean": 0.9803802636,
+            "combined_cluster_counts": {
+                "0": 122,
+                "1": 89
+            },
+            "affected_entities_count": 7
+        }
+    },
+    "cross_epsilon_pairwise_ari": {
+        "1e-05_vs_0.0001": 0.2054898325,
+        "1e-05_vs_0.001": 0.1899657925,
+        "0.0001_vs_0.001": 0.960950615
+    },
+    "methodological_conclusion": "Imputing structural zeros with artificial offsets alters simplex geometry and induces instability for micro-entities. Excluding zero-reporting territories ensures 100% strictly positive simplex proportions, eliminating imputation artifacts while preserving the integrity of sovereign macroeconomic clustering."
+}

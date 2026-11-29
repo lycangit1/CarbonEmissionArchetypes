@@ -1,0 +1,27 @@
+{
+  "random_seed": 42,
+  "bootstrap_runs": 50,
+  "mean_ari_warning_threshold": 0.7,
+  "country_stability_unstable_threshold": 0.6,
+  "selection_rules": {
+    "rule1_min_cluster_size": 5,
+    "rule1_max_noise_share": 0.10,
+    "rule2_max_largest_cluster_share": 0.60
+  },
+  "sensitivity_analysis": {
+    "zero_imputation_epsilons": [0.00001, 0.0001, 0.001]
+  },
+  "float_precision": 10,
+  "target_year": 2023,
+  "stability_window": {
+    "start_year": 2019,
+    "end_year": 2023
+  },
+  "macro_sectors": [
+    "Energy",
+    "Industry",
+    "Transport",
+    "Agriculture",
+    "Buildings"
+  ]
+}

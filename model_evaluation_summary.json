@@ -1,107 +1,163 @@
 {
-    "selection_rule": "Pre-declared rule: REJECT any configuration where any cluster has < 5 countries OR noise exceeds 10% of total countries. Rank valid configurations on Silhouette (descending), Davies-Bouldin (ascending), and Calinski-Harabasz (descending); select best average rank.",
-    "total_countries": 211,
+    "status": "success",
     "winning_model": {
-        "algorithm": "GMM (tied)",
-        "family": "GMM",
-        "config": "k=3, cov=tied",
-        "k": 3,
-        "silhouette_score": 0.5739,
-        "davies_bouldin_index": 0.8784,
-        "calinski_harabasz_index": 81.13,
-        "average_rank": 2.67,
-        "exact_grouped_counts": {
-            "2": 191,
-            "1": 14,
-            "0": 6
+        "algorithm": "K-Means",
+        "family": "K-Means",
+        "config": "k=2",
+        "k": 2,
+        "passed_both_rules": true,
+        "average_rank": 1.0,
+        "silhouette_score": 0.2992683282,
+        "davies_bouldin_index": 1.1806171086,
+        "calinski_harabasz_index": 103.7865173064,
+        "cluster_counts": {
+            "1": 120,
+            "0": 84
         },
+        "largest_cluster_share": 0.5882352941,
         "noise_count": 0,
-        "total_grouped": 211
+        "total_grouped": 204
     },
-    "bootstrap_stability": {
-        "bootstrap_runs": 50,
-        "mean_adjusted_rand_index": 0.5742374638536776,
-        "std_adjusted_rand_index": 0.2834000431741936,
-        "min_adjusted_rand_index": 0.05804671417711442,
-        "max_adjusted_rand_index": 1.0
-    },
-    "temporal_5year_stability": {
-        "switched_countries_count": 1,
-        "stability_percentage": 99.53,
-        "switched_entities": [
-            {
-                "Country_code_A3": "BRN",
-                "Name": "Brunei Darussalam",
-                "Cluster_2023": 1,
-                "Cluster_2019_2023_Avg": 2
-            }
-        ]
+    "passed_both_rules": true,
+    "continuum_note": null,
+    "selection_rules": {
+        "rule1": "min_cluster_size >= 5 AND noise_share <= 10%",
+        "rule2": "largest_cluster_share <= 60%",
+        "ranking_criterion": "Lowest average rank across Silhouette (high), Davies-Bouldin (low), and Calinski-Harabasz (high)"
     },
     "best_valid_per_algorithm": [
         {
             "Algorithm": "K-Means",
+            "Family": "K-Means",
             "Optimal_Configuration": "k=2",
             "k": 2,
-            "Silhouette": 0.453,
-            "Davies-Bouldin": 1.0247,
-            "Calinski-Harabasz": 90.51,
-            "Average_Rank": 3.67,
+            "Silhouette": 0.2992683282,
+            "Davies-Bouldin": 1.1806171086,
+            "Calinski-Harabasz": 103.7865173064,
             "Cluster_Counts": {
-                "0": 178,
-                "1": 33
+                "1": 120,
+                "0": 84
             },
+            "Largest_Cluster_Share": 0.5882352941,
             "Noise_Count": 0,
-            "Status": "Valid"
+            "Average_Rank": 1.0,
+            "Status": "WINNER",
+            "Passed_Both_Rules": true
         },
         {
-            "Algorithm": "GMM",
-            "Optimal_Configuration": "k=3, cov=tied",
+            "Algorithm": "GMM (diag)",
+            "Family": "GMM",
+            "Optimal_Configuration": "k=3, cov=diag",
             "k": 3,
-            "Silhouette": 0.5739,
-            "Davies-Bouldin": 0.8784,
-            "Calinski-Harabasz": 81.13,
-            "Average_Rank": 2.67,
+            "Silhouette": 0.2773355662,
+            "Davies-Bouldin": 1.2586516196,
+            "Calinski-Harabasz": 85.2364034595,
             "Cluster_Counts": {
-                "2": 191,
-                "1": 14,
-                "0": 6
+                "1": 110,
+                "2": 65,
+                "0": 29
             },
+            "Largest_Cluster_Share": 0.5392156863,
             "Noise_Count": 0,
-            "Status": "Valid"
+            "Average_Rank": 1.0,
+            "Status": "Valid (Passed Both Rules)",
+            "Passed_Both_Rules": true
         },
         {
-            "Algorithm": "Agglomerative (Ward)",
-            "Optimal_Configuration": "k=2",
-            "k": 2,
-            "Silhouette": 0.2954,
-            "Davies-Bouldin": 1.1883,
-            "Calinski-Harabasz": 84.57,
-            "Average_Rank": 5.33,
+            "Algorithm": "Agglomerative (ward)",
+            "Family": "Agglomerative",
+            "Optimal_Configuration": "k=4, linkage=ward",
+            "k": 4,
+            "Silhouette": 0.1527008215,
+            "Davies-Bouldin": 1.5157373468,
+            "Calinski-Harabasz": 67.4199604085,
             "Cluster_Counts": {
-                "0": 138,
-                "1": 73
+                "2": 87,
+                "3": 50,
+                "0": 48,
+                "1": 19
             },
+            "Largest_Cluster_Share": 0.4264705882,
             "Noise_Count": 0,
-            "Status": "Valid"
+            "Average_Rank": 1.0,
+            "Status": "Valid (Passed Both Rules)",
+            "Passed_Both_Rules": true
         },
         {
             "Algorithm": "DBSCAN",
-            "Optimal_Configuration": "eps=1.5, min_samples=3",
+            "Family": "DBSCAN",
+            "Optimal_Configuration": "eps=1.3, min_samples=2",
             "k": 2,
-            "Silhouette": 0.6128,
-            "Davies-Bouldin": 2.853,
-            "Calinski-Harabasz": 22.29,
-            "Average_Rank": "N/A (Ineligible)",
+            "Silhouette": 0.4233081753,
+            "Davies-Bouldin": 2.9293255894,
+            "Calinski-Harabasz": 17.3241558865,
             "Cluster_Counts": {
-                "0": 196,
-                "1": 3
+                "0": 185,
+                "-1": 12,
+                "1": 7
             },
+            "Largest_Cluster_Share": 0.9068627451,
             "Noise_Count": 12,
-            "Status": "REJECTED by Selection Rule (Cluster size < 5 (min: 3); Ineligible to Win)"
+            "Average_Rank": 1.5,
+            "Status": "REJECTED by Rule 2 (Largest cluster 90.7% > 60%)",
+            "Passed_Both_Rules": false
         }
     ],
+    "ilr_robustness": {
+        "winning_algorithm": "K-Means",
+        "k": 2,
+        "adjusted_rand_index_clr_vs_ilr": 1.0,
+        "transformation_basis": "Helmert Orthonormal Contrast Matrix (D=5 -> 4D Euclidean)",
+        "theoretical_foundation": "The Isometric Log-Ratio (ILR) transformation maps the Aitchison simplex isometrically into R^(D-1). Because Euclidean distance in ILR space is mathematically identical to Aitchison distance on the simplex, an ARI of 1.0 demonstrates complete compositional coordinate invariance of the clustering partition."
+    },
+    "bootstrap_stability": {
+        "bootstrap_runs": 50,
+        "mean_adjusted_rand_index": 0.6903814947,
+        "std_adjusted_rand_index": 0.2701697468,
+        "percentile_5th_adjusted_rand_index": 0.210862124,
+        "min_adjusted_rand_index": 0.1439457564,
+        "max_adjusted_rand_index": 1.0,
+        "mean_country_stability": 0.9070588235,
+        "stability_warning_threshold": 0.7,
+        "stability_warning_triggered": true,
+        "unstable_country_threshold": 0.6,
+        "unstable_countries_count": 26,
+        "unstable_countries": [
+            "AUT",
+            "BEL",
+            "BGR",
+            "CAN",
+            "CHL",
+            "DEU",
+            "GLP",
+            "GRC",
+            "GRD",
+            "GUF",
+            "HRV",
+            "IDN",
+            "ITA",
+            "KAZ",
+            "KIR",
+            "KNA",
+            "NLD",
+            "POL",
+            "SCG",
+            "STP",
+            "SVN",
+            "TUN",
+            "TUR",
+            "UKR",
+            "VCT",
+            "VGB"
+        ]
+    },
+    "temporal_5year_stability": {
+        "window": "2019-2023 vs 2023",
+        "switched_count": 3,
+        "stability_percentage": 98.5294117647
+    },
     "curve_data": {
-        "k_values": [
+        "k_range": [
             2,
             3,
             4,
@@ -112,84 +168,49 @@
             9,
             10
         ],
-        "kmeans_elbow_inertia": [
-            1105.8726222161692,
-            800.1186818711145,
-            611.5573095680767,
-            509.05201970825124,
-            445.3272909767859,
-            407.2502088132289,
-            363.283416390183,
-            325.679846182822,
-            292.42040081967576
+        "kmeans_inertia": [
+            611.199055122,
+            480.6448763597,
+            417.2057562846,
+            371.1075822511,
+            334.6944490413,
+            296.3703831966,
+            266.9083348554,
+            251.5673792659,
+            219.0628751932
         ],
-        "kmeans_silhouette_curve": [
-            0.45298462259066274,
-            0.4880354872672217,
-            0.2987082708842354,
-            0.29518623249727455,
-            0.3006941707148645,
-            0.29765184870529776,
-            0.2565442890181966,
-            0.24964604826868902,
-            0.25549990190990346
+        "kmeans_silhouette": [
+            0.2992683282,
+            0.2834560838,
+            0.2956348465,
+            0.3041578836,
+            0.2170560559,
+            0.2340373807,
+            0.2245680636,
+            0.2068000378,
+            0.2279562225
         ],
-        "gmm_silhouette_curves": {
-            "full": [
-                0.7423349445611943,
-                0.5561346212422827,
-                0.3310172108846002,
-                0.32449009021577074,
-                0.2638690894537246,
-                0.2724936084487528,
-                0.21798068107331675,
-                0.18826195398229797,
-                0.13729541350450905
-            ],
-            "diag": [
-                0.7423349445611943,
-                0.5391229630463246,
-                0.29387727945171327,
-                0.29045116363429996,
-                0.29894035195332735,
-                0.21215062235838533,
-                0.24041346401040628,
-                0.22688676002172006,
-                0.24367040204138588
-            ],
-            "tied": [
-                0.7423349445611943,
-                0.5738817912278268,
-                0.24717314922324296,
-                0.28172831177993973,
-                0.25732654064633775,
-                0.18482704216028795,
-                0.298752494514233,
-                0.22746202597461143,
-                0.2440172548429549
-            ],
-            "spherical": [
-                0.7423349445611943,
-                0.49411649283189113,
-                0.27696864935542626,
-                0.27166032605215557,
-                0.29472569637503965,
-                0.1943132257073755,
-                0.2193720184937372,
-                0.22096409299139116,
-                0.22512299199179878
-            ]
-        },
-        "agglomerative_ward_silhouette_curve": [
-            0.29542189031893956,
-            0.31888652937132417,
-            0.30492409979047674,
-            0.19088739870226648,
-            0.19297260872039948,
-            0.20529951529392215,
-            0.21052532867995807,
-            0.20924686859087158,
-            0.21177142376837743
+        "gmm_silhouette": [
+            0.4696373927,
+            0.2773355662,
+            0.1479238732,
+            0.1988143392,
+            0.2041065692,
+            0.2126694342,
+            0.2069012557,
+            0.1767910661,
+            0.1774903985
+        ],
+        "hierarchical_silhouette": [
+            0.466482869,
+            0.2770336804,
+            0.1527008215,
+            0.1686883355,
+            0.1882517103,
+            0.1909747003,
+            0.1957580452,
+            0.2014019317,
+            0.1937659305
         ]
     }
 }

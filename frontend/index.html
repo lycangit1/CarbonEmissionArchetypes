@@ -62,9 +62,9 @@
         </button>
       </nav>
 
-      <div class="sidebar-footer">
-        <p><strong>EDGAR AR5 Emissions Data</strong></p>
-        <p>211 Clustered Sovereign Nations · Simplex CLR Calibrated</p>
+      <div class="sidebar-footer" id="sidebar-provenance-footer">
+        <p><strong>EDGAR AR5 GHG Inventory</strong></p>
+        <p id="sidebar-prov-stats">Loading provenance metrics...</p>
       </div>
     </aside>
 
@@ -73,6 +73,17 @@
          ==================================================================== -->
     <main class="main-wrapper">
       <div class="content-container">
+
+        <!-- Dynamic Provenance Banner (Cleanup 9) -->
+        <div id="global-provenance-banner" class="provenance-header-banner" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-dim);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-cyan);">verified</span>
+            <span id="header-prov-source">Loading provenance metadata...</span>
+          </div>
+          <div id="header-prov-counts" style="font-family: monospace; color: var(--accent-emerald);">
+            Loading cohort counts...
+          </div>
+        </div>
 
         <!-- ================================================================
              SECTION 1: Home / Archetypes
@@ -87,7 +98,7 @@
                   <span class="material-symbols-outlined" style="color: var(--accent-orange)">public</span>
                   <span>Inspect a Sovereign Nation</span>
                 </h2>
-                <p class="card-desc" style="margin-bottom: 0;">Search or select any of the 211 global sovereign parties.</p>
+                <p class="card-desc" id="home-country-count-desc" style="margin-bottom: 0;">Search or select any clustered sovereign nation.</p>
               </div>
 
               <!-- Searchable Dropdown Wrap -->
@@ -127,13 +138,20 @@
 
               <!-- Country Profile Summary -->
               <div class="country-profile-card">
-                <div>
+                <div style="flex: 1;">
                   <div class="country-profile-name">
                     <span id="baseline-country-name">China</span>
                     <span id="baseline-country-code" class="country-profile-code">CHN</span>
+                    <span id="baseline-stability-badge" class="stability-pill stable" style="margin-left: 8px; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600;">Stability: --%</span>
                   </div>
                   <div class="country-profile-emissions">
-                    Total Annual Emissions (Mt CO₂e/yr): <span id="baseline-total-emissions">15,112 Mt CO₂e/yr</span>
+                    5-Sector Modeled Total: <span id="baseline-total-emissions">-- Mt CO₂e/yr</span>
+                  </div>
+                  <div id="baseline-reconciliation-box" style="font-size: 11.5px; color: var(--text-dim); margin-top: 4px; line-height: 1.4;">
+                    <!-- Populated dynamically: Raw EDGAR Total & Excluded sectors diff -->
+                  </div>
+                  <div id="global-stability-caption" style="font-size: 11px; color: var(--accent-amber); margin-top: 4px;">
+                    <!-- Dynamically populated: Bootstrap ARI vs threshold -->
                   </div>
                 </div>
 
@@ -162,14 +180,14 @@
                     <div class="tooltip-content">
                       <strong>Surrogate Decision Tree Rule:</strong>
                       <code id="xai-math-rule">Loading dynamic surrogate tree rule from fitted model...</code>
-                      <p style="margin-top: 6px; font-size: 11px; color: #a1a1aa;">Calibrated via depth ≤ 3 Decision Tree trained on real GMM cluster labels (CV accuracy: 97.14%).</p>
+                      <p id="xai-cv-caption" style="margin-top: 6px; font-size: 11px; color: #a1a1aa;">Calibrated via depth ≤ 3 Decision Tree trained on winning cluster labels.</p>
                     </div>
                   </div>
                 </div>
 
                 <h4 class="xai-subheading">Why this archetype?</h4>
                 <p id="xai-plain-rule" class="xai-explanation-text">
-                  Evaluating dynamic classification rule and structural sector concentration from real GMM archetype centroids...
+                  Evaluating dynamic classification rule and structural sector concentration from winning archetype centroids...
                 </p>
               </div>
 
@@ -344,8 +362,8 @@
           <div class="section-header">
             <span class="section-tag">Archetype Directory</span>
             <h2 class="section-title">Countries with Similar Archetypes</h2>
-            <p class="section-desc">
-              Explore how 211 nations cluster into 3 structural archetypes. Click any archetype accordion to view its shared bottleneck and complete roster of countries with their dominant sector shares.
+            <p class="section-desc" id="similar-section-desc">
+              Explore how clustered sovereign nations organize into structural archetypes. Click any archetype accordion to view its shared bottleneck and complete roster of countries.
             </p>
           </div>
 
@@ -355,22 +373,20 @@
               <div>
                 <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
                   <span class="material-symbols-outlined" style="color: var(--accent-emerald);">public</span>
-                  <span>Global Sovereign Archetype Distribution (211 Nations)</span>
+                  <span id="choropleth-title">Global Sovereign Archetype Distribution</span>
                 </h3>
-                <p class="card-desc" style="margin-bottom: 0;">
-                  Choropleth projection of all 211 sovereign parties colored by winning GMM structural archetypes (Cluster 0: Agriculture-Dominant in Emerald, Cluster 1: Energy & Transport-Intensive in Orange, Cluster 2: Diversified Balanced in Indigo).
+                <p class="card-desc" id="choropleth-desc" style="margin-bottom: 0;">
+                  Choropleth projection of all clustered sovereign parties colored by winning K-Means structural archetypes.
                 </p>
               </div>
-              <div class="map-legend-row" style="display: flex; gap: 14px; align-items: center; font-size: 12px;">
-                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #059669; display: inline-block;"></span>Cluster 0: Agriculture (6)</span>
-                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ea580c; display: inline-block;"></span>Cluster 1: Energy & Transport (14)</span>
-                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #6366f1; display: inline-block;"></span>Cluster 2: Diversified (191)</span>
+              <div class="map-legend-row" id="choropleth-legend-row" style="display: flex; gap: 14px; align-items: center; font-size: 12px;">
+                <!-- Dynamically populated from /api/archetypes -->
               </div>
             </div>
             <div id="choropleth-map-container" style="width: 100%; height: 460px; border-radius: var(--radius-md, 8px); overflow: hidden; background: #09090f; border: 1px solid rgba(255, 255, 255, 0.06);"></div>
           </div>
 
-          <!-- Accordion Group for the 3 Archetypes -->
+          <!-- Accordion Group for the Archetypes -->
           <div id="archetype-accordion-container" class="accordion-group">
             <!-- Dynamically populated from /api/archetypes and /api/catalog -->
           </div>
@@ -386,7 +402,7 @@
               <span class="section-tag">Policy Benchmark Engine</span>
               <h2 class="section-title">Equivalence Comparison Engine</h2>
               <p class="section-desc">
-                Explore how an identical carbon reduction target requires completely different real-world actions depending on a country's economic structure. Select three countries (strictly one from each of the 3 distinct archetypes) to evaluate equitable sectoral mitigation burdens under unified national reduction targets.
+                Explore how an identical carbon reduction target requires completely different real-world actions depending on a country's economic structure. Select three countries spanning both structural archetypes (Cluster 0 & Cluster 1) to evaluate equitable sectoral mitigation burdens.
               </p>
             </div>
 
@@ -425,20 +441,20 @@
             </div>
           </div>
 
-          <!-- Suggested Comparisons Row (Enforcing 3 Distinct Archetypes) -->
+          <!-- Suggested Comparisons Row (Spanning both Cluster 0 and Cluster 1) -->
           <div class="suggested-scenarios-row">
             <span class="preset-pill-label">Suggested Scenarios:</span>
             <button class="suggested-scenario-btn" data-scenario="0">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-orange)">public</span>
-              <span>Cross-Archetype Triad: CRI · ARE · USA</span>
+              <span>Major Emitters Triad: USA · CHN · IND</span>
             </button>
             <button class="suggested-scenario-btn" data-scenario="1">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-purple)">factory</span>
-              <span>Developing & Industrial: NPL · BHR · IND</span>
+              <span>Industrial & Biogenic: DEU · ARE · BRA</span>
             </button>
             <button class="suggested-scenario-btn" data-scenario="2">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-cyan)">alt_route</span>
-              <span>High-Income Transition: ISL · KWT · DEU</span>
+              <span>Transition Benchmark: JPN · SAU · NZL</span>
             </button>
           </div>
 
@@ -446,21 +462,21 @@
           <div class="comparison-slots-grid">
             <div class="compare-slot" id="compare-slot-1">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-1">Country 1 (Slot A · Cluster 0)</label>
+                <label class="compare-slot-label" for="compare-country-1">Country 1 (Slot A)</label>
                 <span class="slot-benchmark-badge" id="slot-badge-1" style="display: none;">🏆 Anchor (Benchmark)</span>
               </div>
               <select id="compare-country-1" class="compare-dropdown"></select>
             </div>
             <div class="compare-slot" id="compare-slot-2">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-2">Country 2 (Slot B · Cluster 1)</label>
+                <label class="compare-slot-label" for="compare-country-2">Country 2 (Slot B)</label>
                 <span class="slot-benchmark-badge" id="slot-badge-2" style="display: none;">🏆 Anchor (Benchmark)</span>
               </div>
               <select id="compare-country-2" class="compare-dropdown"></select>
             </div>
             <div class="compare-slot" id="compare-slot-3">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-3">Country 3 (Slot C · Cluster 2)</label>
+                <label class="compare-slot-label" for="compare-country-3">Country 3 (Slot C)</label>
                 <span class="slot-benchmark-badge" id="slot-badge-3" style="display: none;">🏆 Anchor (Benchmark)</span>
               </div>
               <select id="compare-country-3" class="compare-dropdown"></select>
@@ -470,7 +486,7 @@
           <!-- Validation Error Banner for Structural Diversity Violation -->
           <div id="equiv-alert-banner" class="equiv-alert-banner hidden">
             <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
-            <span id="equiv-alert-msg">Selected countries must belong to 3 distinct archetypes.</span>
+            <span id="equiv-alert-msg">Selected countries must span distinct structural archetypes.</span>
           </div>
 
           <!-- Quality Meter -->
@@ -561,8 +577,8 @@
           <div class="section-header">
             <span class="section-tag">Machine Learning Benchmarks</span>
             <h2 class="section-title">Algorithm Evaluation (Scoreboard)</h2>
-            <p class="section-desc">
-              Objective benchmark across 146 configurations evaluated on Silhouette, Davies-Bouldin, and Calinski-Harabasz indices with pre-declared selection rules (min size ≥ 5, noise ≤ 10%).
+            <p class="section-desc" id="eval-section-desc">
+              Objective benchmark across clustering configurations evaluated on Silhouette, Davies-Bouldin, and Calinski-Harabasz indices under pre-declared Rule 1 (min size ≥ 5, noise ≤ 10%) and Rule 2 (largest cluster share ≤ 60%).
             </p>
           </div>
 
@@ -571,18 +587,18 @@
             <div class="winner-hero-content">
               <div class="winner-crown-pill">
                 <span class="material-symbols-outlined" style="font-size: 16px;">emoji_events</span>
-                <span id="eval-winner-pill">Objective Winner · Gaussian Mixture Model (GMM)</span>
+                <span id="eval-winner-pill">Objective Winner · Loading...</span>
               </div>
-              <h3 class="winner-name" id="eval-winner-name">Gaussian Mixture Models (k=3, cov=tied)</h3>
+              <h3 class="winner-name" id="eval-winner-name">Loading Winning Model...</h3>
               <p class="winner-desc" id="eval-winner-desc">
-                GMM with tied covariance and k=3 achieved the best composite internal validation across Silhouette (0.5739) and Davies-Bouldin (0.8784) indices on CLR-transformed compositional emissions, satisfying all pre-declared sample thresholds (min cluster size ≥ 5, noise ≤ 10%). The resulting 3 archetypes reflect real structural density rather than geometric artifact.
+                Loading validation summary from benchmark artifacts...
               </p>
             </div>
 
             <div class="winner-score-badge">
               <span class="winner-score-label">Composite Rank</span>
-              <div class="winner-score-val" id="eval-winner-score">Rank 1 (2.67)</div>
-              <span style="font-size: 11px; color: var(--accent-emerald);">Silhouette: 0.5739 · DB: 0.8784</span>
+              <div class="winner-score-val" id="eval-winner-score">--</div>
+              <span id="eval-winner-submetrics" style="font-size: 11px; color: var(--accent-emerald);">Silhouette: -- · DB: --</span>
             </div>
           </div>
 
@@ -594,25 +610,25 @@
                 <div>
                   <h3 class="card-title">Winning Model: 2D Compositional Cluster Separation</h3>
                   <p class="card-desc">
-                    2D PCA dimensionality reduction maps the 5-sector compositional economy into structural archetypes, illustrating the mathematical boundaries derived by GMM.
+                    2D PCA dimensionality reduction maps the 5-sector compositional economy into structural archetypes.
                   </p>
                 </div>
               </div>
             </div>
 
             <div class="cluster-maps-grid">
-              <!-- Left Panel: The Winner (GMM) -->
+              <!-- Left Panel: The Winner -->
               <div class="card cluster-map-card winner-map-card">
                 <div class="cluster-map-header">
                   <div class="cluster-map-badge-row">
                     <span class="cluster-status-badge winner-badge">
                       <span class="material-symbols-outlined" style="font-size: 13px;">check_circle</span>
-                      <span>The Winner · 3 Distinct Archetypes</span>
+                      <span id="winner-map-badge-text">The Winner</span>
                     </span>
                   </div>
-                  <h4 class="cluster-map-title">GMM: 3 Distinct Structural Archetypes</h4>
-                  <p class="cluster-map-desc">
-                    Sovereign economies cleanly separate into 3 distinct structural archetypes with dense centroids and non-overlapping covariance boundaries.
+                  <h4 class="cluster-map-title" id="winner-map-title">Winning Archetype Partition</h4>
+                  <p class="cluster-map-desc" id="winner-map-desc">
+                    Sovereign economies partitioned strictly by CLR coordinates under Rule 1 & Rule 2.
                   </p>
                 </div>
 
@@ -620,31 +636,28 @@
                   <canvas id="kmeans-2d-canvas"></canvas>
                 </div>
 
-                <div class="cluster-legend-bar">
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #059669;"></span>Agriculture-Dominant (6)</span>
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #ea580c;"></span>Energy & Transport-Intensive (14)</span>
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #6366f1;"></span>Diversified Balanced (191)</span>
+                <div class="cluster-legend-bar" id="winner-2d-legend-bar">
+                  <!-- Dynamically populated -->
                 </div>
               </div>
 
-              <!-- Right Panel: The Discarded Model (DBSCAN | Hierarchical | K-Means) -->
+              <!-- Right Panel: The Alternative / Rejected Model -->
               <div class="card cluster-map-card discarded-map-card">
                 <div class="cluster-map-header">
                   <div class="cluster-map-badge-row">
                     <span class="cluster-status-badge discarded-badge">
                       <span class="material-symbols-outlined" style="font-size: 13px;">cancel</span>
-                      <span id="discarded-badge-text">Alternative / Discarded Model</span>
+                      <span id="discarded-badge-text">Alternative / Rejected Model</span>
                     </span>
-                    <!-- Discarded Model Toggle Navigation -->
                     <div class="discarded-model-toggle-group" id="discarded-model-toggles">
                       <button type="button" class="discarded-toggle-pill active" data-model="dbscan">DBSCAN</button>
-                      <button type="button" class="discarded-toggle-pill" data-model="hierarchical">Hierarchical</button>
-                      <button type="button" class="discarded-toggle-pill" data-model="kmeans">K-Means</button>
+                      <button type="button" class="discarded-toggle-pill" data-model="hierarchical">Agglomerative</button>
+                      <button type="button" class="discarded-toggle-pill" data-model="gmm">GMM</button>
                     </div>
                   </div>
-                  <h4 class="cluster-map-title" id="discarded-map-title">DBSCAN: REJECTED by Selection Rule</h4>
+                  <h4 class="cluster-map-title" id="discarded-map-title">DBSCAN: REJECTED by Rule 2</h4>
                   <p class="cluster-map-desc" id="discarded-map-desc">
-                    DBSCAN grouped 199 countries into 2 severely skewed clusters (196, 3) and discarded 12 sovereign nations as unclassifiable "noise" (total: 211). Failed minimum cluster size threshold (min: 3 < 5).
+                    Loading real rejection criteria and grouped vs noise counts...
                   </p>
                 </div>
 
@@ -653,9 +666,7 @@
                 </div>
 
                 <div class="cluster-legend-bar" id="discarded-legend-bar">
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #94a3b8;"></span>Core Cluster 1 (196 nations)</span>
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #f59e0b;"></span>Skewed Minor Cluster (3 nations)</span>
-                  <span class="cleg-item"><span class="cleg-dot" style="background: #ef4444;"></span>Noise Outliers (12 nations)</span>
+                  <!-- Dynamically populated -->
                 </div>
               </div>
             </div>
@@ -681,9 +692,9 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                   <div>
                     <h4 class="card-title" style="font-size: 15px;">3D PCA Manifold Space</h4>
-                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Top 3 Principal Components explaining 91.95% total variance on CLR coordinates.</p>
+                    <p class="card-desc" id="pca-3d-desc" style="font-size: 12px; margin-bottom: 0;">Top 3 Principal Components on CLR coordinates.</p>
                   </div>
-                  <span class="badge" style="font-size: 11px; background: rgba(6, 182, 212, 0.15); color: #38bdf8;">91.95% Var</span>
+                  <span class="badge" id="pca-3d-var-badge" style="font-size: 11px; background: rgba(6, 182, 212, 0.15); color: #38bdf8;">--% Var</span>
                 </div>
                 <div id="pca-3d-container" style="width: 100%; height: 360px; border-radius: var(--radius-sm, 6px); background: #09090f; overflow: hidden;"></div>
               </div>
@@ -693,7 +704,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                   <div>
                     <h4 class="card-title" style="font-size: 15px;">2D t-SNE Manifold Embedding</h4>
-                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Non-linear neighborhood preservation (perplexity=30) across 211 economies.</p>
+                    <p class="card-desc" id="tsne-2d-desc" style="font-size: 12px; margin-bottom: 0;">Non-linear neighborhood preservation across sovereign economies.</p>
                   </div>
                   <span class="badge" style="font-size: 11px; background: rgba(168, 85, 247, 0.15); color: #c084fc;">Perplexity 30</span>
                 </div>
@@ -707,9 +718,9 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                   <div>
                     <h4 class="card-title" style="font-size: 15px;">Ward Hierarchical Dendrogram</h4>
-                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Agglomerative tree synthesis (210 linkages) across sovereign simplex vectors.</p>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Agglomerative tree synthesis across clean sovereign simplex vectors.</p>
                   </div>
-                  <span class="badge" style="font-size: 11px; background: rgba(245, 158, 11, 0.15); color: #fbbf24;">210 Linkages</span>
+                  <span class="badge" id="dendro-linkages-badge" style="font-size: 11px; background: rgba(245, 158, 11, 0.15); color: #fbbf24;">-- Linkages</span>
                 </div>
                 <div id="dendrogram-container" style="width: 100%; height: 360px; border-radius: var(--radius-sm, 6px); background: #09090f; overflow: hidden;"></div>
               </div>
@@ -719,9 +730,9 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                   <div>
                     <h4 class="card-title" style="font-size: 15px;">Superimposed Archetype Radar Profiles</h4>
-                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Centroid proportions across the 5 macroeconomic sectors for all 3 archetypes.</p>
+                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Centroid proportions across the 5 macroeconomic sectors.</p>
                   </div>
-                  <span class="badge" style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399;">3 Archetypes</span>
+                  <span class="badge" id="radar-archetypes-badge" style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399;">-- Archetypes</span>
                 </div>
                 <div style="width: 100%; height: 360px; position: relative; display: flex; align-items: center; justify-content: center; background: #09090f; border-radius: var(--radius-sm, 6px); padding: 10px;">
                   <canvas id="archetype-radar-canvas" style="max-height: 340px;"></canvas>
@@ -730,45 +741,63 @@
             </div>
           </div>
 
-          <!-- 2. The Scoreboard Bar Chart: Silhouette Score Comparison -->
-          <div class="card silhouette-chart-card">
-            <div class="silhouette-header-row">
-              <div class="silhouette-title-wrap">
-                <span class="material-symbols-outlined sil-icon">leaderboard</span>
+          <!-- 2. Curve Plots: Silhouette-vs-k & K-Means Elbow (Issue 5) -->
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            <div class="card">
+              <div class="silhouette-header-row" style="margin-bottom: 12px;">
                 <div>
-                  <h3 class="card-title">Silhouette Score Comparison (Higher is Better)</h3>
-                  <p class="card-desc">
-                    Measures how cleanly separated each cluster is from its nearest neighbor. Evaluated across all 4 algorithm families.
-                  </p>
+                  <h3 class="card-title" style="font-size: 16px;">Silhouette vs. k Trajectory (k = 2..10)</h3>
+                  <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Evaluates separation across K-Means, GMM (diag), and Ward linkage.</p>
+                </div>
+                <div class="silhouette-score-badge">
+                  <span class="sil-badge-label">Winning:</span>
+                  <span class="sil-badge-val" id="sil-winning-score-val">--</span>
                 </div>
               </div>
-              <div class="silhouette-score-badge">
-                <span class="sil-badge-label">Winning Score:</span>
-                <span class="sil-badge-val" id="sil-winning-score-val">0.5739</span>
+              <div style="height: 260px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
+                <canvas id="silhouette-curve-canvas"></canvas>
               </div>
             </div>
 
-            <div class="silhouette-canvas-container">
-              <canvas id="silhouette-bar-canvas"></canvas>
+            <div class="card">
+              <div class="silhouette-header-row" style="margin-bottom: 12px;">
+                <div>
+                  <h3 class="card-title" style="font-size: 16px;">K-Means Within-Cluster Inertia (Elbow Curve)</h3>
+                  <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Sum of squared CLR distances to centroids across k = 2..10.</p>
+                </div>
+              </div>
+              <div style="height: 260px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
+                <canvas id="elbow-curve-canvas"></canvas>
+              </div>
             </div>
           </div>
 
-          <!-- Validation Metrics Comparison Table (Spaced & Rigorous) -->
+          <!-- Validation Metrics Comparison Table (Full 4-Algorithm Table) -->
           <div class="card metrics-table-card">
-            <h3 class="card-title">Validation Metrics Comparison Table</h3>
-            <p class="card-desc">Evaluating 4 clustering algorithms on CLR-transformed compositional data.</p>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <h3 class="card-title">Full 4-Algorithm Validation Benchmark Table</h3>
+                <p class="card-desc" style="margin-bottom: 0;">Evaluating K-Means, GMM, Agglomerative, and DBSCAN on clean CLR-transformed compositional data.</p>
+              </div>
+              <div id="ilr-robustness-pill" style="font-size: 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 12px; border-radius: 6px; color: var(--accent-emerald);">
+                CLR vs ILR ARI: --
+              </div>
+            </div>
 
             <div class="results-table-wrap">
               <table class="results-table">
                 <thead>
                   <tr>
-                    <th>Metric (Friendly Name)</th>
-                    <th>Scale & Criterion</th>
-                    <th>Simple English Explanation</th>
-                    <th>GMM (Winner, k=3 tied)</th>
-                    <th>K-Means (k=2)</th>
-                    <th>Hierarchical (k=2)</th>
-                    <th>DBSCAN (Rejected)</th>
+                    <th>Algorithm</th>
+                    <th>Config</th>
+                    <th>Silhouette (↑)</th>
+                    <th>Davies-Bouldin (↓)</th>
+                    <th>Calinski-Harabasz (↑)</th>
+                    <th>Clusters</th>
+                    <th>Noise</th>
+                    <th>Largest Share</th>
+                    <th>Avg Rank</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
                 <tbody id="metrics-table-body">
@@ -778,9 +807,48 @@
             </div>
           </div>
 
+          <!-- XAI Surrogate Rules, Fidelity & Random Forest Comparison (Issue 4) -->
+          <div class="card" id="xai-evaluation-card" style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+              <div>
+                <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="color: var(--accent-orange);">account_tree</span>
+                  <span>Explainable AI (XAI) Complete-Leaf Rules & Fidelity Verification</span>
+                </h3>
+                <p class="card-desc" style="margin-bottom: 0;">
+                  Depth ≤ 3 surrogate Decision Tree evaluated across ALL leaf nodes (100% spatial partition coverage, zero gaps) alongside an unconstrained Random Forest comparison.
+                </p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <span class="badge" id="xai-train-acc-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 6px 10px;">Train Acc: --</span>
+                <span class="badge" id="xai-cv-acc-badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 6px 10px;">5-Fold CV: --</span>
+                <span class="badge" id="xai-fidelity-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; padding: 6px 10px;">Held-Out Fidelity: --</span>
+                <span class="badge" id="xai-temporal-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; padding: 6px 10px;">5-Yr Temporal: --</span>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 1.5rem;">
+              <div>
+                <h4 style="font-size: 14px; margin-bottom: 10px; color: #e4e4e7;">Complete Surrogate Tree Partition Rules (<span id="xai-leaf-count">--</span> Leaves)</h4>
+                <div id="eval-xai-rules-list" style="display: flex; flex-direction: column; gap: 8px;">
+                  <!-- Dynamically populated all 6 leaves -->
+                </div>
+              </div>
+              <div>
+                <h4 style="font-size: 14px; margin-bottom: 10px; color: #e4e4e7;">Permutation Feature Importance (Depth-3 Tree vs. Random Forest)</h4>
+                <div style="height: 220px; position: relative; background: #0d0d14; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+                  <canvas id="feature-importance-canvas"></canvas>
+                </div>
+                <div id="rf-importance-summary" style="font-size: 12px; color: var(--text-dim); line-height: 1.45; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: 6px;">
+                  <!-- Dynamically populated RF CV + zero importance note -->
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Discarded Algorithms List -->
           <div>
-            <h3 class="card-title" style="margin-bottom: 14px;">Discarded Alternative Algorithms</h3>
+            <h3 class="card-title" style="margin-bottom: 14px;">Alternative & Rejected Algorithms Audit</h3>
             <div id="discarded-algorithms-container" class="discarded-grid">
               <!-- Dynamically populated -->
             </div>
@@ -979,15 +1047,15 @@
                     <span class="material-symbols-outlined iso-arrow">arrow_forward</span>
                   </div>
 
-                  <!-- Block 3: GMM Clustering -->
+                  <!-- Block 3: Unsupervised Clustering -->
                   <div class="iso-block iso-block-3">
                     <div class="iso-face iso-top">
                       <span class="iso-step-tag">Step 03</span>
-                      <span class="iso-title">GMM Clustering</span>
+                      <span class="iso-title" id="iso-step3-title">K-Means Clustering</span>
                     </div>
                     <div class="iso-face iso-front">
-                      <span class="iso-sub">Winning Model (Tied Cov)</span>
-                      <span class="iso-math">Silhouette: 0.5739 · k=3</span>
+                      <span class="iso-sub" id="iso-step3-sub">Winning Model (k=2)</span>
+                      <span class="iso-math" id="iso-step3-math">Silhouette: 0.2993 · Rank 1</span>
                     </div>
                     <div class="iso-face iso-side"></div>
                   </div>
@@ -1006,7 +1074,7 @@
                     </div>
                     <div class="iso-face iso-front">
                       <span class="iso-sub">Decision Tree Surrogate</span>
-                      <span class="iso-math">CV Accuracy: 97.14%</span>
+                      <span class="iso-math" id="iso-step4-math">CV Fidelity: 96.10%</span>
                     </div>
                     <div class="iso-face iso-side"></div>
                   </div>
@@ -1064,21 +1132,10 @@
                 </summary>
                 <div class="method-details-body">
                   <p>
-                    Rather than imposing arbitrary geopolitical boundaries or political treaties (like the Annex I / non-Annex I bifurcation of the 1997 Kyoto Protocol), we evaluated 146 configurations across 4 unsupervised learning paradigms on the CLR continuous manifold with pre-declared rejection thresholds (min cluster size ≥ 5, noise ≤ 10%):
+                    Rather than imposing arbitrary geopolitical boundaries or political treaties (like the Annex I / non-Annex I bifurcation of the 1997 Kyoto Protocol), we evaluated 164 configurations across 4 unsupervised learning paradigms on the clean CLR continuous manifold with two pre-declared rejection thresholds (Rule 1: min cluster size ≥ 5, noise ≤ 10%; Rule 2: largest cluster share ≤ 60%):
                   </p>
-                  <div class="algo-eval-summary-grid">
-                    <div class="algo-summary-item">
-                      <strong>Gaussian Mixture Models (GMM · Winner · Rank 1):</strong> Soft probabilistic clustering with tied covariance (reg_covar=1e-6). Achieved the highest composite internal validation rank (Average Rank: 2.67), with Silhouette Score of 0.5739 and Davies-Bouldin Index of 0.8784 at k=3, satisfying all stability and size constraints.
-                    </div>
-                    <div class="algo-summary-item">
-                      <strong>K-Means (k=2 · Valid Alternative):</strong> Minimizes within-cluster inertia. Valid with 2 clusters (178, 33) and Silhouette of 0.4530, but had a lower composite rank (3.67) than GMM.
-                    </div>
-                    <div class="algo-summary-item">
-                      <strong>Hierarchical Agglomerative (Ward, k=2 · Valid Alternative):</strong> Bottom-up dendrogram synthesis using Ward's minimum variance criterion. Produced 2 clusters (138, 73) with Silhouette of 0.2954 and average rank 5.33.
-                    </div>
-                    <div class="algo-summary-item">
-                      <strong>DBSCAN (Rejected by Selection Rule):</strong> Density-based spatial clustering. REJECTED because all configurations violated the minimum cluster size rule. Its best observed run (eps=1.5, min_samples=3) grouped 199 countries into 2 severely skewed clusters (196, 3) and discarded 12 sovereign nations as unclassifiable noise (199 + 12 = 211).
-                    </div>
+                  <div class="algo-eval-summary-grid" id="methodology-algo-summary-grid">
+                    <!-- Dynamically populated from /api/evaluate_models -->
                   </div>
                 </div>
               </details>
@@ -1094,18 +1151,16 @@
                 </summary>
                 <div class="method-details-body">
                   <p>
-                    While GMM operating in 5-dimensional CLR space provides mathematical precision, high-dimensional probability distributions are inherently opaque to policymakers. To guarantee full transparency and explainability, we deployed surrogate Explainable AI (XAI) modeling:
+                    To guarantee full transparency and explainability for policymakers, we deployed surrogate Explainable AI (XAI) modeling alongside a Random Forest comparison:
                   </p>
-                  <p>
-                    We trained shallow surrogate Decision Trees (maximum depth ≤ 3) on the winning GMM cluster labels, achieving <strong>99.53% training accuracy</strong> and <strong>97.14% 5-fold cross-validated accuracy</strong>. From the tree split points, we extracted deterministic, verifiable bounding-box rules:
+                  <p id="methodology-xai-metrics-text">
+                    Loading surrogate tree accuracy, 5-fold cross-validation, and held-out fidelity metrics...
                   </p>
                   <div class="xai-rules-grid" id="methodology-xai-rules-container">
-                    <div class="xai-rule-badge"><strong>IF</strong> Agriculture &le; 0.90% AND Buildings &le; 3.44% &rarr; <em>Energy & Transport-Intensive</em> (purity: 100%)</div>
-                    <div class="xai-rule-badge"><strong>IF</strong> Agriculture &gt; 0.90% AND Energy &le; 1.34% &rarr; <em>Agriculture-Dominant</em> (purity: 100%)</div>
-                    <div class="xai-rule-badge"><strong>IF</strong> Agriculture &gt; 0.90% AND Energy &gt; 1.34% AND Buildings &gt; 0.79% &rarr; <em>Diversified Balanced</em> (purity: 100%)</div>
+                    <!-- Dynamically populated from /api/xai -->
                   </div>
                   <p style="margin-top: 12px;">
-                    Each rule acts as a deterministic decision gate, allowing any country's policy delegation to immediately understand why their nation was classified into a specific archetype and identify their dominant decarbonization priority.
+                    Every leaf rule is extracted programmatically to cover 100% of the feature space with zero unmatched gaps.
                   </p>
                 </div>
               </details>
@@ -1113,100 +1168,18 @@
           </div>
 
           <!-- ============================================================
-               TAB 3: The 3 Archetypes & Policies
+               TAB 3: Global Archetypes & Policies
                ============================================================ -->
           <div class="about-tab-panel" id="tab-panel-archetypes" role="tabpanel">
             <div class="archetypes-overview-card">
-              <h3 class="about-section-heading" style="margin-bottom: 6px;">The 3 Global Decarbonization Archetypes</h3>
-              <p class="about-card-desc">
-                Derived from unsupervised Gaussian Mixture Model (GMM) clustering of 211 sovereign states. Each card details the structural bottleneck, centroid proportions, and preview policies from our curated decarbonization catalog.
+              <h3 class="about-section-heading" id="about-archetypes-heading" style="margin-bottom: 6px;">Discovered Global Decarbonization Archetypes</h3>
+              <p class="about-card-desc" id="about-archetypes-desc">
+                Derived objectively from unsupervised clustering of clean sovereign states. Each card details the structural bottleneck, centroid proportions, and preview policies from our curated decarbonization catalog.
               </p>
             </div>
 
             <div class="archetypes-catalog-grid" id="about-archetypes-container">
-              <!-- Archetype 1: Agriculture-Dominant -->
-              <div class="card archetype-catalog-card" style="border-top: 3px solid #059669;">
-                <div class="arch-card-header">
-                  <div class="arch-icon-pill" style="color: #059669; background: rgba(5, 150, 105, 0.15);">
-                    <span class="material-symbols-outlined">eco</span>
-                  </div>
-                  <div>
-                    <h4 class="arch-catalog-name">Agriculture-Dominant</h4>
-                    <span class="arch-catalog-count">6 Nations · 2.8% of Clustered Total</span>
-                  </div>
-                </div>
-                <div class="arch-bottleneck-box">
-                  <strong>Structural Specialization:</strong>
-                  <p>Centroid: Agriculture 63.2%, Industry 17.9%, Transport 13.0%, Buildings 5.8%, Energy 0.07%. Dominated by enteric fermentation biogenic methane and agrarian land-use.</p>
-                </div>
-                <details class="arch-roadmap-accordion">
-                  <summary class="arch-roadmap-summary">
-                    <span>Decarbonization Roadmap Preview</span>
-                    <span class="material-symbols-outlined arch-chev">expand_more</span>
-                  </summary>
-                  <ul class="arch-policy-list">
-                    <li><strong>Enteric Methane Inhibitors:</strong> Scale 3-NOP and seaweed feed supplements to suppress ruminant livestock digestive methane emissions.</li>
-                    <li><strong>Synthetic Fertilizer Substitution:</strong> Transition to precision nitrification inhibitors and bio-organic inputs to mitigate N2O soil flux.</li>
-                    <li><strong>Agroforestry & Soil Carbon:</strong> Implement regenerative grazing corridors and soil organic carbon sequestration standards.</li>
-                  </ul>
-                </details>
-              </div>
-
-              <!-- Archetype 2: Energy & Transport-Intensive -->
-              <div class="card archetype-catalog-card" style="border-top: 3px solid #ea580c;">
-                <div class="arch-card-header">
-                  <div class="arch-icon-pill" style="color: #ea580c; background: rgba(234, 88, 12, 0.15);">
-                    <span class="material-symbols-outlined">bolt</span>
-                  </div>
-                  <div>
-                    <h4 class="arch-catalog-name">Energy & Transport-Intensive</h4>
-                    <span class="arch-catalog-count">14 Nations · 6.6% of Clustered Total</span>
-                  </div>
-                </div>
-                <div class="arch-bottleneck-box">
-                  <strong>Structural Specialization:</strong>
-                  <p>Centroid: Energy 45.9%, Transport 28.9%, Industry 22.3%, Buildings 2.6%, Agriculture 0.34%. High hydrocarbon extraction, refining, desalination, and transit corridors.</p>
-                </div>
-                <details class="arch-roadmap-accordion">
-                  <summary class="arch-roadmap-summary">
-                    <span>Decarbonization Roadmap Preview</span>
-                    <span class="material-symbols-outlined arch-chev">expand_more</span>
-                  </summary>
-                  <ul class="arch-policy-list">
-                    <li><strong>Zero-Carbon Baseload Grid:</strong> Transition thermal generation and power desalination grids to utility solar PV and nuclear baseload.</li>
-                    <li><strong>Heavy Fleet Electrification:</strong> Rapid deployment of megawatt charging corridors for road freight and municipal transit.</li>
-                    <li><strong>Upstream Flaring Abatement:</strong> Eliminate non-emergency flaring and implement vapor recovery units across upstream oil and gas facilities.</li>
-                  </ul>
-                </details>
-              </div>
-
-              <!-- Archetype 3: Diversified Balanced (Buildings-Leaning) -->
-              <div class="card archetype-catalog-card" style="border-top: 3px solid #6366f1;">
-                <div class="arch-card-header">
-                  <div class="arch-icon-pill" style="color: #6366f1; background: rgba(99, 102, 241, 0.15);">
-                    <span class="material-symbols-outlined">domain</span>
-                  </div>
-                  <div>
-                    <h4 class="arch-catalog-name">Diversified Balanced (Buildings-Leaning)</h4>
-                    <span class="arch-catalog-count">191 Nations · 90.5% of Clustered Total</span>
-                  </div>
-                </div>
-                <div class="arch-bottleneck-box">
-                  <strong>Structural Specialization:</strong>
-                  <p>Centroid: Energy 29.8%, Agriculture 24.8%, Transport 21.3%, Industry 14.8%, Buildings 9.3%. Highly diversified baseload with significant commercial & residential HVAC.</p>
-                </div>
-                <details class="arch-roadmap-accordion">
-                  <summary class="arch-roadmap-summary">
-                    <span>Decarbonization Roadmap Preview</span>
-                    <span class="material-symbols-outlined arch-chev">expand_more</span>
-                  </summary>
-                  <ul class="arch-policy-list">
-                    <li><strong>Building Envelope Deep Retrofits:</strong> Comprehensive thermal insulation mandates and heat-pump electrification across urban building stock.</li>
-                    <li><strong>Industrial Sector Decarbonization:</strong> Deploy green hydrogen and electric arc furnaces for steel, cement, and chemical manufacturing.</li>
-                    <li><strong>Grid Renewable Expansion:</strong> Deploy distributed solar, wind, and smart microgrids to absorb seasonal heating and cooling spikes.</li>
-                  </ul>
-                </details>
-              </div>
+              <!-- Dynamically populated from /api/archetypes and /api/catalog -->
             </div>
           </div>
 <!-- ============================================================
@@ -1216,12 +1189,12 @@
             <!-- Hero Global Coverage Stat Card -->
             <div class="card data-hero-stat-card">
               <div class="stat-highlight-wrap">
-                <span class="stat-giant-num">211</span>
+                <span class="stat-giant-num" id="stat-hero-count">--</span>
                 <div class="stat-meta-text">
-                  <span class="stat-tagline">Exhaustive Global Coverage</span>
-                  <h3 class="stat-headline">Sovereign Nations & Autonomous Territories (211 Clustered)</h3>
-                  <p class="stat-detail">
-                    Capturing officially documented global anthropogenic greenhouse gas emissions across 211 clustered sovereign states, spanning continental mega-emitters, industrialized G20 powers, landlocked agricultural states, and island developing economies.
+                  <span class="stat-tagline">Verified Clean Global Coverage</span>
+                  <h3 class="stat-headline" id="stat-hero-headline">Clean Sovereign Nations & Autonomous Territories</h3>
+                  <p class="stat-detail" id="stat-hero-detail">
+                    Capturing officially documented global anthropogenic greenhouse gas emissions across clean, complete-sector sovereign states, spanning continental mega-emitters, industrialized powers, agricultural states, and developing economies.
                   </p>
                 </div>
               </div>
@@ -1241,7 +1214,7 @@
                 </div>
                 <div class="dstat-col">
                   <span class="dstat-val">Mt CO₂e / yr</span>
-                  <span class="dstat-lbl">100-Year GWP Metric</span>
+                  <span class="dstat-lbl">AR5 GWP-100 (All GHGs)</span>
                 </div>
               </div>
             </div>
@@ -1251,8 +1224,8 @@
               <span class="material-symbols-outlined" style="font-size: 20px; color: var(--accent-amber); flex-shrink: 0;">info</span>
               <div>
                 <strong style="color: #fbbf24;">Note on Unified CO₂-Equivalent Metric & Data Provenance:</strong>
-                <p style="margin: 4px 0 0 0; font-size: 12px; color: #fde68a; line-height: 1.45;">
-                  The official <code>EDGAR_AR5_GHG_1970_2024.xlsx</code> release reports emissions in unified CO₂-equivalent across all greenhouse gases (CO₂, CH₄, N₂O, F-gases) using 100-year AR5 Global Warming Potentials. This release does not isolate CO₂-only figures into a standalone series; sensitivity analysis across individual compounds confirms that structural compositional shares remain consistent across multi-gas evaluation.
+                <p id="prov-co2-note" style="margin: 4px 0 0 0; font-size: 12px; color: #fde68a; line-height: 1.45;">
+                  Loading exact workbook provenance from /api/provenance...
                 </p>
               </div>
             </div>
@@ -1289,36 +1262,50 @@
               </div>
             </div>
 
+            <!-- Zero-Handling Sensitivity Analysis Card (Issue 2b) -->
+            <div class="card" style="margin-top: 24px;">
+              <div class="iso-card-header" style="margin-bottom: 12px;">
+                <span class="material-symbols-outlined" style="color: var(--accent-purple); font-size: 20px;">science</span>
+                <div>
+                  <h4 class="card-title" style="font-size: 15px;">Zero-Handling Sensitivity Analysis</h4>
+                  <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Evaluating how imputing structural zeros across ε ∈ [10⁻⁵, 10⁻⁴, 10⁻³] distorts log-ratio geometry on common sovereign nations.</p>
+                </div>
+              </div>
+              <div id="sensitivity-zero-handling-container">
+                <!-- Dynamically populated from sensitivity_zero_handling.json -->
+              </div>
+            </div>
+
             <!-- Data Pre-Processing, Entity Exclusions & Longitudinal Stability -->
             <div class="card" style="margin-top: 24px;">
               <div class="iso-card-header" style="margin-bottom: 14px;">
                 <span class="material-symbols-outlined" style="color: var(--accent-cyan); font-size: 20px;">filter_alt</span>
                 <div>
                   <h4 class="card-title" style="font-size: 15px;">Data Pre-Processing, Entity Exclusions & Longitudinal Stability</h4>
-                  <p class="card-desc" style="font-size: 12px;">Exhaustive provenance audit of raw workbook entities, filtering criteria, zero-imputation log, and multi-year archetype robustness.</p>
+                  <p class="card-desc" style="font-size: 12px;">Exhaustive provenance audit of raw workbook entities, exclusion of incomplete/zero-imputed entities, and multi-year robustness.</p>
                 </div>
               </div>
 
               <div class="quick-stats-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;">
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px 14px;">
-                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-emerald); display: block;" id="stat-clustered-count">211</span>
-                  <span style="font-size: 11px; color: var(--text-muted);">Clustered Sovereign Nations</span>
+                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-emerald); display: block;" id="stat-clustered-count">--</span>
+                  <span style="font-size: 11px; color: var(--text-muted);">Clean Clustered Nations</span>
                 </div>
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px 14px;">
-                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-orange); display: block;" id="stat-excluded-count">14</span>
-                  <span style="font-size: 11px; color: var(--text-muted);">Excluded Entities (12 micro + 2 bunkers)</span>
+                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-orange); display: block;" id="stat-excluded-count">--</span>
+                  <span style="font-size: 11px; color: var(--text-muted);">Excluded Entities + Bunkers</span>
                 </div>
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px 14px;">
-                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-cyan); display: block;" id="stat-zero-imputed-count">7</span>
-                  <span style="font-size: 11px; color: var(--text-muted);">Zero-Imputed Countries (1e-5)</span>
+                  <span style="font-size: 20px; font-weight: 700; color: var(--accent-cyan); display: block;" id="stat-zero-imputed-count">0</span>
+                  <span style="font-size: 11px; color: var(--text-muted);">Zero-Imputed in Clean Set</span>
                 </div>
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px 14px;">
-                  <span style="font-size: 20px; font-weight: 700; color: #a855f7; display: block;" id="stat-stability-pct">99.53%</span>
+                  <span style="font-size: 20px; font-weight: 700; color: #a855f7; display: block;" id="stat-stability-pct">--%</span>
                   <span style="font-size: 11px; color: var(--text-muted);">5-Year Stability (2019–2023)</span>
                 </div>
               </div>
 
-              <h5 style="font-size: 13px; color: #fff; margin: 14px 0 8px 0;">Excluded Micro-Entities & International Bunker Aggregates (14 Total)</h5>
+              <h5 id="excluded-table-heading" style="font-size: 13px; color: #fff; margin: 14px 0 8px 0;">Excluded Micro-Entities, Structural-Zero Entities & International Bunkers</h5>
               <div id="excluded-entities-container" class="excluded-table-wrap">
                 <!-- Dynamically populated from /api/excluded_entities -->
               </div>
@@ -1389,52 +1376,17 @@
                TAB 5: Literature & Research Foundation
                ============================================================ -->
           <div class="about-tab-panel" id="tab-panel-literature" role="tabpanel">
-            <!-- PRISMA Systematic Framework -->
+            <!-- Narrative Literature Review Summary -->
             <div class="card prisma-card">
               <div class="prisma-header">
-                <span class="material-symbols-outlined prisma-icon">account_tree</span>
+                <span class="material-symbols-outlined prisma-icon">menu_book</span>
                 <div>
-                  <h3 class="card-title">PRISMA 2020 Systematic Literature Review</h3>
-                  <p class="card-desc">
-                    Methodological foundation constructed in accordance with the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) statement.
+                  <h3 class="card-title">Literature Review & Methodological Scope</h3>
+                  <p class="card-desc" style="margin-top: 4px; font-size: 14px; color: #e4e4e7;">
+                    <strong>Narrative literature review informed by PRISMA 2020 reporting principles; 25 core studies reviewed.</strong>
                   </p>
-                </div>
-              </div>
-
-              <div class="prisma-flow-grid">
-                <div class="prisma-step">
-                  <div class="prisma-step-num">01</div>
-                  <h4 class="prisma-step-title">Initial Identification</h4>
-                  <div class="prisma-step-badge">60 Records Identified</div>
-                  <p class="prisma-step-text">
-                    Comprehensive multi-database search across IEEE Xplore, ScienceDirect, Nature Climate Change, and arXiv targeting unsupervised learning in climate policy.
-                  </p>
-                </div>
-
-                <div class="prisma-step">
-                  <div class="prisma-step-num">02</div>
-                  <h4 class="prisma-step-title">Title & Abstract Screening</h4>
-                  <div class="prisma-step-badge">48 Records Screened</div>
-                  <p class="prisma-step-text">
-                    Duplicate removal and initial screening against relevance to sovereign emissions, macroeconomic sectors, and cluster validation indices.
-                  </p>
-                </div>
-
-                <div class="prisma-step">
-                  <div class="prisma-step-num">03</div>
-                  <h4 class="prisma-step-title">Full-Text Eligibility</h4>
-                  <div class="prisma-step-badge">35 Articles Assessed</div>
-                  <p class="prisma-step-text">
-                    In-depth evaluation for handling of compositional data constraints (simplex), distance metrics, and interpretability in policy formulation.
-                  </p>
-                </div>
-
-                <div class="prisma-step">
-                  <div class="prisma-step-num">04</div>
-                  <h4 class="prisma-step-title">Final Synthesis</h4>
-                  <div class="prisma-step-badge highlight-badge">25 Core Studies Included</div>
-                  <p class="prisma-step-text">
-                    Rigorous synthesis of 25 foundational peer-reviewed references matching the submitted report, spanning Compositional Data Analysis (CoDa), cluster consensus, and Explainable AI.
+                  <p class="card-desc" style="margin-top: 6px; font-size: 13px; color: var(--text-dim);">
+                    Synthesizing foundational peer-reviewed research spanning Compositional Data Analysis (CoDa) on bounded simplices, Centered/Isometric Log-Ratio (CLR/ILR) invariance, unsupervised macroeconomic clustering benchmarks, and Explainable AI (XAI) surrogate rule induction.
                   </p>
                 </div>
               </div>

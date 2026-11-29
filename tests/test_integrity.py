@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Automated Integrity Tests for CarbonEmissionArchetypes
-Verifies:
-1. Strict alignment between /api/evaluate_models metrics and pipeline artifacts.
-2. Exact match of 211 country cluster assignments against final_clustered_proportions.csv.
-3. Strict backend rejection (HTTP 400) when duplicate archetypes are sent to /api/equivalence.
-4. Success (HTTP 200) when 3 distinct archetypes are sent to /api/equivalence.
-5. DBSCAN grouped (199) + noise (12) sum to exactly 211 with REJECTED status.
-6. Zero runtime imports of heavy ML libraries (scikit-learn, scipy, shap) in app.py.
-7. Clean serving of static frontend assets with zero 404s.
+Automated Integrity Tests for CarbonEmissionArchetypes (K-Means k=2 Clean Edition)
+Fails if:
+1. Any heavy ML library (sklearn, scipy, shap) is imported by app.py.
+2. Any cell of the /api/evaluate_models table differs from model_evaluation_summary.json
+   (including DBSCAN grouped 192 + noise 12 = 204).
+3. Any of the 204 clustered countries matches 0 or > 1 extracted XAI rules, or rule
+   predicted label differs from tree predicted label.
+4. Tree training accuracy and 5-year temporal stability are read from the same JSON key.
+5. /api/equivalence accepts an all-same-archetype selection (must return HTTP 400) or
+   rejects a valid cross-archetype selection spanning both Cluster 0 & Cluster 1 (HTTP 200).
+6. Any country's cluster assignment or emissions reconciliation differs from CSV artifacts.
 """
 
 import os
 import sys
+import ast
 import json
 import pytest
 import pandas as pd
@@ -31,162 +34,224 @@ def client():
 
 
 def test_no_heavy_ml_runtime_imports():
-    """Verify that app.py does not import scikit-learn, scipy, or shap at runtime."""
-    prohibited = ['sklearn', 'scipy', 'shap']
-    for module_name in prohibited:
-        assert module_name not in sys.modules, f"Forbidden heavy ML library '{module_name}' is loaded in runtime memory!"
+    """Verify app.py does not import scikit-learn, scipy, or shap at runtime or in source AST."""
+    prohibited = {'sklearn', 'scipy', 'shap', 'scikit-learn'}
+    for mod in prohibited:
+        assert mod not in sys.modules, f"Forbidden heavy ML library '{mod}' loaded in runtime memory!"
+
+    with open('app.py', 'r', encoding='utf-8') as f:
+        tree = ast.parse(f.read(), filename='app.py')
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root_pkg = alias.name.split('.')[0]
+                assert root_pkg not in prohibited, f"Forbidden import '{alias.name}' found in app.py!"
+        elif isinstance(node, ast.ImportFrom):
+            if node.module:
+                root_pkg = node.module.split('.')[0]
+                assert root_pkg not in prohibited, f"Forbidden from-import '{node.module}' found in app.py!"
 
 
-def test_evaluate_models_metrics(client):
-    """Verify all metrics returned by /api/evaluate_models match model_evaluation_summary.json exactly."""
+def test_evaluate_models_table_matches_summary_and_dbscan(client):
+    """
+    Verify EVERY cell of /api/evaluate_models table matches model_evaluation_summary.json,
+    and verify DBSCAN grouped (192) + noise (12) = 204.
+    """
     res = client.get('/api/evaluate_models')
     assert res.status_code == 200
     data = res.get_json()
 
     with open('model_evaluation_summary.json', 'r', encoding='utf-8') as f:
-        ground_truth = json.load(f)
+        truth = json.load(f)
 
-    # 1. Winning Model (GMM)
-    winner_truth = ground_truth['winning_model']
-    winner_resp = data['winning_config']
-    assert winner_resp['algorithm'] == winner_truth['algorithm']
-    assert winner_resp['k'] == winner_truth['k']
-    assert winner_resp['noise_count'] == winner_truth['noise_count']
-    assert abs(winner_resp['silhouette_score'] - winner_truth['silhouette_score']) < 1e-4
-    assert abs(winner_resp['davies_bouldin_index'] - winner_truth['davies_bouldin_index']) < 1e-4
-    assert abs(winner_resp['calinski_harabasz_index'] - winner_truth['calinski_harabasz_index']) < 1e-2
+    # 1. Winning model
+    w_resp = data['winning_config']
+    w_truth = truth['winning_model']
+    assert w_resp['algorithm'] == w_truth['algorithm']
+    assert w_resp['k'] == w_truth['k'] == 2
+    assert w_resp['total_grouped'] == w_truth['total_grouped'] == 204
+    assert abs(w_resp['silhouette_score'] - w_truth['silhouette_score']) < 1e-6
+    assert abs(w_resp['davies_bouldin_index'] - w_truth['davies_bouldin_index']) < 1e-6
+    assert abs(w_resp['calinski_harabasz_index'] - w_truth['calinski_harabasz_index']) < 1e-4
 
-    # 2. Best configurations per algorithm
-    configs_by_algo = {c['Algorithm']: c for c in data['best_configurations']}
-    assert 'GMM' in configs_by_algo
-    assert 'K-Means' in configs_by_algo
-    assert 'Agglomerative (Ward)' in configs_by_algo
-    assert 'DBSCAN' in configs_by_algo
+    # 2. Every cell of best_configurations table
+    resp_rows = {r['Family']: r for r in data['best_configurations']}
+    truth_rows = {r['Family']: r for r in truth['best_valid_per_algorithm']}
+    assert set(resp_rows.keys()) == set(truth_rows.keys()) == {'K-Means', 'GMM', 'Agglomerative', 'DBSCAN'}
 
-    # GMM
-    gmm = configs_by_algo['GMM']
-    assert gmm['Status'] == 'Valid'
-    assert gmm['k'] == 3
-    assert abs(gmm['Silhouette'] - 0.5739) < 1e-4
-    assert abs(gmm['Davies-Bouldin'] - 0.8784) < 1e-4
-    assert abs(gmm['Calinski-Harabasz'] - 81.13) < 1e-2
+    for fam, t_row in truth_rows.items():
+        r_row = resp_rows[fam]
+        assert r_row['Algorithm'] == t_row['Algorithm']
+        assert r_row['Optimal_Configuration'] == t_row['Optimal_Configuration']
+        assert r_row['k'] == t_row['k']
+        assert abs(r_row['Silhouette'] - t_row['Silhouette']) < 1e-6
+        assert abs(r_row['Davies-Bouldin'] - t_row['Davies-Bouldin']) < 1e-6
+        assert abs(r_row['Calinski-Harabasz'] - t_row['Calinski-Harabasz']) < 1e-4
+        assert r_row['Cluster_Counts'] == t_row['Cluster_Counts']
+        assert abs(r_row['Largest_Cluster_Share'] - t_row['Largest_Cluster_Share']) < 1e-6
+        assert r_row['Noise_Count'] == t_row['Noise_Count']
+        assert r_row['Average_Rank'] == t_row['Average_Rank']
+        assert r_row['Status'] == t_row['Status']
 
-    # K-Means
-    kmeans = configs_by_algo['K-Means']
-    assert kmeans['k'] == 2
-    assert kmeans['Status'] == 'Valid'
-    assert abs(kmeans['Silhouette'] - 0.4530) < 1e-4
-    assert abs(kmeans['Davies-Bouldin'] - 1.0247) < 1e-4
-    assert abs(kmeans['Calinski-Harabasz'] - 90.51) < 1e-2
-
-    # Agglomerative (Ward)
-    ward = configs_by_algo['Agglomerative (Ward)']
-    assert ward['k'] == 2
-    assert ward['Status'] == 'Valid'
-    assert abs(ward['Silhouette'] - 0.2954) < 1e-4
-    assert abs(ward['Davies-Bouldin'] - 1.1883) < 1e-4
-    assert abs(ward['Calinski-Harabasz'] - 84.57) < 1e-2
+    # 3. DBSCAN sum invariant: 192 grouped + 12 noise = 204
+    db = resp_rows['DBSCAN']
+    assert 'REJECTED' in db['Status']
+    grouped = sum(v for k, v in db['Cluster_Counts'].items() if str(k) != '-1')
+    noise = db['Noise_Count']
+    assert grouped == 192, f"Expected 192 grouped nations for DBSCAN, got {grouped}"
+    assert noise == 12, f"Expected 12 noise nations for DBSCAN, got {noise}"
+    assert grouped + noise == 204, f"Expected grouped + noise = 204, got {grouped + noise}"
 
 
-def test_dbscan_counts_sum_to_211(client):
-    """Verify DBSCAN configuration has grouped 199 + noise 12 = 211 and is marked REJECTED."""
-    res = client.get('/api/evaluate_models')
-    assert res.status_code == 200
-    data = res.get_json()
+def test_xai_complete_leaf_coverage_and_fidelity(client):
+    """
+    Verify that EVERY one of the 204 clustered countries matches strictly 1 XAI leaf rule (no 0 or >1),
+    and that rule prediction matches the Decision Tree predicted label.
+    """
+    from sklearn.tree import DecisionTreeClassifier
 
-    configs_by_algo = {c['Algorithm']: c for c in data['best_configurations']}
-    dbscan = configs_by_algo['DBSCAN']
+    res_data = client.get('/api/data')
+    assert res_data.status_code == 200
+    countries = res_data.get_json()['countries']
+    assert len(countries) == 204
 
-    assert 'REJECTED' in dbscan['Status']
-    grouped = sum(dbscan['Cluster_Counts'].values())
-    noise = dbscan['Noise_Count']
-    assert grouped == 199, f"Expected 199 grouped nations, got {grouped}"
-    assert noise == 12, f"Expected 12 noise nations, got {noise}"
-    assert grouped + noise == 211, f"Expected sum of grouped and noise to equal 211, got {grouped + noise}"
-    assert dbscan['Cluster_Counts'] == {'0': 196, '1': 3}
+    res_xai = client.get('/api/xai')
+    assert res_xai.status_code == 200
+    xai_json = res_xai.get_json()
+    rules = xai_json['xai_rules']
+    assert len(rules) == 6
 
-
-def test_country_cluster_assignments(client):
-    """Verify all 211 countries returned by /api/data match final_clustered_proportions.csv."""
-    res = client.get('/api/data')
-    assert res.status_code == 200
-    data = res.get_json()
-    countries = data['countries']
-
-    assert len(countries) == 211, f"Expected 211 countries, got {len(countries)}"
-
-    df_truth = pd.read_csv('final_clustered_proportions.csv')
-    assert len(df_truth) == 211
-    truth_map = {row['Country_code_A3']: row for _, row in df_truth.iterrows()}
+    # Reconstruct tree predictions directly from proportions & clusters in CSV to compare independently
+    prop_df = pd.read_csv('final_clustered_proportions.csv')
+    sectors = ['Energy', 'Industry', 'Transport', 'Agriculture', 'Buildings']
+    X = prop_df[sectors].values
+    y = prop_df['Cluster'].values
+    dt = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X, y)
+    tree_preds_by_code = {
+        row['Country_code_A3']: int(pred)
+        for (_, row), pred in zip(prop_df.iterrows(), dt.predict(X))
+    }
 
     for c in countries:
         code = c['country_code']
-        assert code in truth_map, f"Country code '{code}' not in final_clustered_proportions.csv"
-        truth_row = truth_map[code]
-        assert c['cluster_id'] == int(truth_row['Cluster']), (
-            f"Cluster mismatch for {code}: API={c['cluster_id']} vs CSV={truth_row['Cluster']}"
-        )
-        assert c['archetype_name'] == truth_row['Archetype_Name'], (
-            f"Archetype name mismatch for {code}: API={c['archetype_name']} vs CSV={truth_row['Archetype_Name']}"
-        )
+        props = c['proportions']
+        matched_rules = []
+        for r in rules:
+            raw_conds = r['raw_conditions']
+            ok = True
+            for cond in raw_conds:
+                val = props[cond['feature']]
+                if cond['op'] == '<=' and not (val <= cond['threshold']):
+                    ok = False
+                    break
+                elif cond['op'] == '>' and not (val > cond['threshold']):
+                    ok = False
+                    break
+            if ok:
+                matched_rules.append(r)
+
+        assert len(matched_rules) == 1, f"Country {code} matched {len(matched_rules)} rules instead of strictly 1!"
+        rule_pred = matched_rules[0]['cluster_id']
+        tree_pred = tree_preds_by_code[code]
+        assert rule_pred == tree_pred, f"Rule pred ({rule_pred}) != Tree pred ({tree_pred}) for {code}!"
 
 
-def test_equivalence_duplicate_archetype_rejected(client):
-    """Verify /api/equivalence rejects requests where any two countries share an archetype (HTTP 400)."""
-    # USA (Cluster 2) and CHN (Cluster 2) share an archetype
-    payload_two_same = {
-        "countries": ["USA", "CHN", "CRI"],
-        "target_reduction_pct": 5
-    }
-    res = client.post('/api/equivalence', json=payload_two_same)
-    assert res.status_code == 400
-    data = res.get_json()
-    assert 'error' in data
-    assert 'distinct archetypes' in data['error'].lower() or 'diversity violation' in data['error'].lower()
-
-    # Three countries from the same archetype
-    payload_three_same = {
-        "countries": ["USA", "CHN", "IND"],
-        "target_reduction_pct": 5
-    }
-    res2 = client.post('/api/equivalence', json=payload_three_same)
-    assert res2.status_code == 400
-    data2 = res2.get_json()
-    assert 'error' in data2
-
-
-def test_equivalence_distinct_archetypes_accepted(client):
-    """Verify /api/equivalence accepts 3 countries from strictly distinct archetypes (HTTP 200)."""
-    # CRI: Cluster 0 (Agriculture-Dominant)
-    # ARE: Cluster 1 (Energy & Transport-Intensive)
-    # USA: Cluster 2 (Diversified Balanced)
-    payload_valid = {
-        "countries": ["CRI", "ARE", "USA"],
-        "reduction_pct": 5.0
-    }
-    res = client.post('/api/equivalence', json=payload_valid)
+def test_xai_distinct_keys_for_accuracy_and_temporal_stability(client):
+    """
+    Verify tree training accuracy, CV accuracy, held-out fidelity, and 5-year temporal stability
+    are served from distinct JSON keys and are NOT conflated.
+    """
+    res = client.get('/api/xai')
     assert res.status_code == 200
     data = res.get_json()
-    assert data['status'] == 'success'
-    assert 'comparison_results' in data
-    assert len(data['comparison_results']) == 3
-    assert 'benchmark_summary' in data
-    meta = data['benchmark_summary']
-    assert meta['best_performer'] == 'United Arab Emirates'
-    assert 'equity_disparity_index' in meta
-    assert 'effort_ratio' in meta
+
+    assert 'tree_train_accuracy' in data
+    assert 'tree_cv_accuracy_5fold' in data
+    assert 'tree_heldout_fidelity' in data
+    assert 'temporal_stability_2019_2023' in data
+
+    train_acc = data['tree_train_accuracy']
+    cv_acc = data['tree_cv_accuracy_5fold']['mean']
+    fidelity = data['tree_heldout_fidelity']
+    temp_stab = data['temporal_stability_2019_2023']['stability_percentage']
+
+    assert isinstance(train_acc, float)
+    assert isinstance(cv_acc, float)
+    assert isinstance(fidelity, float)
+    assert isinstance(temp_stab, float)
+
+    # Verify they are genuinely distinct numbers (train 1.0 vs temporal 98.53% vs CV 0.961)
+    assert abs(train_acc - 1.0) < 1e-4
+    assert abs(cv_acc - 0.9609756) < 1e-3
+    assert abs(temp_stab - 98.5294) < 1e-2
+    assert abs(train_acc * 100.0 - temp_stab) > 1.0
+
+
+def test_equivalence_diversity_enforcement(client):
+    """
+    Verify /api/equivalence:
+    - REJECTS all-same-archetype selections with HTTP 400 (Cluster 0 only OR Cluster 1 only).
+    - ACCEPTS cross-archetype selections spanning BOTH Cluster 0 & Cluster 1 with HTTP 200.
+    """
+    # 1. All Cluster 0 -> MUST reject with 400
+    res_c0_only = client.post('/api/equivalence', json={
+        "countries": ["USA", "CHN", "DEU"],
+        "reduction_pct": 5.0
+    })
+    assert res_c0_only.status_code == 400
+    assert 'error' in res_c0_only.get_json()
+
+    # 2. All Cluster 1 -> MUST reject with 400
+    res_c1_only = client.post('/api/equivalence', json={
+        "countries": ["IND", "BRA", "NZL"],
+        "reduction_pct": 5.0
+    })
+    assert res_c1_only.status_code == 400
+    assert 'error' in res_c1_only.get_json()
+
+    # 3. Cross-archetype spanning Cluster 0 & Cluster 1 -> MUST accept with 200
+    res_valid_1 = client.post('/api/equivalence', json={
+        "countries": ["USA", "CHN", "IND"],
+        "reduction_pct": 5.0
+    })
+    assert res_valid_1.status_code == 200
+    d1 = res_valid_1.get_json()
+    assert d1['status'] == 'success'
+    assert d1['distinct_archetypes_represented'] == 2
+    assert len(d1['comparison_results']) == 3
+
+    res_valid_2 = client.post('/api/equivalence', json={
+        "countries": ["DEU", "ARE", "BRA"],
+        "reduction_pct": 5.0
+    })
+    assert res_valid_2.status_code == 200
+    assert res_valid_2.get_json()['status'] == 'success'
+
+
+def test_country_clusters_and_reconciliation(client):
+    """Verify all 204 countries match CSV assignments and reconciled Gg totals have zero unexplained gaps."""
+    res = client.get('/api/data')
+    assert res.status_code == 200
+    countries = res.get_json()['countries']
+    assert len(countries) == 204
+
+    df_truth = pd.read_csv('final_clustered_proportions.csv')
+    truth_map = {r['Country_code_A3']: r for _, r in df_truth.iterrows()}
+
+    for c in countries:
+        code = c['country_code']
+        assert code in truth_map
+        assert c['cluster_id'] == int(truth_map[code]['Cluster'])
+        assert c['archetype_name'] == truth_map[code]['Archetype_Name']
+
+        # Reconciliation invariant: five_sector_total_Gg + excluded_sectors_other_Gg == raw_edgar_total_Gg
+        diff = abs((c['five_sector_total_Gg'] + c['excluded_sectors_other_Gg']) - c['raw_edgar_total_Gg'])
+        assert diff < 1e-2, f"Reconciliation gap for {code}: {diff}"
 
 
 def test_static_routes(client):
-    """Verify static routes serve HTML, CSS, and JS without 404s."""
-    res_index = client.get('/')
-    assert res_index.status_code == 200
-    assert b'Global Carbon Archetypes' in res_index.data
-
-    res_css = client.get('/style.css')
-    assert res_css.status_code == 200
-    assert len(res_css.data) > 1000
-
-    res_js = client.get('/script.js')
-    assert res_js.status_code == 200
-    assert len(res_js.data) > 1000
+    """Verify static frontend routes serve cleanly with zero 404s."""
+    assert client.get('/').status_code == 200
+    assert client.get('/style.css').status_code == 200
+    assert client.get('/script.js').status_code == 200

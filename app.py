@@ -3,7 +3,7 @@
 Flask Backend API for Global Carbon Emission Archetypes Dashboard
 Strictly serves from real offline ML pipeline artifacts (Phase 1):
 - Zero hardcoded scores, metrics, or archetype assignments.
-- Zero 'argmax' dominant-sector naming fallback.
+- Zero 'argmax' archetype naming fallback.
 - Zero heavy ML runtime imports (no scikit-learn, scipy, or shap in app.py).
 - Single source of truth from precomputed JSON and CSV artifacts.
 """
@@ -25,12 +25,14 @@ app = Flask(__name__, static_folder='frontend', static_url_path='')
 if has_cors:
     CORS(app)
 
+
 @app.after_request
 def add_cors_headers(response):
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Headers'] = 'Content-Type,Authorization'
     response.headers['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS'
     return response
+
 
 MACRO_SECTORS = ['Energy', 'Industry', 'Transport', 'Agriculture', 'Buildings']
 
@@ -41,6 +43,7 @@ DATA_CACHE = {
     "countries": [],
     "countries_map": {},
     "catalog": {},
+    "pipeline_config": {},
     "model_evaluation_summary": {},
     "archetype_metadata": {},
     "pca_coordinates": {},
@@ -50,9 +53,11 @@ DATA_CACHE = {
     "sector_feature_importance": {},
     "pipeline_execution_summary": {},
     "edgar_provenance_metadata": {},
+    "sensitivity_zero_handling": {},
     "excluded_entities": [],
     "excluded_aggregates": [],
     "stability_df": None,
+    "country_stability_list": [],
     "all_benchmark_runs": [],
     "clr_centroids": {}
 }
@@ -62,7 +67,7 @@ def clr_transform(proportions, eps=1e-5):
     """
     Centered Log-Ratio (CLR) transformation on a compositional proportion vector:
         clr(x)_i = ln(x_i) - (1/D) * sum(ln(x_j))
-    Zero-imputation with eps handles boundary zeros on the simplex.
+    Zero-imputation with eps handles boundary zeros on the simplex if simulated in What-If mode.
     """
     p = np.array(proportions, dtype=float)
     total = p.sum()
@@ -75,28 +80,45 @@ def clr_transform(proportions, eps=1e-5):
     return log_p - log_p.mean()
 
 
-def match_xai_rule(percentages_dict, rules):
+def match_xai_rule(norm_props_dict, rules):
     """
-    Dynamically checks which surrogate decision tree rule matches the input percentages.
-    Evaluates rule conditions against sector percentage values.
+    Dynamically checks which surrogate decision tree leaf rule matches the input sector proportions (0..1).
+    Evaluates exact raw_conditions when available, ensuring 100% single-leaf match with zero gaps.
     """
     for rule in rules:
-        conditions = rule.get("conditions", [])
-        matched = True
-        for cond in conditions:
-            m = re.match(r'([A-Za-z]+)\s*(<=|>)\s*([0-9\.]+)%', cond.strip())
-            if m:
-                sec, op, thresh_str = m.groups()
-                val = float(thresh_str)
-                actual = percentages_dict.get(sec, 0.0)
-                if op == '<=' and not (actual <= val):
+        raw_conds = rule.get("raw_conditions")
+        if raw_conds:
+            matched = True
+            for cond in raw_conds:
+                sec = cond['feature']
+                op = cond['op']
+                thresh = float(cond['threshold'])
+                actual = float(norm_props_dict.get(sec, 0.0))
+                if op == '<=' and not (actual <= thresh):
                     matched = False
                     break
-                elif op == '>' and not (actual > val):
+                elif op == '>' and not (actual > thresh):
                     matched = False
                     break
-        if matched:
-            return rule
+            if matched:
+                return rule
+        else:
+            conditions = rule.get("conditions", [])
+            matched = True
+            for cond in conditions:
+                m = re.match(r'([A-Za-z]+)\s*(<=|>)\s*([0-9\.]+)%', cond.strip())
+                if m:
+                    sec, op, thresh_str = m.groups()
+                    val = float(thresh_str) / 100.0
+                    actual = float(norm_props_dict.get(sec, 0.0))
+                    if op == '<=' and not (actual <= val):
+                        matched = False
+                        break
+                    elif op == '>' and not (actual > val):
+                        matched = False
+                        break
+            if matched:
+                return rule
     return rules[0] if rules else {}
 
 
@@ -107,8 +129,12 @@ def load_datasets():
     Zero mock fallbacks.
     """
     required_files = [
+        'pipeline_config.json',
         'final_clustered_proportions.csv',
         'macro_sector_emissions_df.csv',
+        'emissions_reconciliation.csv',
+        'country_stability.csv',
+        'sensitivity_zero_handling.json',
         'model_evaluation_summary.json',
         'archetype_metadata.json',
         'pca_coordinates.json',
@@ -132,6 +158,9 @@ def load_datasets():
             )
 
     # 1. Load JSON Artifacts
+    with open('pipeline_config.json', 'r', encoding='utf-8') as f:
+        DATA_CACHE['pipeline_config'] = json.load(f)
+
     with open('model_evaluation_summary.json', 'r', encoding='utf-8') as f:
         DATA_CACHE['model_evaluation_summary'] = json.load(f)
 
@@ -159,6 +188,9 @@ def load_datasets():
     with open('edgar_provenance_metadata.json', 'r', encoding='utf-8') as f:
         DATA_CACHE['edgar_provenance_metadata'] = json.load(f)
 
+    with open('sensitivity_zero_handling.json', 'r', encoding='utf-8') as f:
+        DATA_CACHE['sensitivity_zero_handling'] = json.load(f)
+
     with open('decarbonization_catalog.json', 'r', encoding='utf-8') as f:
         DATA_CACHE['catalog'] = json.load(f)
 
@@ -175,7 +207,14 @@ def load_datasets():
     if os.path.exists('cluster_stability_2023_vs_2019_2023.csv'):
         DATA_CACHE['stability_df'] = pd.read_csv('cluster_stability_2023_vs_2019_2023.csv')
 
-    # 3. Load Country Emissions and Real Archetype Assignments (NO ARGMAX)
+    country_stab_df = pd.read_csv('country_stability.csv')
+    DATA_CACHE['country_stability_list'] = country_stab_df.to_dict(orient='records')
+    stab_map = {str(r['Country_code_A3']).strip(): r for _, r in country_stab_df.iterrows()}
+
+    recon_df = pd.read_csv('emissions_reconciliation.csv')
+    recon_map = {str(r['Country_code_A3']).strip(): r for _, r in recon_df.iterrows()}
+
+    # 3. Load Country Emissions and Real Archetype Assignments (NO ARGMAX NAMING)
     prop_df = pd.read_csv('final_clustered_proportions.csv')
     emiss_df = pd.read_csv('macro_sector_emissions_df.csv')
 
@@ -207,19 +246,30 @@ def load_datasets():
         drift = 100 - sum(pcts)
         pcts[0] = max(0, pcts[0] + drift)
 
-        # Dominant sector for reference only (NOT used to name archetype)
+        # Reference dominant sector used ONLY for Equivalence Engine single-sector cut calculations
+        # (NEVER used to name or classify archetypes).
         dom_idx = int(np.argmax(norm_props))
-        dominant_sector = MACRO_SECTORS[dom_idx]
+        dominant_sector_reference = MACRO_SECTORS[dom_idx]
+        dominant_percentage_reference = pcts[dom_idx]
 
-        # Total emissions in Mt CO2e (sum of Gg / 1000)
+        # Reconciled emissions in Gg and Mt CO2e
         emiss_cols = [f"{s}_emiss" for s in MACRO_SECTORS]
-        total_gg = sum(float(row.get(c, 0.0)) for c in emiss_cols)
-        total_mt = max(0.01, round(total_gg / 1000.0, 3))
+        five_sec_gg = float(sum(float(row.get(c, 0.0)) for c in emiss_cols))
+        recon_row = recon_map.get(code, {})
+        raw_edgar_gg = float(recon_row.get('raw_edgar_total_Gg', row.get('raw_edgar_total_Gg', five_sec_gg)))
+        excl_other_gg = float(recon_row.get('excluded_sectors_other_Gg', raw_edgar_gg - five_sec_gg))
+        excl_desc = str(recon_row.get('excluded_sectors_description', 'Waste and other sectors not included in the five-sector analysis'))
 
+        total_mt = max(0.01, round(five_sec_gg / 1000.0, 3))
         sector_emissions_mt = {
             s: round(float(row.get(f"{s}_emiss", 0.0)) / 1000.0, 3)
             for s in MACRO_SECTORS
         }
+
+        # Country bootstrap stability score
+        c_stab = stab_map.get(code, {})
+        stab_score = float(c_stab.get('stability_score', 1.0))
+        stab_status = str(c_stab.get('status', 'stable'))
 
         c_obj = {
             "country_code": code,
@@ -229,12 +279,18 @@ def load_datasets():
             "archetype_name": archetype_name,
             "sectors": MACRO_SECTORS,
             "percentages": {s: pcts[i] for i, s in enumerate(MACRO_SECTORS)},
-            "proportions": {s: round(norm_props[i], 4) for i, s in enumerate(MACRO_SECTORS)},
+            "proportions": {s: round(norm_props[i], 10) for i, s in enumerate(MACRO_SECTORS)},
             "proportions_array": pcts,
             "total_emissions": total_mt,
+            "five_sector_total_Gg": round(five_sec_gg, 4),
+            "raw_edgar_total_Gg": round(raw_edgar_gg, 4),
+            "excluded_sectors_other_Gg": round(excl_other_gg, 4),
+            "excluded_sectors_description": excl_desc,
             "sector_emissions": sector_emissions_mt,
-            "dominant_sector": dominant_sector,
-            "dominant_percentage": pcts[dom_idx]
+            "dominant_sector_reference": dominant_sector_reference,
+            "dominant_percentage_reference": dominant_percentage_reference,
+            "stability_score": round(stab_score, 4),
+            "stability_status": stab_status
         }
         countries.append(c_obj)
         countries_map[code.upper()] = c_obj
@@ -242,7 +298,7 @@ def load_datasets():
 
     DATA_CACHE['countries'] = countries
     DATA_CACHE['countries_map'] = countries_map
-    print(f"[*] Successfully loaded {len(countries)} sovereign nations from real GMM clustering artifacts.")
+    print(f"[*] Successfully loaded {len(countries)} sovereign nations from real Phase 1 artifacts.")
 
 
 # Load datasets upon server initialization
@@ -293,7 +349,7 @@ def serve_catalog_file():
 @app.route('/api/data', methods=['GET'])
 def get_data():
     """
-    Returns sovereign nations with real GMM cluster labels and centroid-derived archetype names.
+    Returns sovereign nations with real cluster labels, reconciled totals, and stability scores.
     Supports ?country=<code> to query a single nation.
     """
     country_query = request.args.get('country') or request.args.get('country_code') or request.args.get('code')
@@ -320,31 +376,31 @@ def evaluate_models():
     """
     Serves the multi-algorithm benchmark results strictly from model_evaluation_summary.json
     and clustering_benchmark_all_runs.csv.
-    Zero hardcoded metrics. GMM is the real objective winner.
+    Zero hardcoded metrics.
     """
     summary = DATA_CACHE['model_evaluation_summary']
     best_configs = summary.get('best_valid_per_algorithm', [])
     winning = summary.get('winning_model', {})
     pca_data = DATA_CACHE['pca_coordinates'].get('pca_3d', {})
 
-    # Map algorithm scores for validation metrics table
-    scores_by_algo = {}
+    # Map algorithm scores by Family ('K-Means', 'GMM', 'Agglomerative', 'DBSCAN')
+    scores_by_family = {}
     for entry in best_configs:
-        algo_name = entry.get('Algorithm')
-        scores_by_algo[algo_name] = entry
+        fam_name = entry.get('Family')
+        scores_by_family[fam_name] = entry
 
-    km_entry = scores_by_algo.get('K-Means', {})
-    gmm_entry = scores_by_algo.get('GMM', {})
-    agg_entry = scores_by_algo.get('Agglomerative (Ward)', {})
-    db_entry = scores_by_algo.get('DBSCAN', {})
+    km_entry = scores_by_family.get('K-Means', {})
+    gmm_entry = scores_by_family.get('GMM', {})
+    agg_entry = scores_by_family.get('Agglomerative', {})
+    db_entry = scores_by_family.get('DBSCAN', {})
 
-    # Validation metrics table matching frontend schema
+    # Validation metrics summary rows matching frontend schema
     validation_metrics = [
         {
             "metric_name": "Silhouette Score",
             "friendly_name": "The Fit Test",
             "scale": "-1.0 to +1.0 (Higher is Better)",
-            "description": "Measures within-cluster cohesion relative to nearest neighboring cluster. Higher positive values indicate well-separated archetypes.",
+            "description": "Measures within-cluster cohesion relative to nearest neighboring cluster.",
             "kmeans_score": round(float(km_entry.get('Silhouette', 0.0)), 4),
             "gmm_score": round(float(gmm_entry.get('Silhouette', 0.0)), 4),
             "hierarchical_score": round(float(agg_entry.get('Silhouette', 0.0)), 4),
@@ -354,7 +410,7 @@ def evaluate_models():
             "metric_name": "Davies-Bouldin Index",
             "friendly_name": "The Separation Test",
             "scale": "0.0 to Infinity (Lower is Better)",
-            "description": "Ratio of within-cluster scatter to between-cluster separation. Lower scores indicate distinct, compact clusters with minimal overlap.",
+            "description": "Ratio of within-cluster scatter to between-cluster separation (lower indicates tighter fit).",
             "kmeans_score": round(float(km_entry.get('Davies-Bouldin', 0.0)), 4),
             "gmm_score": round(float(gmm_entry.get('Davies-Bouldin', 0.0)), 4),
             "hierarchical_score": round(float(agg_entry.get('Davies-Bouldin', 0.0)), 4),
@@ -364,7 +420,7 @@ def evaluate_models():
             "metric_name": "Calinski-Harabasz Index",
             "friendly_name": "The Compactness Test",
             "scale": "0 to Infinity (Higher is Better)",
-            "description": "Ratio of between-cluster variance to within-cluster variance. Higher values prove mathematical density and cluster distinctness.",
+            "description": "Ratio of between-cluster variance to within-cluster variance.",
             "kmeans_score": round(float(km_entry.get('Calinski-Harabasz', 0.0)), 2),
             "gmm_score": round(float(gmm_entry.get('Calinski-Harabasz', 0.0)), 2),
             "hierarchical_score": round(float(agg_entry.get('Calinski-Harabasz', 0.0)), 2),
@@ -372,36 +428,29 @@ def evaluate_models():
         }
     ]
 
-    # Dynamically build discarded alternatives with real reasons from benchmark
-    db_grouped = sum(db_entry.get('Cluster_Counts', {}).values())
-    db_noise = db_entry.get('Noise_Count', 0)
-    dbscan_reason = (
-        f"REJECTED by Selection Rule. Formed a severely skewed distribution with {db_grouped} grouped countries "
-        f"and {db_noise} noise outliers (total: {db_grouped + db_noise} = 211). Failed minimum cluster size threshold (min: 3 < 5)."
-    )
-
-    discarded_algorithms = [
-        {
-            "algorithm": "DBSCAN",
-            "reason": dbscan_reason
-        },
-        {
-            "algorithm": "Agglomerative (Ward)",
-            "reason": (
-                f"Valid but lower composite performance (Average Rank: {agg_entry.get('Average_Rank')} vs GMM: {winning.get('average_rank')}). "
-                f"Silhouette: {agg_entry.get('Silhouette')} vs GMM: {winning.get('silhouette_score')}, "
-                f"Davies-Bouldin: {agg_entry.get('Davies-Bouldin')} vs GMM: {winning.get('davies_bouldin_index')}."
+    # Dynamically construct alternative/discarded reasons comparing against the real winner
+    winner_label = f"{winning.get('algorithm', 'K-Means')} ({winning.get('config', 'k=2')})"
+    discarded_algorithms = []
+    for entry in best_configs:
+        if entry.get('Status') == 'WINNER':
+            continue
+        algo_lbl = f"{entry.get('Algorithm')} ({entry.get('Optimal_Configuration')})"
+        if 'REJECTED' in str(entry.get('Status', '')):
+            reason = entry.get('Status')
+            counts_dict = entry.get('Cluster_Counts', {})
+            grouped_n = sum(v for k, v in counts_dict.items() if str(k) != '-1')
+            noise_n = entry.get('Noise_Count', 0)
+            reason += f" — Grouped {grouped_n} nations + {noise_n} noise outliers = {grouped_n + noise_n}."
+        else:
+            reason = (
+                f"Valid alternative passing both rules (Largest share: {entry.get('Largest_Cluster_Share', 0)*100:.1f}%), "
+                f"but lower Silhouette ({entry.get('Silhouette'):.4f} vs {winner_label}: {winning.get('silhouette_score'):.4f}) "
+                f"and higher Davies-Bouldin ({entry.get('Davies-Bouldin'):.4f} vs {winning.get('davies_bouldin_index'):.4f})."
             )
-        },
-        {
-            "algorithm": "K-Means",
-            "reason": (
-                f"Valid but lower composite performance (Average Rank: {km_entry.get('Average_Rank')} vs GMM: {winning.get('average_rank')}). "
-                f"Silhouette: {km_entry.get('Silhouette')} vs GMM: {winning.get('silhouette_score')}, "
-                f"Davies-Bouldin: {km_entry.get('Davies-Bouldin')} vs GMM: {winning.get('davies_bouldin_index')}."
-            )
-        }
-    ]
+        discarded_algorithms.append({
+            "algorithm": algo_lbl,
+            "reason": reason
+        })
 
     # Build rich PCA points from precomputed coordinates
     pca_raw_points = pca_data.get('points', [])
@@ -415,29 +464,26 @@ def evaluate_models():
             "cluster_id": pt.get('cluster_id', c_meta.get('cluster_id', 0)),
             "archetype": pt.get('archetype_name', c_meta.get('archetype', '')),
             "archetype_name": pt.get('archetype_name', c_meta.get('archetype', '')),
-            "dominant_sector": c_meta.get('dominant_sector', 'Energy'),
-            "dominant_percentage": c_meta.get('dominant_percentage', 50),
+            "dominant_sector_reference": c_meta.get('dominant_sector_reference', 'Energy'),
+            "dominant_percentage_reference": c_meta.get('dominant_percentage_reference', 50),
             "x": pt.get('x', 0.0),
             "y": pt.get('y', 0.0),
-            "z": pt.get('z', 0.0),
-            "clusters": {
-                "gmm": pt.get('archetype_name', c_meta.get('archetype', '')),
-                "kmeans": "K-Means Cluster",
-                "hierarchical": "Hierarchical Cluster",
-                "dbscan": "DBSCAN Cluster"
-            }
+            "z": pt.get('z', 0.0)
         })
 
-    var_ratio = pca_data.get('explained_variance_ratio', [0.6779, 0.1496, 0.0919])
+    var_ratio = pca_data.get('explained_variance_ratio', [0.68, 0.15, 0.09])
     explained_var = [round(float(v) * 100, 1) for v in var_ratio]
 
     return jsonify({
         "status": "success",
-        "winning_model": f"{winning.get('family', 'GMM')} ({winning.get('config', 'k=3, cov=tied')})",
+        "winning_model": winner_label,
         "winning_config": winning,
-        "optimal_clusters": winning.get('k', 3),
+        "passed_both_rules": summary.get('passed_both_rules', True),
+        "continuum_note": summary.get('continuum_note'),
+        "optimal_clusters": winning.get('k', 2),
         "best_configurations": best_configs,
-        "selection_rule": summary.get('selection_rule', {}),
+        "selection_rules": summary.get('selection_rules', {}),
+        "ilr_robustness": summary.get('ilr_robustness', {}),
         "bootstrap_stability": summary.get('bootstrap_stability', {}),
         "temporal_5year_stability": summary.get('temporal_5year_stability', {}),
         "validation_metrics": validation_metrics,
@@ -452,8 +498,8 @@ def evaluate_models():
 def nearest_archetype():
     """
     Accepts 5 sector percentages or proportions, applies Centered Log-Ratio (CLR),
-    computes Euclidean distance to the real GMM cluster centroids in CLR space,
-    predicts the nearest archetype, matches the dynamic XAI tree rule, and returns
+    computes Euclidean distance to the real winning cluster centroids in CLR space,
+    predicts the nearest archetype, matches the dynamic XAI tree leaf rule, and returns
     targeted policy roadmaps from the decarbonization catalog.
     """
     payload = request.get_json(force=True, silent=True) or {}
@@ -479,6 +525,7 @@ def nearest_archetype():
 
     # 1. Simplex normalization
     norm_props = raw_arr / raw_arr.sum()
+    norm_props_dict = {s: float(norm_props[i]) for i, s in enumerate(MACRO_SECTORS)}
     pct_dict = {s: round(float(norm_props[i] * 100), 2) for i, s in enumerate(MACRO_SECTORS)}
 
     # 2. Centered Log-Ratio transformation
@@ -499,9 +546,9 @@ def nearest_archetype():
     )
     nearest_meta = DATA_CACHE['archetype_metadata'].get(str(nearest_cid), {})
 
-    # 4. Dynamically evaluate matching XAI rule
+    # 4. Dynamically evaluate matching complete-leaf XAI rule
     xai_rules = DATA_CACHE['xai_equivalence_results'].get('xai_rules', [])
-    matched_rule = match_xai_rule(pct_dict, xai_rules)
+    matched_rule = match_xai_rule(norm_props_dict, xai_rules)
 
     # 5. Extract decarbonization roadmap policies from catalog for elevated sectors
     catalog = DATA_CACHE.get('catalog', {})
@@ -518,7 +565,6 @@ def nearest_archetype():
             roadmap.extend(pathways)
 
     if not roadmap:
-        # Fallback to general pathways if sector keys differed
         for k in catalog:
             if isinstance(catalog[k], list) and k != 'suggested_comparisons':
                 roadmap.extend(catalog[k])
@@ -534,6 +580,7 @@ def nearest_archetype():
         "clr_coordinates": {s: round(float(clr_coords[i]), 4) for i, s in enumerate(MACRO_SECTORS)},
         "normalized_percentages": pct_dict,
         "xai_decision_rule": {
+            "leaf_id": matched_rule.get("leaf_id"),
             "rule_text": matched_rule.get("rule_text", f"Classified into {nearest_archetype_name}"),
             "purity_percentage": matched_rule.get("purity_percentage", 100.0),
             "conditions": matched_rule.get("conditions", [])
@@ -551,26 +598,31 @@ def calculate_equivalence():
     """
     Equivalence Abatement Comparison Engine.
     Formula: Given target overall reduction X%, calculate Delta E_i = (X / 100) * E_total.
-    If abated entirely within dominant sector: cut_i = (Delta E_i / E_dominant) * 100%.
+    If abated entirely within dominant reference sector: cut_i = (Delta E_i / E_dominant) * 100%.
     Benchmarked against the best performer among the 3 selected countries.
 
-    Strict validation: The 3 selected countries MUST belong to 3 DIFFERENT archetypes/clusters.
-    Returns HTTP 400 if any two share an archetype.
+    Dynamic cross-archetype diversity enforcement:
+      required_distinct = min(len(selected_countries), num_archetypes)
+    With k=2 winning model and 3 selected countries, required_distinct = 2 (must span BOTH Cluster 0 & Cluster 1).
+    Returns HTTP 400 if all selected countries belong to the same single archetype.
     """
     payload = request.get_json(force=True, silent=True) or {}
     selected_codes = payload.get('countries') or payload.get('country_codes')
 
-    if not selected_codes or not isinstance(selected_codes, list) or len(selected_codes) != 3:
+    if not selected_codes or not isinstance(selected_codes, list) or len(selected_codes) < 2:
         return jsonify({
-            "error": "Validation Error: Exactly 3 sovereign countries must be provided in 'countries' list."
+            "error": "Validation Error: Please provide 3 sovereign countries (or at least 2) in 'countries' list."
         }), 400
 
     reduction_pct = float(payload.get('reduction_pct', 5.0))
     if reduction_pct <= 0 or reduction_pct > 100:
         return jsonify({"error": "Validation Error: reduction_pct must be between 0.0 and 100.0."}), 400
 
+    num_archetypes = max(1, len(DATA_CACHE['archetype_metadata']))
+    required_distinct = min(len(selected_codes), num_archetypes)
+
     selected_countries = []
-    seen_clusters = {}
+    seen_clusters = set()
 
     for item in selected_codes:
         code_or_name = str(item).strip().upper()
@@ -580,24 +632,24 @@ def calculate_equivalence():
                 "error": f"Country '{item}' not found in clustered dataset."
             }), 404
 
-        cid = country['cluster_id']
-        arch = country['archetype_name']
-        if cid in seen_clusters:
-            return jsonify({
-                "error": (
-                    f"Structural Diversity Violation: Selected countries must belong to 3 distinct archetypes. "
-                    f"Both '{seen_clusters[cid]['name']}' and '{country['name']}' belong to Archetype: '{arch}' (Cluster {cid})."
-                )
-            }), 400
-
-        seen_clusters[cid] = country
+        seen_clusters.add(country['cluster_id'])
         selected_countries.append(country)
+
+    if len(seen_clusters) < required_distinct:
+        sole_cid = next(iter(seen_clusters))
+        sole_arch = selected_countries[0]['archetype_name']
+        return jsonify({
+            "error": (
+                f"Structural Diversity Violation: Selected countries must span at least {required_distinct} distinct archetypes. "
+                f"All selected countries belong to the single archetype '{sole_arch}' (Cluster {sole_cid})."
+            )
+        }), 400
 
     # Compute equivalence metrics for each country
     results = []
     for c in selected_countries:
         total_mt = c['total_emissions']
-        dom_sec = c['dominant_sector']
+        dom_sec = c['dominant_sector_reference']
         dom_pct = c['proportions'][dom_sec]
         dom_mt = c['sector_emissions'].get(dom_sec, total_mt * dom_pct)
         if dom_mt <= 0:
@@ -612,7 +664,7 @@ def calculate_equivalence():
             "cluster_id": c['cluster_id'],
             "archetype_name": c['archetype_name'],
             "total_emissions_mt": total_mt,
-            "dominant_sector": dom_sec,
+            "dominant_sector_reference": dom_sec,
             "dominant_sector_share_pct": round(dom_pct * 100, 2),
             "dominant_sector_emissions_mt": round(dom_mt, 3),
             "target_reduction_mt": round(delta_e, 3),
@@ -628,13 +680,13 @@ def calculate_equivalence():
     effort_ratio = round(min_cut / max_cut, 3) if max_cut > 0 else 1.0
     equity_disparity_index = round(max_cut / min_cut, 2) if min_cut > 0 else 1.0
 
-    # Explicit structural alignment formula (zero fixed fake text)
+    # Explicit structural alignment formula (zero hardcoded labels)
     if effort_ratio >= 0.85:
         alignment_status = "High Structural Alignment"
-        alignment_description = "Dominant sectors possess symmetric capacity to absorb national mitigation targets."
+        alignment_description = "Reference sectors possess symmetric capacity to absorb national mitigation targets."
     elif effort_ratio >= 0.65:
-        alignment_description = "Moderate asymmetry in sectoral concentration across archetypes."
         alignment_status = "Moderate Structural Divergence"
+        alignment_description = "Moderate asymmetry in sectoral concentration across archetypes."
     else:
         alignment_status = "Severe Structural Asymmetry"
         alignment_description = f"Sectoral mitigation burden differs by {equity_disparity_index}x due to specialized vs balanced economic structures."
@@ -644,6 +696,8 @@ def calculate_equivalence():
 
     return jsonify({
         "status": "success",
+        "required_distinct_archetypes": required_distinct,
+        "distinct_archetypes_represented": len(seen_clusters),
         "reduction_target_pct": reduction_pct,
         "comparison_results": results,
         "benchmark_summary": {
@@ -702,18 +756,30 @@ def get_dendrogram():
 
 @app.route('/api/xai', methods=['GET'])
 def get_xai():
-    """Serves dynamic surrogate decision tree rules and sector permutation feature importances."""
+    """
+    Serves dynamic surrogate decision tree rules (all leaves), distinct accuracy/fidelity keys,
+    5-year temporal stability, and permutation feature importances (Decision Tree + Random Forest).
+    """
+    xai_res = DATA_CACHE['xai_equivalence_results']
     return jsonify({
         "status": "success",
-        "surrogate_tree": DATA_CACHE['xai_equivalence_results'].get('surrogate_tree_metrics', {}),
-        "xai_rules": DATA_CACHE['xai_equivalence_results'].get('xai_rules', []),
+        "tree_train_accuracy": xai_res.get('tree_train_accuracy'),
+        "tree_cv_accuracy_5fold": xai_res.get('tree_cv_accuracy_5fold'),
+        "tree_heldout_fidelity": xai_res.get('tree_heldout_fidelity'),
+        "temporal_stability_2019_2023": xai_res.get('temporal_stability_2019_2023'),
+        "leaf_rules_count": xai_res.get('leaf_rules_count'),
+        "leaf_rules_verification": xai_res.get('leaf_rules_verification'),
+        "xai_rules": xai_res.get('xai_rules', []),
         "feature_importance": DATA_CACHE['sector_feature_importance']
     })
 
 
 @app.route('/api/stability', methods=['GET'])
 def get_stability():
-    """Serves 50-run bootstrap ARI and 5-year multi-temporal stability comparison (2023 vs 2019-2023)."""
+    """
+    Serves 50-run bootstrap ARI, per-country stability scores, 5-year temporal stability,
+    zero-handling sensitivity analysis, and central pipeline config (including ARI threshold).
+    """
     summary = DATA_CACHE['model_evaluation_summary']
     switched_countries = []
     if DATA_CACHE['stability_df'] is not None:
@@ -723,17 +789,23 @@ def get_stability():
         "status": "success",
         "bootstrap_stability": summary.get('bootstrap_stability', {}),
         "temporal_5year_stability": summary.get('temporal_5year_stability', {}),
-        "cluster_switched_countries": switched_countries
+        "ilr_robustness": summary.get('ilr_robustness', {}),
+        "cluster_switched_countries": switched_countries,
+        "country_stability": DATA_CACHE['country_stability_list'],
+        "sensitivity_zero_handling": DATA_CACHE['sensitivity_zero_handling'],
+        "pipeline_config": DATA_CACHE['pipeline_config']
     })
 
 
 @app.route('/api/provenance', methods=['GET'])
 def get_provenance():
-    """Serves EDGAR dataset provenance metadata and data cleaning execution summary."""
+    """Serves EDGAR dataset provenance metadata, cleaning execution summary, zero sensitivity, and config."""
     return jsonify({
         "status": "success",
         "edgar_provenance": DATA_CACHE['edgar_provenance_metadata'],
-        "pipeline_execution": DATA_CACHE['pipeline_execution_summary']
+        "pipeline_execution": DATA_CACHE['pipeline_execution_summary'],
+        "sensitivity_zero_handling": DATA_CACHE['sensitivity_zero_handling'],
+        "pipeline_config": DATA_CACHE['pipeline_config']
     })
 
 
@@ -742,6 +814,7 @@ def get_archetypes():
     """Serves centroid-derived archetype metadata, country counts, and example countries."""
     return jsonify({
         "status": "success",
+        "num_archetypes": len(DATA_CACHE['archetype_metadata']),
         "archetypes": DATA_CACHE['archetype_metadata']
     })
 

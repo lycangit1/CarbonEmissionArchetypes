@@ -11,3 +11,10 @@ PCN,Pitcairn,1,Industry=0.0001 Gg,Reporting fewer than 3 non-zero sectors (1 act
 TKL,Tokelau,2,"Industry=0.1045 Gg, Agriculture=0.5236 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.1045 Gg, Agriculture=0.5236 Gg)"
 TUV,Tuvalu,2,"Industry=0.0843 Gg, Agriculture=2.9526 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0843 Gg, Agriculture=2.9526 Gg)"
 WLF,Wallis and Futuna,2,"Industry=0.0894 Gg, Agriculture=7.1735 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0894 Gg, Agriculture=7.1735 Gg)"
+AIA,Anguilla,4,"Energy=0.8957 Gg, Industry=1.0304 Gg, Transport=20.3054 Gg, Buildings=0.0158 Gg",structural zero in Agriculture; imputation would create an artificial cluster
+GIB,Gibraltar,4,"Energy=106.8442 Gg, Industry=0.4552 Gg, Transport=527.5228 Gg, Buildings=0.0074 Gg",structural zero in Agriculture; imputation would create an artificial cluster
+GUM,Guam,3,"Industry=1.2188 Gg, Agriculture=4.6696 Gg, Buildings=0.1730 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
+NIU,Niue,3,"Industry=0.0143 Gg, Agriculture=1.4195 Gg, Buildings=0.0010 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
+PLW,Palau,4,"Energy=500.4519 Gg, Industry=94.0211 Gg, Transport=746.0309 Gg, Buildings=103.6063 Gg",structural zero in Agriculture; imputation would create an artificial cluster
+TCA,Turks and Caicos Islands,4,"Energy=113.2792 Gg, Industry=15.9083 Gg, Transport=77.3449 Gg, Buildings=18.0081 Gg",structural zero in Agriculture; imputation would create an artificial cluster
+VIR,Virgin Islands_USA,3,"Industry=0.1490 Gg, Agriculture=20.9023 Gg, Buildings=0.0285 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
