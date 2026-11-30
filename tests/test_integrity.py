@@ -1,43 +1,54 @@
 # -*- coding: utf-8 -*-
 """
-Automated Integrity Tests for CarbonEmissionArchetypes (K-Means k=2 Clean Edition)
+Automated Integrity Tests for CarbonEmissionArchetypes (18 Sub-Sectors, K-Means k=3)
+Module: tests/test_integrity.py
+
 Fails if:
-1. Any heavy ML library (sklearn, scipy, shap) is imported by app.py.
-2. Any cell of the /api/evaluate_models table differs from model_evaluation_summary.json
-   (including DBSCAN grouped 192 + noise 12 = 204).
-3. Any of the 204 clustered countries matches 0 or > 1 extracted XAI rules, or rule
-   predicted label differs from tree predicted label.
-4. Tree training accuracy and 5-year temporal stability are read from the same JSON key.
-5. /api/equivalence accepts an all-same-archetype selection (must return HTTP 400) or
-   rejects a valid cross-archetype selection spanning both Cluster 0 & Cluster 1 (HTTP 200).
-6. Any country's cluster assignment or emissions reconciliation differs from CSV artifacts.
+1. Any metric from /api/evaluate_models or /api/validation differs from
+   model_evaluation_summary.json / validation_report.json.
+2. Any country label from /api/data differs from final_clustered_proportions.csv
+   (or reconciliation has unexplained gaps).
+3. Extracted XAI rules fail to cover all 213 countries exactly once, or
+   rule prediction != pruned tree prediction.
+4. tree_train_accuracy, tree_cv_accuracy_5fold, tree_heldout_fidelity, and
+   temporal_stability_2019_2023 share a source key.
+5. Current SHA-256 hash of protocol.json differs from the recorded hash
+   (527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778)
+   in model_evaluation_summary.json.
+6. POST /api/equivalence accepts two countries from the same archetype.
+7. POST /api/nearest_archetype fails on a valid 18-subsector payload.
+8. app.py imports sklearn, scipy, or shap.
 """
 
 import os
 import sys
 import ast
 import json
+import hashlib
 import pytest
 import pandas as pd
 
-# Add parent directory to path so app can be imported
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import app as flask_app
 
 
+RECORDED_PROTOCOL_SHA256 = '527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778'
+
+
 @pytest.fixture
 def client():
     flask_app.app.config['TESTING'] = True
-    with flask_app.app.test_client() as client:
-        yield client
+    with flask_app.app.test_client() as test_client:
+        yield test_client
 
 
-def test_no_heavy_ml_runtime_imports():
-    """Verify app.py does not import scikit-learn, scipy, or shap at runtime or in source AST."""
-    prohibited = {'sklearn', 'scipy', 'shap', 'scikit-learn'}
-    for mod in prohibited:
-        assert mod not in sys.modules, f"Forbidden heavy ML library '{mod}' loaded in runtime memory!"
+def test_no_heavy_ml_imports_in_app():
+    """Verify app.py never imports sklearn, scipy, or shap at runtime or in AST."""
+    prohibited = {'sklearn', 'scikit-learn', 'scipy', 'shap'}
+    for mod in list(sys.modules.keys()):
+        root = mod.split('.')[0]
+        assert root not in prohibited, f"Forbidden library '{mod}' loaded when importing app.py!"
 
     with open('app.py', 'r', encoding='utf-8') as f:
         tree = ast.parse(f.read(), filename='app.py')
@@ -45,198 +56,96 @@ def test_no_heavy_ml_runtime_imports():
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                root_pkg = alias.name.split('.')[0]
-                assert root_pkg not in prohibited, f"Forbidden import '{alias.name}' found in app.py!"
-        elif isinstance(node, ast.ImportFrom):
-            if node.module:
-                root_pkg = node.module.split('.')[0]
-                assert root_pkg not in prohibited, f"Forbidden from-import '{node.module}' found in app.py!"
+                assert alias.name.split('.')[0] not in prohibited, f"Forbidden import '{alias.name}' in app.py!"
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            assert node.module.split('.')[0] not in prohibited, f"Forbidden from-import '{node.module}' in app.py!"
 
 
-def test_evaluate_models_table_matches_summary_and_dbscan(client):
-    """
-    Verify EVERY cell of /api/evaluate_models table matches model_evaluation_summary.json,
-    and verify DBSCAN grouped (192) + noise (12) = 204.
-    """
-    res = client.get('/api/evaluate_models')
-    assert res.status_code == 200
-    data = res.get_json()
+def test_protocol_sha256_integrity():
+    """Verify live protocol.json SHA-256 matches model_evaluation_summary.json and frozen hash."""
+    with open('protocol.json', 'rb') as f:
+        live_hash = hashlib.sha256(f.read()).hexdigest()
 
     with open('model_evaluation_summary.json', 'r', encoding='utf-8') as f:
-        truth = json.load(f)
+        summary = json.load(f)
+    with open('validation_report.json', 'r', encoding='utf-8') as f:
+        val_rep = json.load(f)
 
-    # 1. Winning model
-    w_resp = data['winning_config']
-    w_truth = truth['winning_model']
-    assert w_resp['algorithm'] == w_truth['algorithm']
-    assert w_resp['k'] == w_truth['k'] == 2
-    assert w_resp['total_grouped'] == w_truth['total_grouped'] == 204
-    assert abs(w_resp['silhouette_score'] - w_truth['silhouette_score']) < 1e-6
-    assert abs(w_resp['davies_bouldin_index'] - w_truth['davies_bouldin_index']) < 1e-6
-    assert abs(w_resp['calinski_harabasz_index'] - w_truth['calinski_harabasz_index']) < 1e-4
+    assert live_hash == RECORDED_PROTOCOL_SHA256
+    assert summary['protocol_sha256'] == live_hash
+    assert val_rep['protocol_sha256'] == live_hash
 
-    # 2. Every cell of best_configurations table
-    resp_rows = {r['Family']: r for r in data['best_configurations']}
-    truth_rows = {r['Family']: r for r in truth['best_valid_per_algorithm']}
+
+def test_evaluate_models_and_validation_match_artifacts(client):
+    """
+    Verify /api/evaluate_models and /api/validation strictly match
+    model_evaluation_summary.json and validation_report.json across every field.
+    """
+    with open('model_evaluation_summary.json', 'r', encoding='utf-8') as f:
+        truth_eval = json.load(f)
+    with open('validation_report.json', 'r', encoding='utf-8') as f:
+        truth_val = json.load(f)
+
+    res_eval = client.get('/api/evaluate_models')
+    assert res_eval.status_code == 200
+    eval_data = res_eval.get_json()
+
+    # Winning model checks
+    w_resp = eval_data['winning_model']
+    w_truth = truth_eval['winning_model']
+    assert w_resp['algorithm'] == w_truth['algorithm'] == 'K-Means'
+    assert w_resp['k'] == w_truth['k'] == 3
+    assert w_resp['total_grouped'] == w_truth['total_grouped'] == 213
+    assert abs(w_resp['silhouette_score'] - w_truth['silhouette_score']) < 1e-8
+    assert abs(w_resp['davies_bouldin_index'] - w_truth['davies_bouldin_index']) < 1e-8
+    assert abs(w_resp['calinski_harabasz_index'] - w_truth['calinski_harabasz_index']) < 1e-6
+    assert abs(w_resp['gap_statistic'] - w_truth['gap_statistic']) < 1e-8
+    assert abs(w_resp['bootstrap_ari_mean'] - w_truth['bootstrap_ari_mean']) < 1e-8
+    assert abs(w_resp['bootstrap_ari_p5'] - w_truth['bootstrap_ari_p5']) < 1e-8
+
+    # Best valid per algorithm + DBSCAN rejected checks
+    resp_rows = {r['Family']: r for r in eval_data['best_valid_per_algorithm']}
+    truth_rows = {r['Family']: r for r in truth_eval['best_valid_per_algorithm']}
     assert set(resp_rows.keys()) == set(truth_rows.keys()) == {'K-Means', 'GMM', 'Agglomerative', 'DBSCAN'}
 
     for fam, t_row in truth_rows.items():
         r_row = resp_rows[fam]
         assert r_row['Algorithm'] == t_row['Algorithm']
-        assert r_row['Optimal_Configuration'] == t_row['Optimal_Configuration']
+        assert r_row['Config'] == t_row['Config']
         assert r_row['k'] == t_row['k']
-        assert abs(r_row['Silhouette'] - t_row['Silhouette']) < 1e-6
-        assert abs(r_row['Davies-Bouldin'] - t_row['Davies-Bouldin']) < 1e-6
-        assert abs(r_row['Calinski-Harabasz'] - t_row['Calinski-Harabasz']) < 1e-4
+        assert abs(r_row['Silhouette'] - t_row['Silhouette']) < 1e-8
+        assert abs(r_row['Davies-Bouldin'] - t_row['Davies-Bouldin']) < 1e-8
+        assert abs(r_row['Calinski-Harabasz'] - t_row['Calinski-Harabasz']) < 1e-6
+        assert abs(r_row['Gap'] - t_row['Gap']) < 1e-8
+        assert abs(r_row['Bootstrap_ARI_mean'] - t_row['Bootstrap_ARI_mean']) < 1e-8
         assert r_row['Cluster_Counts'] == t_row['Cluster_Counts']
-        assert abs(r_row['Largest_Cluster_Share'] - t_row['Largest_Cluster_Share']) < 1e-6
         assert r_row['Noise_Count'] == t_row['Noise_Count']
-        assert r_row['Average_Rank'] == t_row['Average_Rank']
+        assert r_row['Global_Rank'] == t_row['Global_Rank']
         assert r_row['Status'] == t_row['Status']
 
-    # 3. DBSCAN sum invariant: 192 grouped + 12 noise = 204
     db = resp_rows['DBSCAN']
     assert 'REJECTED' in db['Status']
     grouped = sum(v for k, v in db['Cluster_Counts'].items() if str(k) != '-1')
-    noise = db['Noise_Count']
-    assert grouped == 192, f"Expected 192 grouped nations for DBSCAN, got {grouped}"
-    assert noise == 12, f"Expected 12 noise nations for DBSCAN, got {noise}"
-    assert grouped + noise == 204, f"Expected grouped + noise = 204, got {grouped + noise}"
+    assert grouped + db['Noise_Count'] == 213
+
+    # /api/validation strict equality with validation_report.json
+    res_val = client.get('/api/validation')
+    assert res_val.status_code == 200
+    val_api = res_val.get_json()['validation_report']
+    assert val_api == truth_val
 
 
-def test_xai_complete_leaf_coverage_and_fidelity(client):
-    """
-    Verify that EVERY one of the 204 clustered countries matches strictly 1 XAI leaf rule (no 0 or >1),
-    and that rule prediction matches the Decision Tree predicted label.
-    """
-    from sklearn.tree import DecisionTreeClassifier
-
-    res_data = client.get('/api/data')
-    assert res_data.status_code == 200
-    countries = res_data.get_json()['countries']
-    assert len(countries) == 204
-
-    res_xai = client.get('/api/xai')
-    assert res_xai.status_code == 200
-    xai_json = res_xai.get_json()
-    rules = xai_json['xai_rules']
-    assert len(rules) == 6
-
-    # Reconstruct tree predictions directly from proportions & clusters in CSV to compare independently
-    prop_df = pd.read_csv('final_clustered_proportions.csv')
-    sectors = ['Energy', 'Industry', 'Transport', 'Agriculture', 'Buildings']
-    X = prop_df[sectors].values
-    y = prop_df['Cluster'].values
-    dt = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X, y)
-    tree_preds_by_code = {
-        row['Country_code_A3']: int(pred)
-        for (_, row), pred in zip(prop_df.iterrows(), dt.predict(X))
-    }
-
-    for c in countries:
-        code = c['country_code']
-        props = c['proportions']
-        matched_rules = []
-        for r in rules:
-            raw_conds = r['raw_conditions']
-            ok = True
-            for cond in raw_conds:
-                val = props[cond['feature']]
-                if cond['op'] == '<=' and not (val <= cond['threshold']):
-                    ok = False
-                    break
-                elif cond['op'] == '>' and not (val > cond['threshold']):
-                    ok = False
-                    break
-            if ok:
-                matched_rules.append(r)
-
-        assert len(matched_rules) == 1, f"Country {code} matched {len(matched_rules)} rules instead of strictly 1!"
-        rule_pred = matched_rules[0]['cluster_id']
-        tree_pred = tree_preds_by_code[code]
-        assert rule_pred == tree_pred, f"Rule pred ({rule_pred}) != Tree pred ({tree_pred}) for {code}!"
-
-
-def test_xai_distinct_keys_for_accuracy_and_temporal_stability(client):
-    """
-    Verify tree training accuracy, CV accuracy, held-out fidelity, and 5-year temporal stability
-    are served from distinct JSON keys and are NOT conflated.
-    """
-    res = client.get('/api/xai')
-    assert res.status_code == 200
-    data = res.get_json()
-
-    assert 'tree_train_accuracy' in data
-    assert 'tree_cv_accuracy_5fold' in data
-    assert 'tree_heldout_fidelity' in data
-    assert 'temporal_stability_2019_2023' in data
-
-    train_acc = data['tree_train_accuracy']
-    cv_acc = data['tree_cv_accuracy_5fold']['mean']
-    fidelity = data['tree_heldout_fidelity']
-    temp_stab = data['temporal_stability_2019_2023']['stability_percentage']
-
-    assert isinstance(train_acc, float)
-    assert isinstance(cv_acc, float)
-    assert isinstance(fidelity, float)
-    assert isinstance(temp_stab, float)
-
-    # Verify they are genuinely distinct numbers (train 1.0 vs temporal 98.53% vs CV 0.961)
-    assert abs(train_acc - 1.0) < 1e-4
-    assert abs(cv_acc - 0.9609756) < 1e-3
-    assert abs(temp_stab - 98.5294) < 1e-2
-    assert abs(train_acc * 100.0 - temp_stab) > 1.0
-
-
-def test_equivalence_diversity_enforcement(client):
-    """
-    Verify /api/equivalence:
-    - REJECTS all-same-archetype selections with HTTP 400 (Cluster 0 only OR Cluster 1 only).
-    - ACCEPTS cross-archetype selections spanning BOTH Cluster 0 & Cluster 1 with HTTP 200.
-    """
-    # 1. All Cluster 0 -> MUST reject with 400
-    res_c0_only = client.post('/api/equivalence', json={
-        "countries": ["USA", "CHN", "DEU"],
-        "reduction_pct": 5.0
-    })
-    assert res_c0_only.status_code == 400
-    assert 'error' in res_c0_only.get_json()
-
-    # 2. All Cluster 1 -> MUST reject with 400
-    res_c1_only = client.post('/api/equivalence', json={
-        "countries": ["IND", "BRA", "NZL"],
-        "reduction_pct": 5.0
-    })
-    assert res_c1_only.status_code == 400
-    assert 'error' in res_c1_only.get_json()
-
-    # 3. Cross-archetype spanning Cluster 0 & Cluster 1 -> MUST accept with 200
-    res_valid_1 = client.post('/api/equivalence', json={
-        "countries": ["USA", "CHN", "IND"],
-        "reduction_pct": 5.0
-    })
-    assert res_valid_1.status_code == 200
-    d1 = res_valid_1.get_json()
-    assert d1['status'] == 'success'
-    assert d1['distinct_archetypes_represented'] == 2
-    assert len(d1['comparison_results']) == 3
-
-    res_valid_2 = client.post('/api/equivalence', json={
-        "countries": ["DEU", "ARE", "BRA"],
-        "reduction_pct": 5.0
-    })
-    assert res_valid_2.status_code == 200
-    assert res_valid_2.get_json()['status'] == 'success'
-
-
-def test_country_clusters_and_reconciliation(client):
-    """Verify all 204 countries match CSV assignments and reconciled Gg totals have zero unexplained gaps."""
+def test_data_labels_and_reconciliation_match_csv(client):
+    """Verify every country cluster label in /api/data matches final_clustered_proportions.csv and reconciles."""
     res = client.get('/api/data')
     assert res.status_code == 200
-    countries = res.get_json()['countries']
-    assert len(countries) == 204
+    payload = res.get_json()
+    countries = payload['countries']
+    assert payload['count'] == len(countries) == 213
+    assert payload['feature_count'] == 18
 
     df_truth = pd.read_csv('final_clustered_proportions.csv')
+    assert len(df_truth) == 213
     truth_map = {r['Country_code_A3']: r for _, r in df_truth.iterrows()}
 
     for c in countries:
@@ -245,13 +154,174 @@ def test_country_clusters_and_reconciliation(client):
         assert c['cluster_id'] == int(truth_map[code]['Cluster'])
         assert c['archetype_name'] == truth_map[code]['Archetype_Name']
 
-        # Reconciliation invariant: five_sector_total_Gg + excluded_sectors_other_Gg == raw_edgar_total_Gg
-        diff = abs((c['five_sector_total_Gg'] + c['excluded_sectors_other_Gg']) - c['raw_edgar_total_Gg'])
-        assert diff < 1e-2, f"Reconciliation gap for {code}: {diff}"
+        diff = abs((c['total_emissions_Gg'] + c['excluded_sectors_other_Gg']) - c['raw_edgar_total_Gg'])
+        assert diff < 1e-2, f"Unexplained reconciliation gap for {code}: {diff}"
 
 
-def test_static_routes(client):
-    """Verify static frontend routes serve cleanly with zero 404s."""
-    assert client.get('/').status_code == 200
-    assert client.get('/style.css').status_code == 200
-    assert client.get('/script.js').status_code == 200
+def test_xai_complete_coverage_and_pruned_tree_fidelity(client):
+    """
+    Verify extracted XAI leaf rules cover all 213 countries strictly once,
+    every leaf has >= 3 samples, and every rule prediction equals the pruned Decision Tree prediction.
+    """
+    from xai_equivalence import select_and_validate_surrogate_tree, load_datasets
+    from config import RANDOM_SEED, MIN_CLUSTER_SIZE
+
+    res_data = client.get('/api/data')
+    assert res_data.status_code == 200
+    countries = res_data.get_json()['countries']
+    assert len(countries) == 213
+
+    res_xai = client.get('/api/xai')
+    assert res_xai.status_code == 200
+    xai_json = res_xai.get_json()
+    rules = xai_json['xai_rules']
+    assert len(rules) == xai_json['leaf_rules_count'] == 5
+
+    for r in rules:
+        assert r['sample_count'] >= MIN_CLUSTER_SIZE
+
+    prop_df, _, feature_cols = load_datasets()
+    tree_res = select_and_validate_surrogate_tree(
+        prop_df, feature_cols, candidate_depths=[2, 3, 4],
+        min_leaf_samples=MIN_CLUSTER_SIZE, seed=RANDOM_SEED
+    )
+    pruned_dt = tree_res['model']
+    X = prop_df[feature_cols].values
+    tree_preds_by_code = {
+        row['Country_code_A3']: int(pred)
+        for (_, row), pred in zip(prop_df.iterrows(), pruned_dt.predict(X))
+    }
+
+    for c in countries:
+        code = c['country_code']
+        shares = c['sectors']
+        matched = []
+        for r in rules:
+            ok = True
+            for cond in r['raw_conditions']:
+                val = shares[cond['feature']]
+                if cond['op'] == '<=' and not (val <= cond['threshold']):
+                    ok = False
+                    break
+                if cond['op'] == '>' and not (val > cond['threshold']):
+                    ok = False
+                    break
+            if ok:
+                matched.append(r)
+
+        assert len(matched) == 1, f"Country {code} matched {len(matched)} XAI rules instead of strictly 1!"
+        assert matched[0]['cluster_id'] == tree_preds_by_code[code], (
+            f"Rule prediction ({matched[0]['cluster_id']}) != pruned tree prediction ({tree_preds_by_code[code]}) for {code}!"
+        )
+
+
+def test_xai_distinct_keys_no_shared_source(client):
+    """
+    Verify tree_train_accuracy, tree_cv_accuracy_5fold, tree_heldout_fidelity,
+    and temporal_stability_2019_2023 occupy distinct keys in xai_equivalence_results.json and /api/xai.
+    """
+    res = client.get('/api/xai')
+    assert res.status_code == 200
+    data = res.get_json()
+
+    required_keys = [
+        'tree_train_accuracy',
+        'tree_cv_accuracy_5fold',
+        'tree_heldout_fidelity',
+        'temporal_stability_2019_2023'
+    ]
+    for k in required_keys:
+        assert k in data
+
+    # Check app.py AST get_xai reads from 4 separate key lookups
+    with open('app.py', 'r', encoding='utf-8') as f:
+        app_src = f.read()
+    tree = ast.parse(app_src)
+    get_xai_fn = next(
+        n for n in tree.body
+        if isinstance(n, ast.FunctionDef) and n.name == 'get_xai'
+    )
+    get_xai_src = ast.get_source_segment(app_src, get_xai_fn)
+    for k in required_keys:
+        assert f"xai_res.get('{k}')" in get_xai_src, f"Key '{k}' must be read distinctly in get_xai()"
+
+    assert abs(data['tree_train_accuracy'] - data['tree_cv_accuracy_5fold']['mean']) > 0.05
+    assert abs(data['tree_train_accuracy'] * 100.0 - data['temporal_stability_2019_2023']['stability_percentage']) > 5.0
+
+
+def test_equivalence_strict_3_archetype_enforcement(client):
+    """
+    Verify /api/equivalence:
+    - REJECTS any triad containing two countries from the same cluster (HTTP 400).
+    - REJECTS fewer than 3 countries (HTTP 400).
+    - ACCEPTS valid 3-archetype triads spanning Clusters 0, 1, 2 (HTTP 200).
+    """
+    # Collision inside Cluster 1 (USA & CHN both Cluster 1)
+    r_dup_c1 = client.post('/api/equivalence', json={'countries': ['USA', 'CHN', 'AFG'], 'reduction_pct': 5.0})
+    assert r_dup_c1.status_code == 400
+    assert 'error' in r_dup_c1.get_json()
+
+    # Collision inside Cluster 0 (ABW & BHS both Cluster 0)
+    r_dup_c0 = client.post('/api/equivalence', json={'countries': ['ABW', 'BHS', 'KEN'], 'reduction_pct': 5.0})
+    assert r_dup_c0.status_code == 400
+
+    # Collision inside Cluster 2 (AFG & KEN both Cluster 2)
+    r_dup_c2 = client.post('/api/equivalence', json={'countries': ['AFG', 'KEN', 'USA'], 'reduction_pct': 5.0})
+    assert r_dup_c2.status_code == 400
+
+    # Too few countries
+    r_two = client.post('/api/equivalence', json={'countries': ['ABW', 'USA'], 'reduction_pct': 5.0})
+    assert r_two.status_code == 400
+
+    # Valid triads spanning Cluster 0, 1, 2
+    for triad in [['ABW', 'USA', 'AFG'], ['CYP', 'CHN', 'VNM']]:
+        r_ok = client.post('/api/equivalence', json={'countries': triad, 'reduction_pct': 5.0})
+        assert r_ok.status_code == 200
+        body = r_ok.get_json()
+        assert body['status'] == 'success'
+        assert body['benchmark_summary']['distinct_archetypes_represented'] == 3
+        assert len(body['comparison_results']) == 3
+
+
+def test_nearest_archetype_18_subsector_inference(client):
+    """
+    Verify POST /api/nearest_archetype succeeds on valid 18-subsector dict & list payloads,
+    matches K-Means (k=3) assignments across all 213 countries, and rejects legacy 5-sector inputs.
+    """
+    with open('feature_selection_report.json', 'r', encoding='utf-8') as f:
+        feat_cols = json.load(f)['final_feature_columns']
+    assert len(feat_cols) == 18
+
+    raw_df = pd.read_csv('raw_proportions_df.csv')
+    clustered_df = pd.read_csv('final_clustered_proportions.csv')
+
+    for idx, row in raw_df.iterrows():
+        payload_dict = {c: float(row[c]) for c in feat_cols}
+        res = client.post('/api/nearest_archetype', json={'subsectors': payload_dict})
+        assert res.status_code == 200
+        body = res.get_json()
+        assert body['cluster_id'] == int(clustered_df.loc[idx, 'Cluster'])
+        prob_sum = sum(p['probability'] for p in body['top3_gmm_probabilities'])
+        assert abs(prob_sum - 1.0) < 1e-4
+
+    # 18-element list payload check
+    first_vec = [float(raw_df.iloc[0][c]) for c in feat_cols]
+    res_list = client.post('/api/nearest_archetype', json={'sectors': first_vec})
+    assert res_list.status_code == 200
+    assert res_list.get_json()['cluster_id'] == int(clustered_df.iloc[0]['Cluster'])
+
+    # Reject legacy 5-sector list cleanly
+    res_bad = client.post('/api/nearest_archetype', json={'sectors': [0.2, 0.2, 0.2, 0.2, 0.2]})
+    assert res_bad.status_code == 400
+
+
+def test_static_and_new_routes(client):
+    """Verify static frontend assets and new Step 1-7 API endpoints return HTTP 200."""
+    for route in [
+        '/', '/style.css', '/script.js', '/decarbonization_catalog.json',
+        '/api/health', '/api/protocol', '/api/feature_selection',
+        '/api/curves', '/api/benchmark_runs', '/api/reconciliation',
+        '/api/owid_crosscheck', '/api/excluded_entities',
+        '/api/pca', '/api/tsne', '/api/dendrogram', '/api/stability', '/api/provenance'
+    ]:
+        assert client.get(route).status_code == 200, f"Route {route} failed!"

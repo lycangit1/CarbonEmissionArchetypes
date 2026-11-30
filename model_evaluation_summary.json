@@ -1,160 +1,157 @@
 {
     "status": "success",
+    "protocol_sha256": "527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778",
+    "total_configs_evaluated": 108,
+    "total_valid_configs": 62,
     "winning_model": {
         "algorithm": "K-Means",
         "family": "K-Means",
-        "config": "k=2",
-        "k": 2,
-        "passed_both_rules": true,
-        "average_rank": 1.0,
-        "silhouette_score": 0.2992683282,
-        "davies_bouldin_index": 1.1806171086,
-        "calinski_harabasz_index": 103.7865173064,
+        "config": "k=3",
+        "k": 3,
+        "global_rank": 1,
+        "global_rank_score": 11.0,
+        "stability_label": "stable",
+        "silhouette_score": 0.2512780201,
+        "davies_bouldin_index": 1.4887606857,
+        "calinski_harabasz_index": 64.4983899508,
+        "gap_statistic": 1.1134039789,
+        "bic": null,
+        "bootstrap_ari_mean": 0.8876858943,
+        "bootstrap_ari_p5": 0.7103038738,
         "cluster_counts": {
-            "1": 120,
-            "0": 84
+            "1": 97,
+            "2": 73,
+            "0": 43
         },
-        "largest_cluster_share": 0.5882352941,
+        "largest_cluster_share": 0.455399061,
         "noise_count": 0,
-        "total_grouped": 204
+        "total_grouped": 213
     },
-    "passed_both_rules": true,
-    "continuum_note": null,
-    "selection_rules": {
-        "rule1": "min_cluster_size >= 5 AND noise_share <= 10%",
-        "rule2": "largest_cluster_share <= 60%",
-        "ranking_criterion": "Lowest average rank across Silhouette (high), Davies-Bouldin (low), and Calinski-Harabasz (high)"
-    },
+    "hierarchical_reporting": null,
     "best_valid_per_algorithm": [
         {
             "Algorithm": "K-Means",
             "Family": "K-Means",
-            "Optimal_Configuration": "k=2",
-            "k": 2,
-            "Silhouette": 0.2992683282,
-            "Davies-Bouldin": 1.1806171086,
-            "Calinski-Harabasz": 103.7865173064,
+            "Config": "k=3",
+            "k": 3,
+            "Silhouette": 0.2512780201,
+            "Davies-Bouldin": 1.4887606857,
+            "Calinski-Harabasz": 64.4983899508,
+            "Gap": 1.1134039789,
+            "BIC": null,
+            "Bootstrap_ARI_mean": 0.8876858943,
+            "Bootstrap_ARI_p5": 0.7103038738,
             "Cluster_Counts": {
-                "1": 120,
-                "0": 84
+                "1": 97,
+                "2": 73,
+                "0": 43
             },
-            "Largest_Cluster_Share": 0.5882352941,
+            "Min_Cluster_Size": 43,
+            "Largest_Cluster_Share": 0.455399061,
             "Noise_Count": 0,
-            "Average_Rank": 1.0,
-            "Status": "WINNER",
-            "Passed_Both_Rules": true
+            "Global_Rank": 1,
+            "Global_Rank_Score": 11.0,
+            "Status": "WINNER"
         },
         {
-            "Algorithm": "GMM (diag)",
+            "Algorithm": "GMM (spherical)",
             "Family": "GMM",
-            "Optimal_Configuration": "k=3, cov=diag",
-            "k": 3,
-            "Silhouette": 0.2773355662,
-            "Davies-Bouldin": 1.2586516196,
-            "Calinski-Harabasz": 85.2364034595,
+            "Config": "k=2, cov=spherical",
+            "k": 2,
+            "Silhouette": 0.218226569,
+            "Davies-Bouldin": 1.5447539105,
+            "Calinski-Harabasz": 65.8598784527,
+            "Gap": 0.9609021831,
+            "BIC": 16896.4117318966,
+            "Bootstrap_ARI_mean": 0.8705246538,
+            "Bootstrap_ARI_p5": 0.2211124517,
             "Cluster_Counts": {
-                "1": 110,
-                "2": 65,
-                "0": 29
+                "0": 136,
+                "1": 77
             },
-            "Largest_Cluster_Share": 0.5392156863,
+            "Min_Cluster_Size": 77,
+            "Largest_Cluster_Share": 0.6384976526,
             "Noise_Count": 0,
-            "Average_Rank": 1.0,
-            "Status": "Valid (Passed Both Rules)",
-            "Passed_Both_Rules": true
+            "Global_Rank": 4,
+            "Global_Rank_Score": 17.0,
+            "Status": "Valid (stable)"
         },
         {
             "Algorithm": "Agglomerative (ward)",
             "Family": "Agglomerative",
-            "Optimal_Configuration": "k=4, linkage=ward",
-            "k": 4,
-            "Silhouette": 0.1527008215,
-            "Davies-Bouldin": 1.5157373468,
-            "Calinski-Harabasz": 67.4199604085,
+            "Config": "k=5, linkage=ward",
+            "k": 5,
+            "Silhouette": 0.2256629485,
+            "Davies-Bouldin": 1.5374294714,
+            "Calinski-Harabasz": 44.7903255428,
+            "Gap": 1.2214220457,
+            "BIC": null,
+            "Bootstrap_ARI_mean": 0.655450052,
+            "Bootstrap_ARI_p5": 0.5055259221,
             "Cluster_Counts": {
-                "2": 87,
-                "3": 50,
-                "0": 48,
-                "1": 19
+                "0": 79,
+                "1": 61,
+                "2": 35,
+                "3": 33,
+                "4": 5
             },
-            "Largest_Cluster_Share": 0.4264705882,
+            "Min_Cluster_Size": 5,
+            "Largest_Cluster_Share": 0.3708920188,
             "Noise_Count": 0,
-            "Average_Rank": 1.0,
-            "Status": "Valid (Passed Both Rules)",
-            "Passed_Both_Rules": true
+            "Global_Rank": 3,
+            "Global_Rank_Score": 14.8,
+            "Status": "Valid (stable)"
         },
         {
             "Algorithm": "DBSCAN",
             "Family": "DBSCAN",
-            "Optimal_Configuration": "eps=1.3, min_samples=2",
+            "Config": "eps=9.0, min_samples=5",
             "k": 2,
-            "Silhouette": 0.4233081753,
-            "Davies-Bouldin": 2.9293255894,
-            "Calinski-Harabasz": 17.3241558865,
+            "Silhouette": 0.185218257,
+            "Davies-Bouldin": 3.0681237295,
+            "Calinski-Harabasz": 7.5130894193,
+            "Gap": -37.4977007344,
+            "BIC": null,
+            "Bootstrap_ARI_mean": 0.2437107663,
+            "Bootstrap_ARI_p5": 0.0,
             "Cluster_Counts": {
-                "0": 185,
+                "0": 196,
                 "-1": 12,
-                "1": 7
+                "1": 5
             },
-            "Largest_Cluster_Share": 0.9068627451,
+            "Min_Cluster_Size": 5,
+            "Largest_Cluster_Share": 0.9201877934,
             "Noise_Count": 12,
-            "Average_Rank": 1.5,
-            "Status": "REJECTED by Rule 2 (Largest cluster 90.7% > 60%)",
-            "Passed_Both_Rules": false
+            "Global_Rank": "N/A",
+            "Global_Rank_Score": "N/A",
+            "Status": "REJECTED (Largest cluster share 92.0% > 70%)"
         }
     ],
-    "ilr_robustness": {
-        "winning_algorithm": "K-Means",
-        "k": 2,
-        "adjusted_rand_index_clr_vs_ilr": 1.0,
-        "transformation_basis": "Helmert Orthonormal Contrast Matrix (D=5 -> 4D Euclidean)",
-        "theoretical_foundation": "The Isometric Log-Ratio (ILR) transformation maps the Aitchison simplex isometrically into R^(D-1). Because Euclidean distance in ILR space is mathematically identical to Aitchison distance on the simplex, an ARI of 1.0 demonstrates complete compositional coordinate invariance of the clustering partition."
-    },
     "bootstrap_stability": {
-        "bootstrap_runs": 50,
-        "mean_adjusted_rand_index": 0.6903814947,
-        "std_adjusted_rand_index": 0.2701697468,
-        "percentile_5th_adjusted_rand_index": 0.210862124,
-        "min_adjusted_rand_index": 0.1439457564,
-        "max_adjusted_rand_index": 1.0,
-        "mean_country_stability": 0.9070588235,
-        "stability_warning_threshold": 0.7,
-        "stability_warning_triggered": true,
-        "unstable_country_threshold": 0.6,
-        "unstable_countries_count": 26,
-        "unstable_countries": [
-            "AUT",
-            "BEL",
-            "BGR",
-            "CAN",
-            "CHL",
-            "DEU",
-            "GLP",
-            "GRC",
-            "GRD",
-            "GUF",
-            "HRV",
-            "IDN",
-            "ITA",
-            "KAZ",
-            "KIR",
-            "KNA",
-            "NLD",
-            "POL",
-            "SCG",
-            "STP",
-            "SVN",
-            "TUN",
-            "TUR",
-            "UKR",
-            "VCT",
-            "VGB"
-        ]
+        "resamples": 100,
+        "mean": 0.8876858943,
+        "std": 0.0936665417,
+        "percentile_5th": 0.7103038738,
+        "stability_label": "stable",
+        "mean_country_stability": 0.9581690141,
+        "unstable_countries_count": 4
     },
     "temporal_5year_stability": {
-        "window": "2019-2023 vs 2023",
-        "switched_count": 3,
-        "stability_percentage": 98.5294117647
+        "ari": 0.9867007829,
+        "stability_percentage": 99.5305164319,
+        "changed_count": 1,
+        "changed_countries": [
+            {
+                "Country_code_A3": "CYP",
+                "Name": "Cyprus",
+                "cluster_2023": 0,
+                "cluster_2019_2023": 1
+            }
+        ]
+    },
+    "ilr_robustness": {
+        "ari": 1.0,
+        "note": "Sanity check only: ILR and CLR share identical pairwise Euclidean distances."
     },
     "curve_data": {
         "k_range": [
@@ -168,49 +165,104 @@
             9,
             10
         ],
-        "kmeans_inertia": [
-            611.199055122,
-            480.6448763597,
-            417.2057562846,
-            371.1075822511,
-            334.6944490413,
-            296.3703831966,
-            266.9083348554,
-            251.5673792659,
-            219.0628751932
-        ],
         "kmeans_silhouette": [
-            0.2992683282,
-            0.2834560838,
-            0.2956348465,
-            0.3041578836,
-            0.2170560559,
-            0.2340373807,
-            0.2245680636,
-            0.2068000378,
-            0.2279562225
+            0.2429603141,
+            0.2512780201,
+            0.21467522,
+            0.194478741,
+            0.216372798,
+            0.2053120578,
+            0.176510174,
+            0.18204336,
+            0.1890812626
         ],
-        "gmm_silhouette": [
-            0.4696373927,
-            0.2773355662,
-            0.1479238732,
-            0.1988143392,
-            0.2041065692,
-            0.2126694342,
-            0.2069012557,
-            0.1767910661,
-            0.1774903985
+        "kmeans_bootstrap_ari": [
+            0.8694249776,
+            0.8876858943,
+            0.7990933716,
+            0.6874818701,
+            0.6937354788,
+            0.6174154852,
+            0.5877824986,
+            0.6168195499,
+            0.654008454
         ],
-        "hierarchical_silhouette": [
-            0.466482869,
-            0.2770336804,
-            0.1527008215,
-            0.1686883355,
-            0.1882517103,
-            0.1909747003,
-            0.1957580452,
-            0.2014019317,
-            0.1937659305
+        "kmeans_gap": [
+            0.9842091191,
+            1.1134039789,
+            1.1676886851,
+            1.1926913455,
+            1.2590581432,
+            1.2876659383,
+            1.3229793292,
+            1.3383410356,
+            1.3717259502
+        ],
+        "kmeans_inertia": [
+            16975.6600948783,
+            14127.5450079639,
+            12790.1960588871,
+            12053.7949188202,
+            10963.0033249661,
+            10366.3117738565,
+            9780.2722055656,
+            9411.2165516796,
+            8943.5054487851
+        ],
+        "gmm_diag_silhouette": [
+            0.2259979188,
+            0.2378697297,
+            0.2117847951,
+            0.1747024354,
+            0.1269560017,
+            0.1975875637,
+            0.1375159202,
+            0.1439788268,
+            0.1409430639
+        ],
+        "gmm_diag_bootstrap_ari": [
+            0.8067251009,
+            0.8443818886,
+            0.6881378177,
+            0.5856350649,
+            0.5438971778,
+            0.6132068419,
+            0.5350042701,
+            0.5369825469,
+            0.4976335109
+        ],
+        "gmm_diag_bic": [
+            15992.6923235547,
+            15441.5482153276,
+            15113.157129997,
+            14834.8240088114,
+            14710.4107500935,
+            14270.3038681789,
+            14544.0838989558,
+            14440.8711827627,
+            14518.0825127224
+        ],
+        "ward_silhouette": [
+            0.2160598861,
+            0.2223376558,
+            0.2114276774,
+            0.2256629485,
+            0.2047128178,
+            0.202201203,
+            0.1697588631,
+            0.1723469264,
+            0.1816921356
+        ],
+        "ward_bootstrap_ari": [
+            0.6551520947,
+            0.6185699547,
+            0.6601957803,
+            0.655450052,
+            0.6066475511,
+            0.592651797,
+            0.5594883735,
+            0.5824101664,
+            0.6170957146
         ]
     }
 }

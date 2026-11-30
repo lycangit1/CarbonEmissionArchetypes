@@ -1,0 +1,95 @@
+{
+    "protocol_sha256": "527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778",
+    "winning_model": "K-Means (k=3)",
+    "bootstrap_ari": {
+        "resamples": 100,
+        "mean": 0.8876858943,
+        "std": 0.0936665417,
+        "percentile_5th": 0.7103038738,
+        "stability_label": "stable",
+        "mean_country_stability": 0.9581690141,
+        "unstable_countries_count": 4
+    },
+    "temporal_stability_2019_2023": {
+        "ari": 0.9867007829,
+        "stability_percentage": 99.5305164319,
+        "changed_count": 1,
+        "changed_countries": [
+            {
+                "Country_code_A3": "CYP",
+                "Name": "Cyprus",
+                "cluster_2023": 0,
+                "cluster_2019_2023": 1
+            }
+        ]
+    },
+    "zero_handling_sensitivity": {
+        "cohort_epsilon_sensitivity": {
+            "1e-05": {
+                "epsilon": 1e-05,
+                "ari_vs_default_1e_5": 1.0,
+                "cluster_counts": {
+                    "1": 97,
+                    "2": 73,
+                    "0": 43
+                }
+            },
+            "0.0001": {
+                "epsilon": 0.0001,
+                "ari_vs_default_1e_5": 0.7609964806,
+                "cluster_counts": {
+                    "1": 86,
+                    "2": 84,
+                    "0": 43
+                }
+            },
+            "0.001": {
+                "epsilon": 0.001,
+                "ari_vs_default_1e_5": 0.5965961614,
+                "cluster_counts": {
+                    "1": 88,
+                    "0": 81,
+                    "2": 44
+                }
+            }
+        },
+        "entities_included_vs_excluded": {
+            "retained_cohort_count": 213,
+            "all_candidates_count": 223,
+            "excluded_micro_entities_count": 10,
+            "ari_on_common_countries": 0.967448832
+        }
+    },
+    "clr_vs_ilr_sanity_check": {
+        "ari": 1.0,
+        "note": "Sanity check only: ILR and CLR share identical pairwise Euclidean distances."
+    },
+    "algorithm_agreement_ari_at_chosen_k": {
+        "k": 3,
+        "gmm_variant_used": "GMM (diag)",
+        "kmeans_vs_gmm_ari": 0.6784843986,
+        "kmeans_vs_ward_ari": 0.5547981697,
+        "gmm_vs_ward_ari": 0.6365225871
+    },
+    "step7_rule_based_baseline": {
+        "baseline_name": "Simple 5-Sector Biggest-Sector (Argmax) Typology",
+        "cluster_counts": {
+            "Energy": 93,
+            "Industry": 14,
+            "Transport": 42,
+            "Agriculture": 61,
+            "Buildings": 3
+        },
+        "n_clusters": 5,
+        "evaluated_on_18subsector_clr": {
+            "silhouette_score": 0.0056304674,
+            "davies_bouldin_index": 4.1655149706,
+            "calinski_harabasz_index": 9.1026553522
+        },
+        "evaluated_on_legacy_5sector_clr": {
+            "silhouette_score": 0.1008408414,
+            "davies_bouldin_index": 2.3087116224,
+            "calinski_harabasz_index": 21.7788212688
+        }
+    }
+}

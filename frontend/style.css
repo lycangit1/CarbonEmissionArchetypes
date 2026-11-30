@@ -3945,3 +3945,479 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 
 
+
+/* --------------------------------------------------------------------------
+   Sub-Sector (D=18, K-Means k=3) Dark-Mode Accordion, Pills, Reliability &
+   Simulator Extensions
+   -------------------------------------------------------------------------- */
+details > summary,
+summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker,
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Archetype Directory Accordions & Country Roster Chips */
+.archetype-accordion-card {
+  background: #12121b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.archetype-accordion-card:hover,
+.archetype-accordion-card[open] {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+.arch-acc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  color: #f4f4f5;
+}
+
+.arch-acc-summary:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.arch-acc-title-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.arch-acc-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arch-acc-name {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.arch-acc-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+}
+
+.arch-acc-chevron {
+  color: #a1a1aa;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.archetype-accordion-card[open] .arch-acc-chevron {
+  transform: rotate(180deg);
+  color: #ffffff;
+}
+
+.arch-acc-body {
+  padding: 18px 20px 22px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: #0e0e16;
+}
+
+.arch-acc-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.arch-acc-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.arch-acc-stat-lbl {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.arch-country-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.arch-country-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #e4e4e7;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.arch-country-pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.arch-country-pill .pill-code {
+  font-family: monospace;
+  font-size: 11px;
+  color: #94a3b8;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Visible Decarbonization Roadmaps */
+.policy-descriptive-banner {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+  font-size: 11.5px;
+  padding: 7px 11px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.roadmap-pathway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.roadmap-pathway-card {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+
+.roadmap-pathway-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.roadmap-pathway-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f4f4f5;
+  margin: 0 0 5px 0;
+}
+
+.roadmap-pathway-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Reliability Panel ("How Reliable Are These Archetypes?") */
+.reliability-panel {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(56, 189, 248, 0.05) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.reliability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.reliability-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.reliability-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.reliability-metric-chip {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.reliability-metric-lbl {
+  font-size: 11px;
+  color: #94a3b8;
+  display: block;
+}
+
+.reliability-metric-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: monospace;
+  color: #e4e4e7;
+}
+
+/* Track A GMM Probabilities & Neighbors */
+.track-a-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0 14px 0;
+}
+
+.track-a-subcard {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.track-a-subcard-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-bottom: 7px;
+  display: block;
+}
+
+.gmm-prob-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  margin-bottom: 5px;
+}
+
+.gmm-prob-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.gmm-prob-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.nn-chips-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nn-chip {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e4e4e7;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nn-chip:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* Track B: 18-Subsector Grouped Controls */
+.track-b-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.track-b-preset-select {
+  flex: 1;
+  min-width: 190px;
+  background: #14141f;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.subsector-groups-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.subsector-group-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.subsector-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subsector-slider-row {
+  margin-bottom: 8px;
+}
+
+.subsector-slider-row:last-child {
+  margin-bottom: 0;
+}
+
+.subsector-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #e4e4e7;
+  margin-bottom: 3px;
+}
+
+.subsector-slider-header .pct-val {
+  font-family: monospace;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.subsector-range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subsector-range-row input[type="range"] {
+  flex: 1;
+  accent-color: #38bdf8;
+}
+
+/* Radar / Bar Toggle Buttons */
+.chart-toggle-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.chart-toggle-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chart-toggle-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+/* Validation Table Compact Wide Support & OWID Matrix */
+.results-table-wrap {
+  overflow-x: auto;
+}
+
+.results-table.compact-wide th,
+.results-table.compact-wide td {
+  padding: 8px 9px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.owid-cm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.owid-cm-table th,
+.owid-cm-table td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 7px 9px;
+  text-align: center;
+}
+
+.owid-cm-table th {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e4e4e7;
+  font-size: 11px;
+}

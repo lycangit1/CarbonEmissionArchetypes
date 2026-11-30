@@ -1,21 +1,64 @@
 {
     "status": "success",
-    "tree_train_accuracy": 1.0,
+    "protocol_sha256": "527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778",
+    "feature_count": 18,
+    "selected_surrogate_max_depth": 3,
+    "depth_selection_rule": "Simplest depth in [2, 3, 4] within 1 SE of highest 5-fold CV accuracy",
+    "depth_selection_cv_results": [
+        {
+            "max_depth": 2,
+            "cv_accuracy_mean": 0.7648947951,
+            "cv_accuracy_std": 0.041535769,
+            "cv_accuracy_se": 0.0185753606,
+            "train_accuracy": 0.8215962441,
+            "pruned_splits_on_full": 1
+        },
+        {
+            "max_depth": 3,
+            "cv_accuracy_mean": 0.8167220377,
+            "cv_accuracy_std": 0.0411209261,
+            "cv_accuracy_se": 0.0183898372,
+            "train_accuracy": 0.8873239437,
+            "pruned_splits_on_full": 2
+        },
+        {
+            "max_depth": 4,
+            "cv_accuracy_mean": 0.8166112957,
+            "cv_accuracy_std": 0.0537918795,
+            "cv_accuracy_se": 0.0240564598,
+            "train_accuracy": 0.9342723005,
+            "pruned_splits_on_full": 4
+        }
+    ],
+    "min_leaf_samples_enforced": 3,
+    "pruned_small_leaf_splits_count": 2,
+    "tree_train_accuracy": 0.8873239437,
     "tree_cv_accuracy_5fold": {
-        "mean": 0.9609756098,
-        "std": 0.0330845365
+        "mean": 0.8167220377,
+        "std": 0.0411209261,
+        "se": 0.0183898372
     },
-    "tree_heldout_fidelity": 0.9609756098,
+    "tree_heldout_fidelity": 0.8167220377,
     "temporal_stability_2019_2023": {
-        "window": "2019-2023 vs 2023",
-        "switched_count": 3,
-        "stability_percentage": 98.5294117647
+        "ari": 0.9867007829,
+        "stability_percentage": 99.5305164319,
+        "changed_count": 1,
+        "changed_countries": [
+            {
+                "Country_code_A3": "CYP",
+                "Name": "Cyprus",
+                "cluster_2023": 0,
+                "cluster_2019_2023": 1
+            }
+        ]
     },
-    "leaf_rules_count": 6,
+    "leaf_rules_count": 5,
     "leaf_rules_verification": {
-        "total_evaluated_countries": 204,
+        "total_evaluated_countries": 213,
         "min_rules_matched_per_country": 1,
         "max_rules_matched_per_country": 1,
+        "min_leaf_sample_count": 3,
+        "all_leaves_meet_min_size": true,
         "zero_unmatched_gaps": true,
         "strictly_single_leaf_match": true,
         "rule_prediction_fidelity_to_tree": 1.0,
@@ -24,339 +67,998 @@
     "xai_rules": [
         {
             "leaf_id": 0,
-            "node_id": 2,
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
-            "sample_count": 81,
-            "purity_percentage": 100.0,
+            "node_id": 3,
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "sample_count": 25,
+            "purity_percentage": 56.0,
             "conditions": [
-                "Agriculture <= 12.62%",
-                "Transport <= 52.92%"
+                "Other energy industries <= 0.82%",
+                "Rice <= 0.02%",
+                "Aviation (domestic) <= 0.09%"
             ],
             "raw_conditions": [
                 {
-                    "feature": "Agriculture",
+                    "feature": "Other energy industries",
                     "op": "<=",
-                    "threshold": 0.1261576712
+                    "threshold": 0.0081982827
                 },
                 {
-                    "feature": "Transport",
+                    "feature": "Rice",
                     "op": "<=",
-                    "threshold": 0.5292499661
+                    "threshold": 0.0001700058
+                },
+                {
+                    "feature": "Aviation (domestic)",
+                    "op": "<=",
+                    "threshold": 0.0008581509
                 }
             ],
-            "rule_text": "IF Agriculture <= 12.62% AND Transport <= 52.92% THEN Classify as 'Energy & Industry-Oriented Systems' (Cluster 0, purity=100.0%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) <= 0.09% THEN Classify as 'Chemicals & Other energy industries-Intensive' (Cluster 1, n=25, purity=56.0%)"
         },
         {
             "leaf_id": 1,
             "node_id": 4,
-            "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "sample_count": 2,
-            "purity_percentage": 100.0,
+            "cluster_id": 0,
+            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "sample_count": 44,
+            "purity_percentage": 88.6363636364,
             "conditions": [
-                "Agriculture <= 12.62%",
-                "Transport > 52.92%",
-                "Transport <= 58.69%"
+                "Other energy industries <= 0.82%",
+                "Rice <= 0.02%",
+                "Aviation (domestic) > 0.09%"
             ],
             "raw_conditions": [
                 {
-                    "feature": "Agriculture",
+                    "feature": "Other energy industries",
                     "op": "<=",
-                    "threshold": 0.1261576712
+                    "threshold": 0.0081982827
                 },
                 {
-                    "feature": "Transport",
+                    "feature": "Rice",
+                    "op": "<=",
+                    "threshold": 0.0001700058
+                },
+                {
+                    "feature": "Aviation (domestic)",
                     "op": ">",
-                    "threshold": 0.5292499661
-                },
-                {
-                    "feature": "Transport",
-                    "op": "<=",
-                    "threshold": 0.5868717134
+                    "threshold": 0.0008581509
                 }
             ],
-            "rule_text": "IF Agriculture <= 12.62% AND Transport > 52.92% AND Transport <= 58.69% THEN Classify as 'Agriculture-Dominant Economies' (Cluster 1, purity=100.0%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) > 0.09% THEN Classify as 'Aviation (domestic) & Other transport-Intensive' (Cluster 0, n=44, purity=88.6%)"
         },
         {
             "leaf_id": 2,
-            "node_id": 5,
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
-            "sample_count": 1,
-            "purity_percentage": 100.0,
+            "node_id": 6,
+            "cluster_id": 2,
+            "archetype_name": "Rice & Coal mining-Intensive",
+            "sample_count": 59,
+            "purity_percentage": 94.9152542373,
             "conditions": [
-                "Agriculture <= 12.62%",
-                "Transport > 52.92%",
-                "Transport > 58.69%"
+                "Other energy industries <= 0.82%",
+                "Rice > 0.02%",
+                "Aviation (domestic) <= 1.42%"
             ],
             "raw_conditions": [
                 {
-                    "feature": "Agriculture",
+                    "feature": "Other energy industries",
                     "op": "<=",
-                    "threshold": 0.1261576712
+                    "threshold": 0.0081982827
                 },
                 {
-                    "feature": "Transport",
+                    "feature": "Rice",
                     "op": ">",
-                    "threshold": 0.5292499661
+                    "threshold": 0.0001700058
                 },
                 {
-                    "feature": "Transport",
-                    "op": ">",
-                    "threshold": 0.5868717134
+                    "feature": "Aviation (domestic)",
+                    "op": "<=",
+                    "threshold": 0.0142035233
                 }
             ],
-            "rule_text": "IF Agriculture <= 12.62% AND Transport > 52.92% AND Transport > 58.69% THEN Classify as 'Energy & Industry-Oriented Systems' (Cluster 0, purity=100.0%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) <= 1.42% THEN Classify as 'Rice & Coal mining-Intensive' (Cluster 2, n=59, purity=94.9%)"
         },
         {
             "leaf_id": 3,
-            "node_id": 8,
+            "node_id": 7,
             "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
-            "sample_count": 2,
-            "purity_percentage": 100.0,
+            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "sample_count": 3,
+            "purity_percentage": 66.6666666667,
             "conditions": [
-                "Agriculture > 12.62%",
-                "Agriculture <= 13.63%",
-                "Buildings <= 8.50%"
+                "Other energy industries <= 0.82%",
+                "Rice > 0.02%",
+                "Aviation (domestic) > 1.42%"
             ],
             "raw_conditions": [
                 {
-                    "feature": "Agriculture",
+                    "feature": "Other energy industries",
+                    "op": "<=",
+                    "threshold": 0.0081982827
+                },
+                {
+                    "feature": "Rice",
                     "op": ">",
-                    "threshold": 0.1261576712
+                    "threshold": 0.0001700058
                 },
                 {
-                    "feature": "Agriculture",
-                    "op": "<=",
-                    "threshold": 0.1363438666
-                },
-                {
-                    "feature": "Buildings",
-                    "op": "<=",
-                    "threshold": 0.0849531423
+                    "feature": "Aviation (domestic)",
+                    "op": ">",
+                    "threshold": 0.0142035233
                 }
             ],
-            "rule_text": "IF Agriculture > 12.62% AND Agriculture <= 13.63% AND Buildings <= 8.50% THEN Classify as 'Energy & Industry-Oriented Systems' (Cluster 0, purity=100.0%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) > 1.42% THEN Classify as 'Aviation (domestic) & Other transport-Intensive' (Cluster 0, n=3, purity=66.7%)"
         },
         {
             "leaf_id": 4,
-            "node_id": 9,
+            "node_id": 8,
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "sample_count": 5,
-            "purity_percentage": 100.0,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "sample_count": 82,
+            "purity_percentage": 95.1219512195,
             "conditions": [
-                "Agriculture > 12.62%",
-                "Agriculture <= 13.63%",
-                "Buildings > 8.50%"
+                "Other energy industries > 0.82%"
             ],
             "raw_conditions": [
                 {
-                    "feature": "Agriculture",
+                    "feature": "Other energy industries",
                     "op": ">",
-                    "threshold": 0.1261576712
-                },
-                {
-                    "feature": "Agriculture",
-                    "op": "<=",
-                    "threshold": 0.1363438666
-                },
-                {
-                    "feature": "Buildings",
-                    "op": ">",
-                    "threshold": 0.0849531423
+                    "threshold": 0.0081982827
                 }
             ],
-            "rule_text": "IF Agriculture > 12.62% AND Agriculture <= 13.63% AND Buildings > 8.50% THEN Classify as 'Agriculture-Dominant Economies' (Cluster 1, purity=100.0%)"
-        },
-        {
-            "leaf_id": 5,
-            "node_id": 10,
-            "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "sample_count": 113,
-            "purity_percentage": 100.0,
-            "conditions": [
-                "Agriculture > 12.62%",
-                "Agriculture > 13.63%"
-            ],
-            "raw_conditions": [
-                {
-                    "feature": "Agriculture",
-                    "op": ">",
-                    "threshold": 0.1261576712
-                },
-                {
-                    "feature": "Agriculture",
-                    "op": ">",
-                    "threshold": 0.1363438666
-                }
-            ],
-            "rule_text": "IF Agriculture > 12.62% AND Agriculture > 13.63% THEN Classify as 'Agriculture-Dominant Economies' (Cluster 1, purity=100.0%)"
+            "rule_text": "IF Other energy industries > 0.82% THEN Classify as 'Chemicals & Other energy industries-Intensive' (Cluster 1, n=82, purity=95.1%)"
         }
     ],
+    "archetype_catalog_diagnostics": {
+        "0": {
+            "cluster_id": 0,
+            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "country_count": 43,
+            "top_elevated_subsectors": [
+                "Aviation (domestic)",
+                "Other transport"
+            ],
+            "largest_absolute_share_sector": "Power & heat",
+            "largest_absolute_share_pct": 27.7059171,
+            "plain_language_diagnostic": "Countries in Cluster 0 ('Aviation (domestic) & Other transport-Intensive', n=43) show their strongest relative elevation above the 213-country mean in Aviation (domestic) (1.75% share, 3.00x global mean), Other transport (2.66% share, 2.48x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (27.71% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
+            "linked_catalog_entries": [
+                {
+                    "triggered_by_subsector": "Aviation (domestic)",
+                    "subsector_centroid_share_pct": 1.74741532,
+                    "subsector_elevation_vs_global": 3.0040861478,
+                    "catalog_key": "Transport-Heavy",
+                    "catalog_profile_name": "Transport & Logistics Focus",
+                    "simple_summary": "Most carbon emissions come from cars, trucks, cargo ships, and commercial airplanes.",
+                    "primary_challenge": "Most emissions come from gasoline and diesel used in cars, trucks, shipping, and aviation. The main challenge is building infrastructure for electric vehicles, expanding public transit, and adopting sustainable fuels for heavy freight.",
+                    "pathways": [
+                        {
+                            "title": "Electrify City Buses and Delivery Vans",
+                            "description": "Transition public bus networks, municipal service fleets, and last-mile commercial delivery vans to pure battery-electric power, supported by high-speed depot charging hubs powered by renewable energy."
+                        },
+                        {
+                            "title": "Plug Ships into Port Clean Electricity",
+                            "description": "Equip major seaport docks with high-voltage shore power connections ('cold ironing') so maritime container vessels can turn off diesel auxiliary engines while loading, alongside green fuel bunkering."
+                        },
+                        {
+                            "title": "Blend Sustainable Aviation Fuels",
+                            "description": "Implement escalating blending mandates requiring airlines at commercial airport hubs to mix drop-in sustainable aviation fuels (SAF) derived from waste oils and hydrogen into conventional jet fuel."
+                        }
+                    ]
+                },
+                {
+                    "triggered_by_subsector": "Power & heat",
+                    "subsector_centroid_share_pct": 27.7059171,
+                    "subsector_elevation_vs_global": 1.5175190491,
+                    "catalog_key": "Energy-Heavy",
+                    "catalog_profile_name": "Power Generation & Grid Focus",
+                    "simple_summary": "Most carbon emissions come from burning coal, oil, and gas to generate electricity.",
+                    "primary_challenge": "Most emissions come from burning fossil fuels (coal, oil, gas) for electricity and heating. The main challenge is transitioning the national power grid to renewable sources like solar and wind while building large-scale battery storage for stability.",
+                    "pathways": [
+                        {
+                            "title": "Retire Coal & Expand Battery Storage",
+                            "description": "Gradually decommission legacy coal-fired power stations while rolling out grid-scale battery storage facilities. This ensures uninterrupted electricity supply and grid stability as intermittent solar and wind capacity expands."
+                        },
+                        {
+                            "title": "Build High-Voltage Power Lines",
+                            "description": "Construct long-distance high-voltage transmission lines connecting distant renewable wind and solar corridors directly to high-demand industrial centers and metropolitan cities."
+                        },
+                        {
+                            "title": "Smart Grid & Demand Shifting",
+                            "description": "Implement automated smart grid systems and flexible pricing tariffs for energy-intensive manufacturing plants, incentivizing them to schedule heavy operations when clean solar and wind power are peak and cheapest."
+                        }
+                    ]
+                }
+            ]
+        },
+        "1": {
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "country_count": 97,
+            "top_elevated_subsectors": [
+                "Chemicals",
+                "Other energy industries"
+            ],
+            "largest_absolute_share_sector": "Power & heat",
+            "largest_absolute_share_pct": 21.23304159,
+            "plain_language_diagnostic": "Countries in Cluster 1 ('Chemicals & Other energy industries-Intensive', n=97) show their strongest relative elevation above the 213-country mean in Chemicals (2.39% share, 2.18x global mean), Other energy industries (4.10% share, 2.12x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (21.23% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
+            "linked_catalog_entries": [
+                {
+                    "triggered_by_subsector": "Chemicals",
+                    "subsector_centroid_share_pct": 2.38924905,
+                    "subsector_elevation_vs_global": 2.1803284542,
+                    "catalog_key": "Industry-Heavy",
+                    "catalog_profile_name": "Manufacturing & Industrial Focus",
+                    "simple_summary": "Most carbon emissions come from factories producing steel, cement, and chemical goods.",
+                    "primary_challenge": "Most emissions come from heavy manufacturing, such as producing steel, cement, and chemicals. The main challenge is upgrading factory machinery and finding clean energy alternatives to the intense heat required for industrial production.",
+                    "pathways": [
+                        {
+                            "title": "Switch Steelmaking to Clean Hydrogen",
+                            "description": "Replace coal-based blast furnaces with direct reduced iron (DRI) units powered by green hydrogen produced from clean water electrolysis, cutting up to 95% of primary steelmaking emissions."
+                        },
+                        {
+                            "title": "Capture Carbon from Cement Kilns",
+                            "description": "Retrofit advanced carbon capture systems directly onto cement and lime calcination facilities to capture unavoidable process CO2 at the source and store it permanently in deep geological rock formations."
+                        },
+                        {
+                            "title": "Recycle Factory Heat & Materials",
+                            "description": "Interlink industrial facilities with high-temperature steam recovery loops to reuse waste thermal energy, and substitute virgin clinker with recycled slag to reduce energy-intensive processing."
+                        }
+                    ]
+                },
+                {
+                    "triggered_by_subsector": "Other energy industries",
+                    "subsector_centroid_share_pct": 4.10176051,
+                    "subsector_elevation_vs_global": 2.1204727226,
+                    "catalog_key": "Energy-Heavy",
+                    "catalog_profile_name": "Power Generation & Grid Focus",
+                    "simple_summary": "Most carbon emissions come from burning coal, oil, and gas to generate electricity.",
+                    "primary_challenge": "Most emissions come from burning fossil fuels (coal, oil, gas) for electricity and heating. The main challenge is transitioning the national power grid to renewable sources like solar and wind while building large-scale battery storage for stability.",
+                    "pathways": [
+                        {
+                            "title": "Retire Coal & Expand Battery Storage",
+                            "description": "Gradually decommission legacy coal-fired power stations while rolling out grid-scale battery storage facilities. This ensures uninterrupted electricity supply and grid stability as intermittent solar and wind capacity expands."
+                        },
+                        {
+                            "title": "Build High-Voltage Power Lines",
+                            "description": "Construct long-distance high-voltage transmission lines connecting distant renewable wind and solar corridors directly to high-demand industrial centers and metropolitan cities."
+                        },
+                        {
+                            "title": "Smart Grid & Demand Shifting",
+                            "description": "Implement automated smart grid systems and flexible pricing tariffs for energy-intensive manufacturing plants, incentivizing them to schedule heavy operations when clean solar and wind power are peak and cheapest."
+                        }
+                    ]
+                }
+            ]
+        },
+        "2": {
+            "cluster_id": 2,
+            "archetype_name": "Rice & Coal mining-Intensive",
+            "country_count": 73,
+            "top_elevated_subsectors": [
+                "Rice",
+                "Coal mining"
+            ],
+            "largest_absolute_share_sector": "Livestock",
+            "largest_absolute_share_pct": 24.04426461,
+            "plain_language_diagnostic": "Countries in Cluster 2 ('Rice & Coal mining-Intensive', n=73) show their strongest relative elevation above the 213-country mean in Rice (3.93% share, 2.41x global mean), Coal mining (6.83% share, 2.03x global mean). In absolute tonnage share terms, their largest single emission source averages Livestock (24.04% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
+            "linked_catalog_entries": [
+                {
+                    "triggered_by_subsector": "Rice",
+                    "subsector_centroid_share_pct": 3.93291482,
+                    "subsector_elevation_vs_global": 2.4067751568,
+                    "catalog_key": "Agriculture-Heavy",
+                    "catalog_profile_name": "Farming & Livestock Focus",
+                    "simple_summary": "Most carbon emissions come from farming, raising livestock, and fertilizer use.",
+                    "primary_challenge": "Most emissions come from livestock digestion (methane), chemical fertilizers, and land clearing. The main challenge is adopting sustainable farming practices and precision soil management without compromising national food security.",
+                    "pathways": [
+                        {
+                            "title": "Feed Natural Additives to Cattle",
+                            "description": "Distribute natural seaweed extracts and specialized dietary supplements across commercial cattle and dairy herds to suppress digestive methane formation without reducing animal growth or milk yield."
+                        },
+                        {
+                            "title": "Precision Fertilizer with GPS",
+                            "description": "Deploy tractor-mounted optical sensors and satellite soil mapping to apply nitrogen fertilizer only where and when crops need it, preventing excess run-off and eliminating harmful nitrous oxide emissions."
+                        },
+                        {
+                            "title": "Restore Healthy Soils & Plant Trees",
+                            "description": "Introduce silvopasture practices by planting shade trees across grazing pastures, and incorporate biochar into agricultural acreage to naturally sequester atmospheric carbon into durable topsoil."
+                        }
+                    ]
+                },
+                {
+                    "triggered_by_subsector": "Coal mining",
+                    "subsector_centroid_share_pct": 6.8313579,
+                    "subsector_elevation_vs_global": 2.0269407299,
+                    "catalog_key": "Energy-Heavy",
+                    "catalog_profile_name": "Power Generation & Grid Focus",
+                    "simple_summary": "Most carbon emissions come from burning coal, oil, and gas to generate electricity.",
+                    "primary_challenge": "Most emissions come from burning fossil fuels (coal, oil, gas) for electricity and heating. The main challenge is transitioning the national power grid to renewable sources like solar and wind while building large-scale battery storage for stability.",
+                    "pathways": [
+                        {
+                            "title": "Retire Coal & Expand Battery Storage",
+                            "description": "Gradually decommission legacy coal-fired power stations while rolling out grid-scale battery storage facilities. This ensures uninterrupted electricity supply and grid stability as intermittent solar and wind capacity expands."
+                        },
+                        {
+                            "title": "Build High-Voltage Power Lines",
+                            "description": "Construct long-distance high-voltage transmission lines connecting distant renewable wind and solar corridors directly to high-demand industrial centers and metropolitan cities."
+                        },
+                        {
+                            "title": "Smart Grid & Demand Shifting",
+                            "description": "Implement automated smart grid systems and flexible pricing tariffs for energy-intensive manufacturing plants, incentivizing them to schedule heavy operations when clean solar and wind power are peak and cheapest."
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "policy_framing_disclaimer": "All surrogate rules, elevated sub-sector diagnostics, catalog links, and equivalence metrics are strictly descriptive mathematical associations on compositional shares, not causal policy advice.",
     "feature_importance_summary": {
-        "surrogate_decision_tree_max_depth_3": {
+        "feature_count": 18,
+        "feature_columns": [
+            "Aviation (domestic)",
+            "Buildings & other",
+            "Chemicals",
+            "Coal mining",
+            "Industry fuel use",
+            "Livestock",
+            "Minerals",
+            "Oil & gas fugitive",
+            "Other agriculture",
+            "Other energy industries",
+            "Other industrial processes/products",
+            "Other transport",
+            "Power & heat",
+            "Rice",
+            "Road transport",
+            "Soils",
+            "Waste",
+            "Other"
+        ],
+        "surrogate_decision_tree": {
+            "max_depth": 3,
+            "min_leaf_samples": 3,
             "global_feature_importance": {
-                "Energy": {
+                "Aviation (domestic)": {
+                    "mean_importance": 0.1536776213,
+                    "std_importance": 0.0186589779
+                },
+                "Buildings & other": {
                     "mean_importance": 0.0,
                     "std_importance": 0.0
                 },
-                "Industry": {
+                "Chemicals": {
                     "mean_importance": 0.0,
                     "std_importance": 0.0
                 },
-                "Transport": {
-                    "mean_importance": 0.0137254902,
-                    "std_importance": 0.0036682916
+                "Coal mining": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
                 },
-                "Agriculture": {
-                    "mean_importance": 0.4826797386,
-                    "std_importance": 0.0270196426
+                "Industry fuel use": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
                 },
-                "Buildings": {
-                    "mean_importance": 0.0183006536,
-                    "std_importance": 0.0064454519
+                "Livestock": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Minerals": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Oil & gas fugitive": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Other agriculture": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Other energy industries": {
+                    "mean_importance": 0.3228482003,
+                    "std_importance": 0.0266597043
+                },
+                "Other industrial processes/products": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Other transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Power & heat": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Rice": {
+                    "mean_importance": 0.1676056338,
+                    "std_importance": 0.0211058843
+                },
+                "Road transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Soils": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Waste": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Other": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
                 }
             },
             "per_archetype_feature_importance": {
                 "0": {
                     "cluster_id": 0,
-                    "archetype_name": "Energy & Industry-Oriented Systems",
-                    "sector_importances": {
-                        "Energy": {
+                    "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
+                            "mean_importance": 0.1004694836,
+                            "std_importance": 0.0180857843
+                        },
+                        "Buildings & other": {
                             "mean_importance": 0.0,
                             "std_importance": 0.0
                         },
-                        "Industry": {
+                        "Chemicals": {
+                            "mean_importance": 0.0560250391,
+                            "std_importance": 0.0136033263
+                        },
+                        "Coal mining": {
                             "mean_importance": 0.0,
                             "std_importance": 0.0
                         },
-                        "Transport": {
-                            "mean_importance": 0.0137254902,
-                            "std_importance": 0.0036682916
+                        "Industry fuel use": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Agriculture": {
-                            "mean_importance": 0.4826797386,
-                            "std_importance": 0.0270196426
+                        "Livestock": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Buildings": {
-                            "mean_importance": 0.0183006536,
-                            "std_importance": 0.0064454519
+                        "Minerals": {
+                            "mean_importance": 0.1455399061,
+                            "std_importance": 0.0136069265
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.0496087637,
+                            "std_importance": 0.0135356454
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Soils": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         }
                     }
                 },
                 "1": {
                     "cluster_id": 1,
-                    "archetype_name": "Agriculture-Dominant Economies",
-                    "sector_importances": {
-                        "Energy": {
+                    "archetype_name": "Chemicals & Other energy industries-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
                             "mean_importance": 0.0,
                             "std_importance": 0.0
                         },
-                        "Industry": {
+                        "Buildings & other": {
                             "mean_importance": 0.0,
                             "std_importance": 0.0
                         },
-                        "Transport": {
-                            "mean_importance": 0.0137254902,
-                            "std_importance": 0.0036682916
+                        "Chemicals": {
+                            "mean_importance": 0.127543036,
+                            "std_importance": 0.01519287
                         },
-                        "Agriculture": {
-                            "mean_importance": 0.4826797386,
-                            "std_importance": 0.0270196426
+                        "Coal mining": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Buildings": {
-                            "mean_importance": 0.0183006536,
-                            "std_importance": 0.0064454519
+                        "Industry fuel use": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Livestock": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Minerals": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.0253521127,
+                            "std_importance": 0.0073335678
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.1716744914,
+                            "std_importance": 0.0159294206
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Soils": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other": {
+                            "mean_importance": 0.0902973396,
+                            "std_importance": 0.0201635161
+                        }
+                    }
+                },
+                "2": {
+                    "cluster_id": 2,
+                    "archetype_name": "Rice & Coal mining-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Buildings & other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Chemicals": {
+                            "mean_importance": 0.0262910798,
+                            "std_importance": 0.0106093592
+                        },
+                        "Coal mining": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Industry fuel use": {
+                            "mean_importance": 0.0713615023,
+                            "std_importance": 0.0136823117
+                        },
+                        "Livestock": {
+                            "mean_importance": 0.1247261346,
+                            "std_importance": 0.0199436905
+                        },
+                        "Minerals": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.0399061033,
+                            "std_importance": 0.0110270354
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0816901408,
+                            "std_importance": 0.0161090569
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Soils": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         }
                     }
                 }
             },
-            "zero_importance_sectors": [
-                "Energy",
-                "Industry"
+            "zero_importance_subsectors": [
+                "Buildings & other",
+                "Chemicals",
+                "Coal mining",
+                "Industry fuel use",
+                "Livestock",
+                "Minerals",
+                "Oil & gas fugitive",
+                "Other agriculture",
+                "Other industrial processes/products",
+                "Other transport",
+                "Power & heat",
+                "Road transport",
+                "Soils",
+                "Waste",
+                "Other"
             ],
-            "zero_importance_note": "Sectors with zero permutation importance (['Energy', 'Industry']) were not selected for orthogonal splits under the max_depth=3 tree capacity constraint. Their non-linear structural variance is captured by the unconstrained Random Forest ensemble comparison."
+            "zero_importance_note": "15 of 18 kept sub-sectors received zero permutation importance in the pruned max_depth=3 surrogate tree because a compact orthogonal tree separates the 3 archetypes using top discriminating splits only. The Random Forest surrogate comparison captures importance across the broader sub-sector feature set."
         },
         "random_forest_surrogate_comparison": {
             "model": "RandomForestClassifier(n_estimators=100, max_depth=5)",
             "rf_train_accuracy": 1.0,
-            "rf_cv_accuracy_5fold": 0.9804878049,
+            "rf_cv_accuracy_5fold": 0.8875968992,
             "global_feature_importance": {
-                "Energy": {
-                    "mean_importance": 0.014379085,
-                    "std_importance": 0.0055072874
+                "Aviation (domestic)": {
+                    "mean_importance": 0.0169014085,
+                    "std_importance": 0.0076282051
                 },
-                "Industry": {
-                    "mean_importance": 0.0032679739,
-                    "std_importance": 0.0023108065
+                "Buildings & other": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
                 },
-                "Transport": {
-                    "mean_importance": 0.0088235294,
-                    "std_importance": 0.0019607843
+                "Chemicals": {
+                    "mean_importance": 0.023943662,
+                    "std_importance": 0.0090184848
                 },
-                "Agriculture": {
-                    "mean_importance": 0.4710784314,
-                    "std_importance": 0.0268893885
+                "Coal mining": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
                 },
-                "Buildings": {
-                    "mean_importance": 0.0045751634,
-                    "std_importance": 0.0033326925
+                "Industry fuel use": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Livestock": {
+                    "mean_importance": 0.0006259781,
+                    "std_importance": 0.0015959372
+                },
+                "Minerals": {
+                    "mean_importance": 0.0075117371,
+                    "std_importance": 0.002868592
+                },
+                "Oil & gas fugitive": {
+                    "mean_importance": 0.0158059468,
+                    "std_importance": 0.0059980494
+                },
+                "Other agriculture": {
+                    "mean_importance": 0.0015649452,
+                    "std_importance": 0.0022131668
+                },
+                "Other energy industries": {
+                    "mean_importance": 0.0388106416,
+                    "std_importance": 0.0099173581
+                },
+                "Other industrial processes/products": {
+                    "mean_importance": 0.003599374,
+                    "std_importance": 0.0019856929
+                },
+                "Other transport": {
+                    "mean_importance": 0.0,
+                    "std_importance": 0.0
+                },
+                "Power & heat": {
+                    "mean_importance": 0.0004694836,
+                    "std_importance": 0.0014084507
+                },
+                "Rice": {
+                    "mean_importance": 0.0327073552,
+                    "std_importance": 0.0080848772
+                },
+                "Road transport": {
+                    "mean_importance": 0.0015649452,
+                    "std_importance": 0.0022131668
+                },
+                "Soils": {
+                    "mean_importance": 0.0045383412,
+                    "std_importance": 0.0035306774
+                },
+                "Waste": {
+                    "mean_importance": 0.0045383412,
+                    "std_importance": 0.0008427488
+                },
+                "Other": {
+                    "mean_importance": 0.0026604069,
+                    "std_importance": 0.0026233262
                 }
             },
             "per_archetype_feature_importance": {
                 "0": {
                     "cluster_id": 0,
-                    "archetype_name": "Energy & Industry-Oriented Systems",
-                    "sector_importances": {
-                        "Energy": {
-                            "mean_importance": 0.014379085,
-                            "std_importance": 0.0055072874
+                    "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
+                            "mean_importance": 0.0226917058,
+                            "std_importance": 0.0064239048
                         },
-                        "Industry": {
-                            "mean_importance": 0.0032679739,
-                            "std_importance": 0.0023108065
+                        "Buildings & other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Transport": {
-                            "mean_importance": 0.0088235294,
-                            "std_importance": 0.0019607843
+                        "Chemicals": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Agriculture": {
-                            "mean_importance": 0.4709150327,
-                            "std_importance": 0.0267575026
+                        "Coal mining": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Buildings": {
-                            "mean_importance": 0.0045751634,
-                            "std_importance": 0.0033326925
+                        "Industry fuel use": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Livestock": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Minerals": {
+                            "mean_importance": 0.023943662,
+                            "std_importance": 0.0061032864
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.013771518,
+                            "std_importance": 0.0059302959
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0059467919,
+                            "std_importance": 0.0038205182
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.0004694836,
+                            "std_importance": 0.0014084507
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0029733959,
+                            "std_importance": 0.0033160595
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.0015649452,
+                            "std_importance": 0.0022131668
+                        },
+                        "Soils": {
+                            "mean_importance": 0.0025039124,
+                            "std_importance": 0.0023421955
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         }
                     }
                 },
                 "1": {
                     "cluster_id": 1,
-                    "archetype_name": "Agriculture-Dominant Economies",
-                    "sector_importances": {
-                        "Energy": {
-                            "mean_importance": 0.014379085,
-                            "std_importance": 0.0055072874
+                    "archetype_name": "Chemicals & Other energy industries-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
+                            "mean_importance": 0.0042253521,
+                            "std_importance": 0.0025282464
                         },
-                        "Industry": {
-                            "mean_importance": 0.0032679739,
-                            "std_importance": 0.0023108065
+                        "Buildings & other": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
                         },
-                        "Transport": {
-                            "mean_importance": 0.0088235294,
-                            "std_importance": 0.0019607843
+                        "Chemicals": {
+                            "mean_importance": 0.0264475743,
+                            "std_importance": 0.0095820153
                         },
-                        "Agriculture": {
-                            "mean_importance": 0.4710784314,
-                            "std_importance": 0.0268893885
+                        "Coal mining": {
+                            "mean_importance": 0.0012519562,
+                            "std_importance": 0.0020761345
                         },
-                        "Buildings": {
-                            "mean_importance": 0.0045751634,
-                            "std_importance": 0.0033326925
+                        "Industry fuel use": {
+                            "mean_importance": 0.0042253521,
+                            "std_importance": 0.0014084507
+                        },
+                        "Livestock": {
+                            "mean_importance": 0.0051643192,
+                            "std_importance": 0.0022186928
+                        },
+                        "Minerals": {
+                            "mean_importance": 0.0006259781,
+                            "std_importance": 0.0015959372
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.020970266,
+                            "std_importance": 0.0074462455
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0025039124,
+                            "std_importance": 0.0023421955
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.0467918623,
+                            "std_importance": 0.011207674
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0020344288,
+                            "std_importance": 0.0023264583
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0093896714,
+                            "std_importance": 0.0036366041
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Soils": {
+                            "mean_importance": 0.0031298905,
+                            "std_importance": 0.0030506399
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0,
+                            "std_importance": 0.0
+                        },
+                        "Other": {
+                            "mean_importance": 0.0029733959,
+                            "std_importance": 0.0022624151
+                        }
+                    }
+                },
+                "2": {
+                    "cluster_id": 2,
+                    "archetype_name": "Rice & Coal mining-Intensive",
+                    "subsector_importances": {
+                        "Aviation (domestic)": {
+                            "mean_importance": 0.0079812207,
+                            "std_importance": 0.0030061616
+                        },
+                        "Buildings & other": {
+                            "mean_importance": 0.0082942097,
+                            "std_importance": 0.0019856929
+                        },
+                        "Chemicals": {
+                            "mean_importance": 0.0236306729,
+                            "std_importance": 0.0097341606
+                        },
+                        "Coal mining": {
+                            "mean_importance": 0.0133020344,
+                            "std_importance": 0.0047078588
+                        },
+                        "Industry fuel use": {
+                            "mean_importance": 0.0093896714,
+                            "std_importance": 0.0032071833
+                        },
+                        "Livestock": {
+                            "mean_importance": 0.0122065728,
+                            "std_importance": 0.0060123232
+                        },
+                        "Minerals": {
+                            "mean_importance": 0.0067292645,
+                            "std_importance": 0.0039621249
+                        },
+                        "Oil & gas fugitive": {
+                            "mean_importance": 0.0067292645,
+                            "std_importance": 0.0028898569
+                        },
+                        "Other agriculture": {
+                            "mean_importance": 0.0007824726,
+                            "std_importance": 0.001749662
+                        },
+                        "Other energy industries": {
+                            "mean_importance": 0.023943662,
+                            "std_importance": 0.0070003973
+                        },
+                        "Other industrial processes/products": {
+                            "mean_importance": 0.0043818466,
+                            "std_importance": 0.0011710978
+                        },
+                        "Other transport": {
+                            "mean_importance": 0.0076682316,
+                            "std_importance": 0.0037329767
+                        },
+                        "Power & heat": {
+                            "mean_importance": 0.00657277,
+                            "std_importance": 0.0037558685
+                        },
+                        "Rice": {
+                            "mean_importance": 0.0525821596,
+                            "std_importance": 0.0092636298
+                        },
+                        "Road transport": {
+                            "mean_importance": 0.003599374,
+                            "std_importance": 0.0019856929
+                        },
+                        "Soils": {
+                            "mean_importance": 0.006885759,
+                            "std_importance": 0.003781861
+                        },
+                        "Waste": {
+                            "mean_importance": 0.0120500782,
+                            "std_importance": 0.0026233262
+                        },
+                        "Other": {
+                            "mean_importance": 0.0023474178,
+                            "std_importance": 0.0023474178
                         }
                     }
                 }
@@ -367,132 +1069,132 @@
         {
             "country_code": "USA",
             "country_name": "United States",
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 5713946.951780519,
-            "dominant_sector": "Energy",
-            "dominant_sector_share_pct": 38.62509469,
-            "dominant_sector_baseline_emissions_Gg": 2207017.4209433487,
-            "delta_e_target_Gg": 285697.347589026,
-            "sector_activity_cut_pct": 12.9449520823
+            "country_total_emissions_Gg": 5873830.672579098,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 25.50800353,
+            "dominant_subsector_baseline_emissions_Gg": 1498296.9352018796,
+            "delta_e_target_Gg": 293691.5336289549,
+            "subsector_activity_cut_pct": 19.6016908751
+        },
+        {
+            "country_code": "SGP",
+            "country_name": "Singapore",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 72248.905376533,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 30.57050048,
+            "dominant_subsector_baseline_emissions_Gg": 22087.2937097531,
+            "delta_e_target_Gg": 3612.4452688267,
+            "subsector_activity_cut_pct": 16.3553096015
+        },
+        {
+            "country_code": "ARE",
+            "country_name": "United Arab Emirates",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 253685.7596171619,
+            "dominant_subsector": "Industry fuel use",
+            "dominant_subsector_share_pct": 27.93288224,
+            "dominant_subsector_baseline_emissions_Gg": 70863.870399765,
+            "delta_e_target_Gg": 12684.2879808581,
+            "subsector_activity_cut_pct": 17.8995134041
+        },
+        {
+            "country_code": "DEU",
+            "country_name": "Germany",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 684740.2485387756,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 28.06071924,
+            "dominant_subsector_baseline_emissions_Gg": 192144.9601395622,
+            "delta_e_target_Gg": 34237.0124269388,
+            "subsector_activity_cut_pct": 17.8183244578
         },
         {
             "country_code": "CHN",
             "country_name": "China",
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 15111589.766818846,
-            "dominant_sector": "Energy",
-            "dominant_sector_share_pct": 53.36320427,
-            "dominant_sector_baseline_emissions_Gg": 8064028.515323486,
-            "delta_e_target_Gg": 755579.4883409423,
-            "sector_activity_cut_pct": 9.3697521891
+            "country_total_emissions_Gg": 15353790.33997035,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 42.68968721,
+            "dominant_subsector_baseline_emissions_Gg": 6554485.070557187,
+            "delta_e_target_Gg": 767689.5169985176,
+            "subsector_activity_cut_pct": 11.7124306293
         },
         {
             "country_code": "IND",
             "country_name": "India",
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 4022713.416650028,
-            "dominant_sector": "Energy",
-            "dominant_sector_share_pct": 41.07981357,
-            "dominant_sector_baseline_emissions_Gg": 1652523.1720689733,
-            "delta_e_target_Gg": 201135.6708325014,
-            "sector_activity_cut_pct": 12.1714281671
-        },
-        {
-            "country_code": "DEU",
-            "country_name": "Germany",
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
-            "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 674295.3325286104,
-            "dominant_sector": "Energy",
-            "dominant_sector_share_pct": 33.82896127,
-            "dominant_sector_baseline_emissions_Gg": 228107.1068827228,
-            "delta_e_target_Gg": 33714.7666264305,
-            "sector_activity_cut_pct": 14.7802350778
+            "country_total_emissions_Gg": 4174251.0129439156,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 34.91705459,
+            "dominant_subsector_baseline_emissions_Gg": 1457525.5047412808,
+            "delta_e_target_Gg": 208712.5506471958,
+            "subsector_activity_cut_pct": 14.3196499799
         },
         {
             "country_code": "BRA",
             "country_name": "Brazil",
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 1182243.4980256087,
-            "dominant_sector": "Agriculture",
-            "dominant_sector_share_pct": 54.59168839,
-            "dominant_sector_baseline_emissions_Gg": 645406.6864786156,
-            "delta_e_target_Gg": 59112.1749012804,
-            "sector_activity_cut_pct": 9.1589033922
-        },
-        {
-            "country_code": "ARE",
-            "country_name": "United Arab Emirates",
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
-            "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 245958.5458724022,
-            "dominant_sector": "Industry",
-            "dominant_sector_share_pct": 46.02932072,
-            "dominant_sector_baseline_emissions_Gg": 113213.0479253604,
-            "delta_e_target_Gg": 12297.9272936201,
-            "sector_activity_cut_pct": 10.8626412935
-        },
-        {
-            "country_code": "CRI",
-            "country_name": "Costa Rica",
-            "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 14669.4901604929,
-            "dominant_sector": "Transport",
-            "dominant_sector_share_pct": 41.66528793,
-            "dominant_sector_baseline_emissions_Gg": 6112.0853126163,
-            "delta_e_target_Gg": 733.4745080246,
-            "sector_activity_cut_pct": 12.0003970905
-        },
-        {
-            "country_code": "NPL",
-            "country_name": "Nepal",
-            "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
-            "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 39323.7426615684,
-            "dominant_sector": "Agriculture",
-            "dominant_sector_share_pct": 50.63000813,
-            "dominant_sector_baseline_emissions_Gg": 19909.614106693,
-            "delta_e_target_Gg": 1966.1871330784,
-            "sector_activity_cut_pct": 9.8755662593
+            "country_total_emissions_Gg": 1292665.2030768576,
+            "dominant_subsector": "Livestock",
+            "dominant_subsector_share_pct": 35.37928847,
+            "dominant_subsector_baseline_emissions_Gg": 457335.751152,
+            "delta_e_target_Gg": 64633.2601538429,
+            "subsector_activity_cut_pct": 14.1325623442
         },
         {
             "country_code": "ISL",
             "country_name": "Iceland",
             "cluster_id": 1,
-            "archetype_name": "Agriculture-Dominant Economies",
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 4019.4132390781,
-            "dominant_sector": "Industry",
-            "dominant_sector_share_pct": 50.03799043,
-            "dominant_sector_baseline_emissions_Gg": 2011.2336119705,
-            "delta_e_target_Gg": 200.9706619539,
-            "sector_activity_cut_pct": 9.9924076824
+            "country_total_emissions_Gg": 4241.3063774653,
+            "dominant_subsector": "Other",
+            "dominant_subsector_share_pct": 42.06724432,
+            "dominant_subsector_baseline_emissions_Gg": 1784.2720868982,
+            "delta_e_target_Gg": 212.0653188733,
+            "subsector_activity_cut_pct": 11.8852567627
         },
         {
-            "country_code": "SGP",
-            "country_name": "Singapore",
-            "cluster_id": 0,
-            "archetype_name": "Energy & Industry-Oriented Systems",
+            "country_code": "AUS",
+            "country_name": "Australia",
+            "cluster_id": 1,
+            "archetype_name": "Chemicals & Other energy industries-Intensive",
             "benchmark_reduction_pct": 5.0,
-            "country_total_emissions_Gg": 68199.9744632082,
-            "dominant_sector": "Industry",
-            "dominant_sector_share_pct": 50.40672183,
-            "dominant_sector_baseline_emissions_Gg": 34377.3714125248,
-            "delta_e_target_Gg": 3409.9987231604,
-            "sector_activity_cut_pct": 9.9193119865
+            "country_total_emissions_Gg": 585966.0858329793,
+            "dominant_subsector": "Power & heat",
+            "dominant_subsector_share_pct": 27.40577856,
+            "dominant_subsector_baseline_emissions_Gg": 160588.5678962952,
+            "delta_e_target_Gg": 29298.304291649,
+            "subsector_activity_cut_pct": 18.2443275231
+        },
+        {
+            "country_code": "KEN",
+            "country_name": "Kenya",
+            "cluster_id": 2,
+            "archetype_name": "Rice & Coal mining-Intensive",
+            "benchmark_reduction_pct": 5.0,
+            "country_total_emissions_Gg": 99961.8965064115,
+            "dominant_subsector": "Livestock",
+            "dominant_subsector_share_pct": 47.05208362,
+            "dominant_subsector_baseline_emissions_Gg": 47035.0958336,
+            "delta_e_target_Gg": 4998.0948253206,
+            "subsector_activity_cut_pct": 10.6263094329
         }
     ]
 }

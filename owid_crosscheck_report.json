@@ -1,0 +1,839 @@
+{
+    "protocol_sha256": "527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778",
+    "epistemic_independence_note": "OWID sectoral GHG data is a second compilation derived from Climate Watch, not fully independent of EDGAR. Agreement demonstrates cross-compilation robustness across different sector taxonomies rather than independent primary-inventory validation.",
+    "source_dataset": {
+        "filename": "ghg-emissions-by-sector.csv",
+        "common_year": 2023,
+        "dropped_column": "Land-use change and forestry",
+        "dropped_column_reason": "Land-use change and forestry can take negative net sink values, incompatible with compositional shares.",
+        "owid_sector_columns": [
+            "Agriculture",
+            "Waste",
+            "Buildings",
+            "Industry",
+            "Manufacturing and construction",
+            "Transport",
+            "Electricity and heat",
+            "Fugitive emissions",
+            "Other fuel combustion",
+            "Aviation and shipping"
+        ],
+        "num_owid_sectors": 10,
+        "missing_cells_filled_zero": 51,
+        "structural_zeros_replaced": {
+            "Agriculture": 3,
+            "Waste": 6,
+            "Buildings": 9,
+            "Industry": 4,
+            "Manufacturing and construction": 14,
+            "Transport": 0,
+            "Electricity and heat": 6,
+            "Fugitive emissions": 50,
+            "Other fuel combustion": 42,
+            "Aviation and shipping": 6
+        },
+        "zero_replacement_epsilon": 1e-05
+    },
+    "entity_filtering": {
+        "total_rows_at_common_year": 205,
+        "excluded_aggregates_count": 12,
+        "excluded_aggregates": [
+            {
+                "Code": "OWID_AFR",
+                "Entity": "Africa",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_ASI",
+                "Entity": "Asia",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_EUR",
+                "Entity": "Europe",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_EU27",
+                "Entity": "European Union (27)",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_HIC",
+                "Entity": "High-income countries",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_LIC",
+                "Entity": "Low-income countries",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_LMC",
+                "Entity": "Lower-middle-income countries",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_NAM",
+                "Entity": "North America",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_OCE",
+                "Entity": "Oceania",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_SAM",
+                "Entity": "South America",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_UMC",
+                "Entity": "Upper-middle-income countries",
+                "Reason": "Non-country OWID regional/income aggregate"
+            },
+            {
+                "Code": "OWID_WRL",
+                "Entity": "World",
+                "Reason": "Non-country OWID regional/income aggregate"
+            }
+        ],
+        "excluded_entities_count": 5,
+        "excluded_entities": [
+            {
+                "Code": "AND",
+                "Entity": "Andorra",
+                "Reason": "Fewer than 4 non-zero OWID sectors (2/10 non-zero)"
+            },
+            {
+                "Code": "LIE",
+                "Entity": "Liechtenstein",
+                "Reason": "Fewer than 4 non-zero OWID sectors (1/10 non-zero)"
+            },
+            {
+                "Code": "MHL",
+                "Entity": "Marshall Islands",
+                "Reason": "Fewer than 4 non-zero OWID sectors (3/10 non-zero)"
+            },
+            {
+                "Code": "NIU",
+                "Entity": "Niue",
+                "Reason": "Zero total emissions across modeled OWID sectors"
+            },
+            {
+                "Code": "TUV",
+                "Entity": "Tuvalu",
+                "Reason": "Fewer than 4 non-zero OWID sectors (2/10 non-zero)"
+            }
+        ],
+        "owid_clean_cohort_count": 188
+    },
+    "owid_protocol_benchmark": {
+        "total_valid_configs": 34,
+        "winning_model": "K-Means (k=5) (k=5)",
+        "winning_algorithm": "K-Means (k=5)",
+        "winning_config": "k=5",
+        "winning_k": 5,
+        "silhouette_score": 0.3250677948,
+        "davies_bouldin_index": 1.4612357089,
+        "calinski_harabasz_index": 39.8714596334,
+        "gap_statistic": 1.43256322,
+        "bootstrap_ari_mean": 0.8586311308,
+        "bootstrap_ari_p5": 0.7035762527,
+        "stability_label": "stable",
+        "cluster_counts": {
+            "4": 104,
+            "0": 32,
+            "1": 23,
+            "2": 22,
+            "3": 7
+        },
+        "owid_archetypes": {
+            "0": {
+                "cluster_id": 0,
+                "archetype_name": "Other fuel combustion & Aviation and shipping-Intensive",
+                "country_count": 32,
+                "outlier_flag": "Standard archetype",
+                "is_specialised_outlier_type": false,
+                "largest_absolute_share_sector": "Agriculture",
+                "largest_absolute_share_value": 0.3243790683,
+                "top_elevated_subsectors": [
+                    "Other fuel combustion",
+                    "Aviation and shipping"
+                ],
+                "elevation_ratios": {
+                    "Agriculture": 1.3210432768,
+                    "Waste": 1.0248257808,
+                    "Buildings": 0.7766177658,
+                    "Industry": 1.0867755132,
+                    "Manufacturing and construction": 0.5286782209,
+                    "Transport": 1.0266788486,
+                    "Electricity and heat": 0.8810725731,
+                    "Fugitive emissions": 0.0009605466,
+                    "Other fuel combustion": 1.8798783123,
+                    "Aviation and shipping": 1.4346847486
+                },
+                "centroid_proportions": {
+                    "Agriculture": 0.3243790683,
+                    "Waste": 0.0651676768,
+                    "Buildings": 0.0532678993,
+                    "Industry": 0.0703820097,
+                    "Manufacturing and construction": 0.0351107848,
+                    "Transport": 0.1823282605,
+                    "Electricity and heat": 0.1659077106,
+                    "Fugitive emissions": 5.56884e-05,
+                    "Other fuel combustion": 0.0293281385,
+                    "Aviation and shipping": 0.0740727632
+                },
+                "global_mean_proportions": {
+                    "Agriculture": 0.245547647,
+                    "Waste": 0.0635890295,
+                    "Buildings": 0.0685895967,
+                    "Industry": 0.0647622336,
+                    "Manufacturing and construction": 0.0664123911,
+                    "Transport": 0.1775903543,
+                    "Electricity and heat": 0.1883019806,
+                    "Fugitive emissions": 0.0579756909,
+                    "Other fuel combustion": 0.0156010835,
+                    "Aviation and shipping": 0.0516299928
+                },
+                "example_countries": [
+                    "Bahamas",
+                    "Botswana",
+                    "Cambodia",
+                    "Comoros",
+                    "Costa Rica",
+                    "Cyprus",
+                    "Djibouti",
+                    "Dominican Republic"
+                ]
+            },
+            "1": {
+                "cluster_id": 1,
+                "archetype_name": "Transport & Agriculture-Intensive",
+                "country_count": 23,
+                "outlier_flag": "Standard archetype",
+                "is_specialised_outlier_type": false,
+                "largest_absolute_share_sector": "Agriculture",
+                "largest_absolute_share_value": 0.3239585687,
+                "top_elevated_subsectors": [
+                    "Transport",
+                    "Agriculture"
+                ],
+                "elevation_ratios": {
+                    "Agriculture": 1.31933078,
+                    "Waste": 0.8896281576,
+                    "Buildings": 0.8306487503,
+                    "Industry": 1.1422997382,
+                    "Manufacturing and construction": 0.3173814571,
+                    "Transport": 1.4111327476,
+                    "Electricity and heat": 0.8265460262,
+                    "Fugitive emissions": 0.0019443327,
+                    "Other fuel combustion": 0.0013844511,
+                    "Aviation and shipping": 1.1827019286
+                },
+                "centroid_proportions": {
+                    "Agriculture": 0.3239585687,
+                    "Waste": 0.0565705912,
+                    "Buildings": 0.0569738628,
+                    "Industry": 0.0739778825,
+                    "Manufacturing and construction": 0.0210780615,
+                    "Transport": 0.2506035646,
+                    "Electricity and heat": 0.1556402538,
+                    "Fugitive emissions": 0.000112724,
+                    "Other fuel combustion": 2.15989e-05,
+                    "Aviation and shipping": 0.061062892
+                },
+                "global_mean_proportions": {
+                    "Agriculture": 0.245547647,
+                    "Waste": 0.0635890295,
+                    "Buildings": 0.0685895967,
+                    "Industry": 0.0647622336,
+                    "Manufacturing and construction": 0.0664123911,
+                    "Transport": 0.1775903543,
+                    "Electricity and heat": 0.1883019806,
+                    "Fugitive emissions": 0.0579756909,
+                    "Other fuel combustion": 0.0156010835,
+                    "Aviation and shipping": 0.0516299928
+                },
+                "example_countries": [
+                    "Antigua and Barbuda",
+                    "Belize",
+                    "Burkina Faso",
+                    "Burundi",
+                    "Cape Verde",
+                    "Cook Islands",
+                    "Dominica",
+                    "Eritrea"
+                ]
+            },
+            "2": {
+                "cluster_id": 2,
+                "archetype_name": "Fugitive emissions & Aviation and shipping-Intensive",
+                "country_count": 22,
+                "outlier_flag": "Standard archetype",
+                "is_specialised_outlier_type": false,
+                "largest_absolute_share_sector": "Electricity and heat",
+                "largest_absolute_share_value": 0.2229358907,
+                "top_elevated_subsectors": [
+                    "Fugitive emissions",
+                    "Aviation and shipping"
+                ],
+                "elevation_ratios": {
+                    "Agriculture": 0.6271842103,
+                    "Waste": 1.1521009934,
+                    "Buildings": 0.5758058915,
+                    "Industry": 0.9276148337,
+                    "Manufacturing and construction": 0.9586006319,
+                    "Transport": 0.569834047,
+                    "Electricity and heat": 1.1839274872,
+                    "Fugitive emissions": 3.6967557045,
+                    "Other fuel combustion": 0.0058864123,
+                    "Aviation and shipping": 1.3743373008
+                },
+                "centroid_proportions": {
+                    "Agriculture": 0.1540036071,
+                    "Waste": 0.0732609841,
+                    "Buildings": 0.0394942939,
+                    "Industry": 0.0600744086,
+                    "Manufacturing and construction": 0.0636629601,
+                    "Transport": 0.1011970303,
+                    "Electricity and heat": 0.2229358907,
+                    "Fugitive emissions": 0.214321966,
+                    "Other fuel combustion": 9.18344e-05,
+                    "Aviation and shipping": 0.0709570249
+                },
+                "global_mean_proportions": {
+                    "Agriculture": 0.245547647,
+                    "Waste": 0.0635890295,
+                    "Buildings": 0.0685895967,
+                    "Industry": 0.0647622336,
+                    "Manufacturing and construction": 0.0664123911,
+                    "Transport": 0.1775903543,
+                    "Electricity and heat": 0.1883019806,
+                    "Fugitive emissions": 0.0579756909,
+                    "Other fuel combustion": 0.0156010835,
+                    "Aviation and shipping": 0.0516299928
+                },
+                "example_countries": [
+                    "Angola",
+                    "Bahrain",
+                    "Barbados",
+                    "Brunei",
+                    "Chad",
+                    "Congo",
+                    "East Timor",
+                    "El Salvador"
+                ]
+            },
+            "3": {
+                "cluster_id": 3,
+                "archetype_name": "Agriculture-Dominant (Manufacturing and construction-Elevated) [Specialised outlier type]",
+                "country_count": 7,
+                "outlier_flag": "Specialised outlier type",
+                "is_specialised_outlier_type": true,
+                "largest_absolute_share_sector": "Agriculture",
+                "largest_absolute_share_value": 0.5187059827,
+                "top_elevated_subsectors": [
+                    "Agriculture",
+                    "Manufacturing and construction"
+                ],
+                "elevation_ratios": {
+                    "Agriculture": 2.1124453397,
+                    "Waste": 1.2035306945,
+                    "Buildings": 1.5340172677,
+                    "Industry": 0.7312293322,
+                    "Manufacturing and construction": 2.0695619898,
+                    "Transport": 0.5788578971,
+                    "Electricity and heat": 0.0001365952,
+                    "Fugitive emissions": 0.0346982474,
+                    "Other fuel combustion": 0.2442249889,
+                    "Aviation and shipping": 0.1180962434
+                },
+                "centroid_proportions": {
+                    "Agriculture": 0.5187059827,
+                    "Waste": 0.0765313489,
+                    "Buildings": 0.1052176257,
+                    "Industry": 0.0473560448,
+                    "Manufacturing and construction": 0.1374445602,
+                    "Transport": 0.102799579,
+                    "Electricity and heat": 2.57211e-05,
+                    "Fugitive emissions": 0.0020116549,
+                    "Other fuel combustion": 0.0038101744,
+                    "Aviation and shipping": 0.0060973082
+                },
+                "global_mean_proportions": {
+                    "Agriculture": 0.245547647,
+                    "Waste": 0.0635890295,
+                    "Buildings": 0.0685895967,
+                    "Industry": 0.0647622336,
+                    "Manufacturing and construction": 0.0664123911,
+                    "Transport": 0.1775903543,
+                    "Electricity and heat": 0.1883019806,
+                    "Fugitive emissions": 0.0579756909,
+                    "Other fuel combustion": 0.0156010835,
+                    "Aviation and shipping": 0.0516299928
+                },
+                "example_countries": [
+                    "Bhutan",
+                    "Central African Republic",
+                    "Democratic Republic of Congo",
+                    "Ethiopia",
+                    "Lesotho",
+                    "Nepal",
+                    "Paraguay"
+                ]
+            },
+            "4": {
+                "cluster_id": 4,
+                "archetype_name": "Manufacturing and construction & Other fuel combustion-Intensive",
+                "country_count": 104,
+                "outlier_flag": "Standard archetype",
+                "is_specialised_outlier_type": false,
+                "largest_absolute_share_sector": "Electricity and heat",
+                "largest_absolute_share_value": 0.2077618282,
+                "top_elevated_subsectors": [
+                    "Manufacturing and construction",
+                    "Other fuel combustion"
+                ],
+                "elevation_ratios": {
+                    "Agriculture": 0.834584973,
+                    "Waste": 0.9708960642,
+                    "Buildings": 1.1599755745,
+                    "Industry": 0.9752322878,
+                    "Manufacturing and construction": 1.2327536114,
+                    "Transport": 1.0202102821,
+                    "Electricity and heat": 1.1033438286,
+                    "Fugitive emissions": 1.0226252849,
+                    "Other fuel combustion": 1.2112786119,
+                    "Aviation and shipping": 0.8060177824
+                },
+                "centroid_proportions": {
+                    "Agriculture": 0.2049303764,
+                    "Waste": 0.0617383385,
+                    "Buildings": 0.0795622568,
+                    "Industry": 0.0631582212,
+                    "Manufacturing and construction": 0.081870115,
+                    "Transport": 0.1811795054,
+                    "Electricity and heat": 0.2077618282,
+                    "Fugitive emissions": 0.0592874074,
+                    "Other fuel combustion": 0.0188972588,
+                    "Aviation and shipping": 0.0416146923
+                },
+                "global_mean_proportions": {
+                    "Agriculture": 0.245547647,
+                    "Waste": 0.0635890295,
+                    "Buildings": 0.0685895967,
+                    "Industry": 0.0647622336,
+                    "Manufacturing and construction": 0.0664123911,
+                    "Transport": 0.1775903543,
+                    "Electricity and heat": 0.1883019806,
+                    "Fugitive emissions": 0.0579756909,
+                    "Other fuel combustion": 0.0156010835,
+                    "Aviation and shipping": 0.0516299928
+                },
+                "example_countries": [
+                    "Afghanistan",
+                    "Albania",
+                    "Algeria",
+                    "Argentina",
+                    "Armenia",
+                    "Australia",
+                    "Austria",
+                    "Azerbaijan"
+                ]
+            }
+        },
+        "top_5_valid_configs": [
+            {
+                "global_rank": 1,
+                "algorithm": "K-Means (k=5)",
+                "config": "k=5",
+                "k": 5,
+                "silhouette": 0.3250677948,
+                "davies_bouldin": 1.4612357089,
+                "calinski_harabasz": 39.8714596334,
+                "gap": 1.43256322,
+                "bootstrap_ari_mean": 0.8586311308,
+                "bootstrap_ari_p5": 0.7035762527,
+                "avg_global_rank_score": 6.4,
+                "cluster_counts": {
+                    "4": 104,
+                    "0": 32,
+                    "1": 23,
+                    "2": 22,
+                    "3": 7
+                }
+            },
+            {
+                "global_rank": 2,
+                "algorithm": "Agglomerative (ward)",
+                "config": "k=6, linkage=ward",
+                "k": 6,
+                "silhouette": 0.3399624849,
+                "davies_bouldin": 1.448213606,
+                "calinski_harabasz": 34.4004601808,
+                "gap": 1.4786950453,
+                "bootstrap_ari_mean": 0.7478725944,
+                "bootstrap_ari_p5": 0.447741834,
+                "avg_global_rank_score": 6.6,
+                "cluster_counts": {
+                    "0": 113,
+                    "4": 24,
+                    "5": 20,
+                    "1": 18,
+                    "3": 8,
+                    "2": 5
+                }
+            },
+            {
+                "global_rank": 3,
+                "algorithm": "Agglomerative (ward)",
+                "config": "k=4, linkage=ward",
+                "k": 4,
+                "silhouette": 0.3229457579,
+                "davies_bouldin": 1.3952176046,
+                "calinski_harabasz": 37.9021333278,
+                "gap": 1.3972759246,
+                "bootstrap_ari_mean": 0.7376242933,
+                "bootstrap_ari_p5": 0.5568616703,
+                "avg_global_rank_score": 7.6,
+                "cluster_counts": {
+                    "1": 113,
+                    "0": 47,
+                    "2": 20,
+                    "3": 8
+                }
+            },
+            {
+                "global_rank": 4,
+                "algorithm": "K-Means (k=4)",
+                "config": "k=4",
+                "k": 4,
+                "silhouette": 0.3130358527,
+                "davies_bouldin": 1.5539634171,
+                "calinski_harabasz": 41.931908533,
+                "gap": 1.3824066592,
+                "bootstrap_ari_mean": 0.8309872596,
+                "bootstrap_ari_p5": 0.625589607,
+                "avg_global_rank_score": 9.0,
+                "cluster_counts": {
+                    "2": 105,
+                    "3": 45,
+                    "1": 25,
+                    "0": 13
+                }
+            },
+            {
+                "global_rank": 5,
+                "algorithm": "K-Means (k=8)",
+                "config": "k=8",
+                "k": 8,
+                "silhouette": 0.1984715074,
+                "davies_bouldin": 1.3743789566,
+                "calinski_harabasz": 34.0851317754,
+                "gap": 1.5163829355,
+                "bootstrap_ari_mean": 0.7316647731,
+                "bootstrap_ari_p5": 0.516798793,
+                "avg_global_rank_score": 10.2,
+                "cluster_counts": {
+                    "7": 64,
+                    "0": 43,
+                    "5": 23,
+                    "2": 20,
+                    "3": 20,
+                    "1": 8,
+                    "4": 5,
+                    "6": 5
+                }
+            }
+        ]
+    },
+    "cross_compilation_comparison": {
+        "edgar_reference_model": "K-Means (k=3)",
+        "edgar_cohort_count": 213,
+        "matched_countries_count": 184,
+        "unmatched_edgar_only_count": 29,
+        "unmatched_edgar_only": [
+            {
+                "Country_code_A3": "ABW",
+                "Name": "Aruba",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "AIA",
+                "Name": "Anguilla",
+                "edgar_cluster": 1
+            },
+            {
+                "Country_code_A3": "ANT",
+                "Name": "Netherlands Antilles",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "BMU",
+                "Name": "Bermuda",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "CYM",
+                "Name": "Cayman Islands",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "ESH",
+                "Name": "Western Sahara",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "FLK",
+                "Name": "Falkland Islands (Malvinas)",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "FRO",
+                "Name": "Faroe Islands",
+                "edgar_cluster": 2
+            },
+            {
+                "Country_code_A3": "GIB",
+                "Name": "Gibraltar",
+                "edgar_cluster": 1
+            },
+            {
+                "Country_code_A3": "GLP",
+                "Name": "Guadeloupe",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "GRL",
+                "Name": "Greenland",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "GUF",
+                "Name": "French Guiana",
+                "edgar_cluster": 2
+            },
+            {
+                "Country_code_A3": "GUM",
+                "Name": "Guam",
+                "edgar_cluster": 2
+            },
+            {
+                "Country_code_A3": "HKG",
+                "Name": "Hong Kong",
+                "edgar_cluster": 1
+            },
+            {
+                "Country_code_A3": "MAC",
+                "Name": "Macao",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "MSR",
+                "Name": "Montserrat",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "MTQ",
+                "Name": "Martinique",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "NCL",
+                "Name": "New Caledonia",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "NIU",
+                "Name": "Niue",
+                "edgar_cluster": 2
+            },
+            {
+                "Country_code_A3": "PRI",
+                "Name": "Puerto Rico",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "PYF",
+                "Name": "French Polynesia",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "REU",
+                "Name": "Reunion",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "SCG",
+                "Name": "Serbia and Montenegro",
+                "edgar_cluster": 1
+            },
+            {
+                "Country_code_A3": "SHN",
+                "Name": "Saint Helena",
+                "edgar_cluster": 2
+            },
+            {
+                "Country_code_A3": "SPM",
+                "Name": "Saint Pierre and Miquelon",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "TCA",
+                "Name": "Turks and Caicos Islands",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "TWN",
+                "Name": "Taiwan_Province of China",
+                "edgar_cluster": 1
+            },
+            {
+                "Country_code_A3": "VGB",
+                "Name": "Virgin Islands_British",
+                "edgar_cluster": 0
+            },
+            {
+                "Country_code_A3": "VIR",
+                "Name": "Virgin Islands_USA",
+                "edgar_cluster": 2
+            }
+        ],
+        "unmatched_owid_only_count": 4,
+        "unmatched_owid_only": [
+            {
+                "Country_code_A3": "MNE",
+                "Entity": "Montenegro",
+                "owid_cluster": 4
+            },
+            {
+                "Country_code_A3": "NRU",
+                "Entity": "Nauru",
+                "owid_cluster": 0
+            },
+            {
+                "Country_code_A3": "SRB",
+                "Entity": "Serbia",
+                "owid_cluster": 4
+            },
+            {
+                "Country_code_A3": "SSD",
+                "Entity": "South Sudan",
+                "owid_cluster": 4
+            }
+        ],
+        "ari_edgar_vs_owid_protocol_winner": 0.2909712312,
+        "best_hungarian_aligned_count": 106,
+        "best_hungarian_aligned_percentage": 57.6086956522,
+        "hungarian_cluster_alignment": [
+            {
+                "edgar_cluster": 0,
+                "edgar_archetype": "Aviation (domestic) & Other transport-Intensive",
+                "owid_cluster": 1,
+                "owid_archetype": "Transport & Agriculture-Intensive",
+                "shared_countries": 12
+            },
+            {
+                "edgar_cluster": 1,
+                "edgar_archetype": "Chemicals & Other energy industries-Intensive",
+                "owid_cluster": 4,
+                "owid_archetype": "Manufacturing and construction & Other fuel combustion-Intensive",
+                "shared_countries": 75
+            },
+            {
+                "edgar_cluster": 2,
+                "edgar_archetype": "Rice & Coal mining-Intensive",
+                "owid_cluster": 0,
+                "owid_archetype": "Other fuel combustion & Aviation and shipping-Intensive",
+                "shared_countries": 19
+            }
+        ],
+        "confusion_matrix": {
+            "row_axis": "EDGAR K-Means (k=3)",
+            "row_labels": [
+                {
+                    "cluster_id": 0,
+                    "archetype_name": "Aviation (domestic) & Other transport-Intensive"
+                },
+                {
+                    "cluster_id": 1,
+                    "archetype_name": "Chemicals & Other energy industries-Intensive"
+                },
+                {
+                    "cluster_id": 2,
+                    "archetype_name": "Rice & Coal mining-Intensive"
+                }
+            ],
+            "column_axis": "OWID K-Means (k=5) (k=5)",
+            "column_labels": [
+                {
+                    "cluster_id": 0,
+                    "archetype_name": "Other fuel combustion & Aviation and shipping-Intensive"
+                },
+                {
+                    "cluster_id": 1,
+                    "archetype_name": "Transport & Agriculture-Intensive"
+                },
+                {
+                    "cluster_id": 2,
+                    "archetype_name": "Fugitive emissions & Aviation and shipping-Intensive"
+                },
+                {
+                    "cluster_id": 3,
+                    "archetype_name": "Agriculture-Dominant (Manufacturing and construction-Elevated) [Specialised outlier type]"
+                },
+                {
+                    "cluster_id": 4,
+                    "archetype_name": "Manufacturing and construction & Other fuel combustion-Intensive"
+                }
+            ],
+            "matrix": [
+                [
+                    10,
+                    12,
+                    1,
+                    1,
+                    1
+                ],
+                [
+                    2,
+                    0,
+                    15,
+                    0,
+                    75
+                ],
+                [
+                    19,
+                    11,
+                    6,
+                    6,
+                    25
+                ]
+            ]
+        },
+        "secondary_fixed_k3_kmeans_diagnostic": {
+            "note": "Fixed K-Means (k=3) on OWID shown solely for 3x3 comparison alongside the protocol winner.",
+            "ari_edgar_vs_owid_km3": 0.2634914371,
+            "confusion_matrix_3x3": [
+                [
+                    1,
+                    1,
+                    23
+                ],
+                [
+                    75,
+                    15,
+                    2
+                ],
+                [
+                    32,
+                    7,
+                    28
+                ]
+            ]
+        }
+    }
+}

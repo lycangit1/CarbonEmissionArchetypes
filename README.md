@@ -1,121 +1,100 @@
-# Global Carbon Emission Archetypes (Unsupervised ML & Simplex CLR Analytics)
+# Global Carbon Emission Archetypes (18-Subsector Simplex CLR & Unsupervised ML)
 
-An academic and interactive decision-support system analyzing sovereign emission portfolios across **204 clean countries and territories** using Compositional Data Analysis (CoDa), two-rule unsupervised machine learning benchmarks, Explainable AI (XAI) complete-leaf surrogate trees, and a cross-archetype policy equivalence comparison engine.
-
-[![Tests](https://img.shields.io/badge/pytest-7%20passed-brightgreen.svg)](#6-automated-integrity-tests)
-[![Dataset](https://img.shields.io/badge/EDGAR-AR5%20GHG%201970--2024-blue.svg)](#1-data-provenance--exclusion-criteria)
-[![Model Winner](https://img.shields.io/badge/Winner-K--Means%20(k%3D2%2C%20Rank%201.00)-emerald.svg)](#3-unsupervised-clustering-benchmark-results)
+An academic and interactive decision-support dashboard partitioning **213 clean sovereign nations and territories** across **18 active IPCC 1996 emission sub-sectors** using Compositional Data Analysis (CoDa), a frozen multi-algorithm clustering benchmark, post-hoc Explainable AI (XAI) surrogate rules, an OWID/Climate Watch cross-compilation check, and a descriptive 3-archetype equivalence comparison engine.
 
 ---
 
-## 1. Data Provenance & Exclusion Criteria
+## 1. Data Source, Year & Frozen Protocol
 
-- **Primary Source:** European Commission Joint Research Centre (JRC) EDGAR database (`EDGAR_AR5_GHG_1970_2024.xlsx`).
-- **Metric & Units:** All greenhouse gas emissions ($\text{CO}_2, \text{CH}_4, \text{N}_2\text{O}$, fluorinated gases) aggregated using **IPCC AR5 100-year Global Warming Potentials (GWP-100)** expressed in **Gigagrams / Million metric tonnes of $\text{CO}_2$-equivalent per year ($\text{CO}_2\text{e}$)**.
-- **Exclusion of International Bunkers (`excluded_aggregates.csv`):**
-  - Non-sovereign international aggregates `AIR` (International Aviation) and `SEA` (International Shipping) are excluded from sovereign clustering.
-- **Exclusion of Incomplete & Structural-Zero Entities (`excluded_entities.csv`):**
-  - **12 micro-territories reporting fewer than 3 non-zero sectors:** `ASM`, `FRO`, `FSM`, `MHL`, `MNP`, `MYT`, `NFK`, `NRU`, `PCN`, `TKL`, `TUV`, `WLF`.
-  - **7 territories with structural zeros in the 5 modeled sectors:** `AIA`, `GIB`, `GUM`, `NIU`, `PLW`, `TCA`, `VIR` (excluded because artificial zero imputation creates spurious log-ratio outliers and artificial clusters).
-  - **Total Excluded:** **19 territories + 2 international bunkers** (21 total entities outside clustering).
-- **Analyzed Clean Cohort:** Exactly **204 clean sovereign nations** with strictly positive values across all 5 sectors (zero imputation needed).
-- **Full Emissions Reconciliation (`emissions_reconciliation.csv`):** Reconciles `five_sector_total_Gg`, `raw_edgar_total_Gg`, and `excluded_sectors_other_Gg = raw_edgar_total_Gg - five_sector_total_Gg` (waste IPCC 6, fossil fuel fires, solvents, and other sectors excluded from 5-sector modeling) with zero unexplained gap (e.g., China: $15,111,589.77\text{ Gg}$ 5-sector total + $300,193.67\text{ Gg}$ waste/other = $15,411,783.44\text{ Gg}$ raw EDGAR total).
+- **Primary Dataset:** European Commission JRC `EDGAR_AR5_GHG_1970_2024.xlsx` (sheet `IPCC 1996`), providing multi-gas **IPCC AR5 GWP-100 CO₂-equivalent** emissions (`GWP_100_AR5_GHG`, units: Gg).
+- **Analysis Year & Temporal Window:** **2023** primary snapshot; **2019–2023** 5-year mean for temporal stability checking.
+- **Sub-Sector Feature Rule (`feature_selection_report.json`):** A sub-sector is retained as a standalone feature only if **≥ 20%** of candidate nations have share **≥ 1%**; all others are merged into `'Other'`. This yields **17 kept sub-sectors** plus `Metals` (`10.31%`) merged into `'Other'` (**18 active simplex features**).
+- **Entity Filtering (`excluded_entities.csv`):** Excluded `2` non-country international bunker aggregates (`AIR`, `SEA`) and `10` micro-entities with `< 6` non-zero kept sub-sectors (`ASM, MHL, MNP, MYT, NFK, NRU, PCN, TKL, TUV, WLF`), leaving **`N = 213` clean countries** (`173` having structural zeros replaced via Martìn-Fernàndez multiplicative replacement at default `ε = 1e-5` before CLR transformation).
+- **Frozen Protocol SHA-256 (`protocol.json`):** `527f4428e2dc97be3a40e57254de1cd96c5712d7392dde27908879308754c778`
 
 ---
 
-## 2. Zero-Handling Sensitivity Analysis (`sensitivity_zero_handling.json`)
+## 2. Exact Script Execution Order
 
-To verify the impact of zero-imputation on simplex geometry, clustering was repeated with the 7 zero-reporting entities included under offsets $\varepsilon \in \{10^{-5}, 10^{-4}, 10^{-3}\}$ and compared against clean exclusion on the $204$ common nations:
+Run the offline ML pipeline strictly in order prior to serving the Flask dashboard:
 
-| Imputation Offset ($\varepsilon$) | ARI vs. Clean ($N=204$ common) | Combined Counts ($N=211$) | Finding |
-| :--- | :---: | :---: | :--- |
-| $\varepsilon = 10^{-5}$ | **0.1977** | (178, 33) | Severe geometric warping and boundary instability |
-| $\varepsilon = 10^{-4}$ | **0.9417** | (124, 87) | Moderate stability |
-| $\varepsilon = 10^{-3}$ | **0.9804** | (122, 89) | Approximates clean partition |
+```bash
+# 1. Clean EDGAR 2023 & 2019-2023 data, apply 18-subsector selection & CLR/ILR transforms
+python data_pipeline.py
 
-Excluding structural-zero territories removes artificial imputation sensitivity altogether.
+# 2. Benchmark 108 configurations across 4 algorithm families, bootstrap ARI, and validation checks
+python model_training.py
 
----
+# 3. Train 1-SE pruned surrogate Decision Tree, RF comparison & catalog diagnostics
+python xai_equivalence.py
 
-## 3. Unsupervised Clustering Benchmark Results
+# 4. Run secondary OWID / Climate Watch 2023 cross-compilation check
+python owid_crosscheck.py
 
-Evaluated across **164 configurations** spanning K-Means ($k=2..10$), Gaussian Mixture Models (`full`, `diag`, `tied`, `spherical`, `reg_covar=1e-3`), Agglomerative Hierarchical Clustering (`ward`, `average`, `complete`), and DBSCAN on clean CLR coordinates under **two pre-declared rules**:
-- **Rule 1 (Validity Filter):** $\min(\text{cluster size}) \ge 5$ AND $\text{noise} \le 10\%$.
-- **Rule 2 (Concentration Cap):** Largest cluster share $\le 60\%$.
-
-| Algorithm Family | Best Configuration | Silhouette ($\uparrow$) | Davies-Bouldin ($\downarrow$) | Calinski-Harabasz ($\uparrow$) | Cluster Sizes | Noise | Largest Share | Avg Rank | Selection Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **K-Means** | **$k=2$** | **0.2993** | **1.1806** | **103.79** | **(84, 120)** | **0** | **58.82%** | **1.00** | **WINNER (Passed Both Rules)** |
-| **GMM (diag)** | $k=3$, cov=diag | 0.2773 | 1.2587 | 85.24 | (29, 65, 110) | 0 | 53.92% | 1.00 (fam) | Valid Alternative (Passed Both Rules) |
-| **Agglomerative (ward)** | $k=4$, linkage=ward | 0.1527 | 1.5157 | 67.42 | (19, 48, 50, 87) | 0 | 42.65% | 1.00 (fam) | Valid Alternative (Passed Both Rules) |
-| **DBSCAN** | $\varepsilon=1.3, \text{min}=2$ | 0.4233 | 2.9293 | 17.32 | (185, 7) | 12 | 90.69% | 1.50 | **REJECTED by Rule 2** ($90.7\% > 60\%$) |
-
-### Discovered Archetypes (K-Means, $k=2$)
-1. **Cluster 0: Energy & Industry-Oriented Systems ($n=84$, $41.18\%$)**
-   - *Centroid:* Energy $43.12\%$, Transport $23.99\%$, Industry $19.02\%$, Buildings $8.37\%$, Agriculture $5.50\%$.
-   - *Examples:* United States, China, Germany, United Arab Emirates, Japan.
-2. **Cluster 1: Agriculture-Dominant Economies ($n=120$, $58.82\%$)**
-   - *Centroid:* Agriculture $36.58\%$, Energy $21.77\%$, Transport $18.88\%$, Industry $13.39\%$, Buildings $9.38\%$.
-   - *Examples:* India, Brazil, Argentina, New Zealand, Kenya.
+# 5. Launch lightweight Flask server (zero scikit-learn/scipy/shap runtime imports)
+python app.py
+```
 
 ---
 
-## 4. Stability, Invariance & Explainable AI (XAI) Verification
+## 3. Final Clustering Benchmark Results (`model_evaluation_summary.json`)
 
-- **Bootstrap Stability (50 resamples, optimal Hungarian label matching):**
-  - Mean ARI: **$0.6904 \pm 0.2702$** (5th percentile: **$0.2109$**).
-  - Because $0.6904 < 0.70$ warning threshold (`pipeline_config.json`), global archetype assignments are explicitly labeled as **moderately stable**.
-  - Per-country stability (`country_stability.csv`): mean **$90.71\%$**; $26$ of $204$ boundary countries exhibit stability $< 0.60$ and are flagged as `"unstable"`.
-- **CLR vs. ILR Compositional Invariance:**
-  - Adjusted Rand Index between CLR and Isometric Log-Ratio (Helmert contrast matrix) K-Means solutions: **$1.0000$**.
-- **Longitudinal 5-Year Stability (2023 vs. 2019–2023 average):**
-  - **$98.53\%$** consistency ($201$ of $204$ nations keep their exact cluster; $3$ boundary countries shifted).
-- **Complete-Leaf XAI Decision Tree ($\text{max\_depth} \le 3$) & Random Forest Comparison:**
-  - **Tree Training Accuracy:** **$100.00\%$**
-  - **5-Fold CV Accuracy:** **$96.10\% \pm 3.31\%$**
-  - **Held-Out Fidelity:** **$96.10\%$**
-  - **All 6 Leaf Rules:** Extracted across every leaf node; programmatically verified with **zero unmatched gaps**, strictly 1 leaf match per nation, and **$100.0\%$ prediction agreement** with the tree.
-  - **Random Forest Comparison (100 trees, depth 5):** Training accuracy **$100.00\%$**, 5-Fold CV **$98.05\%$**. Explicitly notes that `Energy` and `Industry` have zero permutation importance in the depth-3 tree due to orthogonal depth limits.
+Evaluated across **108 configurations** (`62` valid under pre-declared constraints: `min_cluster_size >= 3`, `largest_cluster_share <= 70%`, `noise <= 10%`, `k >= 2`), ranked globally by average rank across **Silhouette**, **Davies-Bouldin**, **Calinski-Harabasz**, **Gap Statistic**, and **100-resample Bootstrap ARI**:
+
+| Algorithm | Config | k | Silhouette (↑) | DB (↓) | CH (↑) | Gap (↑) | BIC (↓) | Bootstrap ARI (Mean / p5) | Cluster Counts | Noise | Largest Share | Global Rank | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :--- |
+| **K-Means** | `k=3` | 3 | **0.2513** | **1.4888** | 64.50 | 1.1134 | — | **0.8877** / **0.7103** | `{0: 43, 1: 97, 2: 73}` | 0 | 45.54% | **#1 (11.00)** | **WINNER** |
+| **Agglomerative (ward)** | `k=5, linkage=ward` | 5 | 0.2257 | 1.5374 | 44.79 | 1.2214 | — | 0.6555 / 0.5055 | `{0: 79, 1: 61, 2: 35, 3: 33, 4: 5}` | 0 | 37.09% | #3 (14.80) | Valid |
+| **GMM (spherical)** | `k=2, cov=spherical` | 2 | 0.2182 | 1.5448 | **65.86** | 0.9609 | 16896.4 | 0.8705 / 0.2211 | `{0: 136, 1: 77}` | 0 | 63.85% | #4 (17.00) | Valid (stable) |
+| **DBSCAN** | `eps=9.0, min_samples=5` | 2 | 0.1852 | 3.0681 | 7.51 | -37.4977 | — | 0.2437 / 0.0000 | `{0: 196, 1: 5}` | 12 | 92.02% | N/A | **REJECTED** (`92.0% > 70%`) |
+
+### Why `k = 3` (K-Means) Was Selected
+`K-Means (k=3)` placed **Global Rank #1** (composite rank score `11.00`) without tuning toward any target `k`. It achieves the highest Silhouette (`0.2513`), lowest Davies-Bouldin (`1.4888`), highest Bootstrap ARI (`0.8877`, 5th percentile `0.7103`, labeled `"stable"`), and balanced cluster sizes (`43`, `97`, `73` — max share `45.54%`):
+1. **Cluster 0 (`n=43`, `20.19%`):** *Aviation (domestic) & Other transport-Intensive* (e.g., `ABW`, `BHS`, `CYP`, `MDV`)
+2. **Cluster 1 (`n=97`, `45.54%`):** *Chemicals & Other energy industries-Intensive* (e.g., `USA`, `CHN`, `DEU`, `IND`, `BRA`)
+3. **Cluster 2 (`n=73`, `34.27%`):** *Rice & Coal mining-Intensive* (e.g., `AFG`, `VNM`, `KEN`, `PHL`, `URY`)
+
+---
+
+## 4. Validation, Sensitivity, Baselines & Cross-Checks (`validation_report.json`)
+
+- **Bootstrap & Temporal Stability:**
+  - 100-resample Bootstrap ARI: **`0.8877 ± 0.0937`** (`p5 = 0.7103`, labeled `"stable"`; mean per-country stability `95.82%`, `4` boundary nations `< 0.60`).
+  - 5-Year Longitudinal Stability (`2023` vs. `2019–2023` mean): **`99.53%`** (`ARI = 0.9867`, only `1` nation shifted cluster: `CYP`).
+- **Corrected Zero-Handling Sensitivity (recomputed from unimputed `raw_proportions_df.csv`):**
+  - Cohort `ε = 1e-5` vs. default `1e-5`: **ARI = `1.0000`** (`{1: 97, 2: 73, 0: 43}`)
+  - Cohort `ε = 0.0001` vs. default `1e-5`: **ARI = `0.7610`** (`{1: 86, 2: 84, 0: 43}`)
+  - Cohort `ε = 0.001` vs. default `1e-5`: **ARI = `0.5966`** (`{1: 88, 0: 81, 2: 44}`)
+  - Including all `223` candidates vs. `213` clean cohort: **ARI = `0.9674`** on the `213` common countries.
+- **CLR vs. ILR Sanity Check:** **ARI = `1.0000`** (expected algebraic identity because ILR and CLR preserve identical pairwise Euclidean distances).
+- **Step 7 Rule-Based Baseline Comparison:** A non-clustering 5-sector argmax heuristic (`k=5`: Energy `93`, Agriculture `61`, Transport `42`, Industry `14`, Buildings `3`) evaluated on the 18-subsector CLR coordinates yields **Silhouette = `0.0056`**, **DB = `4.1655`**, **CH = `9.10`**, compared to `K-Means (k=3)` (**Silhouette = `0.2513`**, **DB = `1.4888`**, **CH = `64.50`**).
+- **OWID / Climate Watch Cross-Check (`owid_crosscheck_report.json`):** Evaluated at common year **2023** (`10` OWID sectors after dropping `Land-use change and forestry`, `188` clean OWID countries, `184` matched with EDGAR): OWID's own protocol winner (`K-Means k=5`, `Sil = 0.3251`, `ARI = 0.8586`) shows modest agreement with EDGAR `K-Means (k=3)` (**`ARI = 0.2910`**; fixed `k=3` K-Means **`ARI = 0.2635`**). Note: OWID sectoral GHG data is a second compilation derived from Climate Watch and is **not independent of EDGAR**.
+- **Post-Hoc XAI Surrogate (`xai_equivalence_results.json`):** Pruned `max_depth = 3` tree (`min_leaf_samples = 3`, `5` leaves covering `213/213` countries with zero gaps): Train Accuracy **`88.73%`**, 5-Fold CV **`81.67%`**, Held-Out Fidelity **`81.67%`**. Random Forest surrogate (`100` trees, `max_depth=5`): Train **`100.00%`**, 5-Fold CV **`88.76%`** (`15/18` sub-sectors carry zero importance in the compact depth-3 tree).
 
 ---
 
 ## 5. Limitations
 
-1. **Single-Year Cross-Sectional Baseline (2023):** Primary clustering uses the 2023 annual inventory snapshot (supplemented by a 2019–2023 average stability test rather than full multi-decade dynamic trajectories).
-2. **Aggregate $\text{CO}_2\text{e}$ Scope (Not $\text{CO}_2$-Only):** The `EDGAR_AR5_GHG_1970_2024.xlsx` workbook provides multi-gas AR5 GWP-100 $\text{CO}_2$-equivalent inventories and does not isolate a standalone fossil $\text{CO}_2$-only series.
-3. **Moderate Bootstrap Stability & Continuum Boundaries:** A mean bootstrap ARI of $0.6904$ ($< 0.70$) and $26$ boundary nations with stability $< 0.60$ reflect that sovereign emission portfolios lie along a continuous transition gradient rather than strictly isolated islands.
-4. **Excluded Territories & Bunkers:** $19$ small territories (12 reporting $< 3$ active sectors + 7 with structural zeros) and $2$ international bunker aggregates (`AIR`, `SEA`) are excluded outside the clustered cohort of $204$ sovereign nations.
-5. **Descriptive Policy Equivalence:** The Equivalence Comparison Engine is strictly descriptive, not causal; it compares single-sector reduction burdens without general equilibrium feedback or capital turnover modeling.
+1. **Single-Year Cross-Sectional Snapshot (`2023`):** Primary clustering uses the 2023 annual inventory (supplemented only by a 2019–2023 temporal stability check rather than full dynamic trajectory clustering).
+2. **Aggregate $\text{CO}_2\text{e}$ (Not $\text{CO}_2$-Only):** `EDGAR_AR5_GHG_1970_2024.xlsx` reports combined AR5 GWP-100 $\text{CO}_2$-equivalent across GHGs without a standalone fossil $\text{CO}_2$-only series.
+3. **Overlapping Compositional Profiles (Modest Silhouette):** While bootstrap resampling is stable (`ARI = 0.8877`), the Silhouette score (`0.2513`) indicates overlapping boundaries across economies along a continuous compositional simplex rather than isolated islands.
+4. **Sensitivity at Larger Zero Offsets (`ε = 10⁻³`):** Because `173/213` nations contain structural zeros in at least one rare sub-sector, raising the replacement constant to `ε = 10⁻³` compresses log-ratios and shifts boundary nations (`ARI = 0.5966` vs. `10⁻⁵`).
+5. **Excluded International Bunkers & Territories:** `AIR`, `SEA`, and `10` sparse micro-territories (`< 6` active sub-sectors) fall outside the clustered cohort (`N=213`).
+6. **Non-Independence of OWID Cross-Check:** OWID sectoral emissions compile Climate Watch estimates (which partially share underlying inventory reporting), and differences in sector taxonomy explain the modest cross-compilation agreement (`ARI = 0.2910`).
 
 ---
 
-## 6. Automated Integrity Tests
+## 6. Automated Tests & Deployment
 
 ```bash
-pytest -v tests/test_integrity.py
-```
-
-Verifies:
-1. Zero runtime or AST imports of `scikit-learn`, `scipy`, or `shap` in `app.py`.
-2. Exact cell-by-cell parity between `/api/evaluate_models` and `model_evaluation_summary.json` (plus DBSCAN $192 + 12 = 204$).
-3. 100% single-leaf rule coverage across all $204$ nations and exact agreement with Decision Tree predictions.
-4. Distinct JSON keys for `tree_train_accuracy`, `tree_cv_accuracy_5fold`, `tree_heldout_fidelity`, and `temporal_stability_2019_2023`.
-5. Backend diversity enforcement in `/api/equivalence` (HTTP 400 when all selections share one archetype; HTTP 200 when spanning Cluster 0 & Cluster 1).
-6. Exact CSV assignment matching and zero-gap emissions reconciliation across all $204$ nations.
-
----
-
-## 7. Quick Start (Local Development)
-
-```bash
-# Install lightweight web dependencies
+# Install runtime web dependencies (no scikit-learn, scipy, or shap required)
 pip install -r requirements.txt
 
 # Run automated integrity tests
-pytest -v tests/test_integrity.py
+pytest -v
 
-# Launch Flask dashboard at http://localhost:5000
-python app.py
+# Syntax-check frontend script
+node -c frontend/script.js
 ```
 
-*(To reproduce offline artifacts: `python data_pipeline.py && python model_training.py && python xai_equivalence.py` using an environment with `scikit-learn`, `scipy`, and `openpyxl`.)*
+`vercel.json` routes all requests to `app.py` (`@vercel/python`), which serves static assets from `frontend/` and reads precomputed JSON/CSV artifacts directly with pure NumPy/Pandas.

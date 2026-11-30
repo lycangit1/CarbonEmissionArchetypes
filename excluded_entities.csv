@@ -1,20 +1,13 @@
-Country_code_A3,Name,non_zero_sector_count,active_sectors,exclusion_reason
-ASM,American Samoa,2,"Industry=0.3822 Gg, Agriculture=5.0134 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.3822 Gg, Agriculture=5.0134 Gg)"
-FRO,Faroe Islands,2,"Industry=0.6965 Gg, Agriculture=72.4196 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.6965 Gg, Agriculture=72.4196 Gg)"
-FSM,"Micronesia, Federated States of",2,"Industry=0.7688 Gg, Agriculture=52.6020 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.7688 Gg, Agriculture=52.6020 Gg)"
-MHL,Marshall Islands,1,Industry=0.3644 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.3644 Gg)
-MNP,Northern Mariana Islands,1,Industry=0.3865 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.3865 Gg)
-MYT,Mayotte,1,Industry=0.4782 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.4782 Gg)
-NFK,Norfolk Island,1,Industry=0.0027 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.0027 Gg)
-NRU,Nauru,2,"Industry=0.0840 Gg, Agriculture=0.5692 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0840 Gg, Agriculture=0.5692 Gg)"
-PCN,Pitcairn,1,Industry=0.0001 Gg,Reporting fewer than 3 non-zero sectors (1 active: Industry=0.0001 Gg)
-TKL,Tokelau,2,"Industry=0.1045 Gg, Agriculture=0.5236 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.1045 Gg, Agriculture=0.5236 Gg)"
-TUV,Tuvalu,2,"Industry=0.0843 Gg, Agriculture=2.9526 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0843 Gg, Agriculture=2.9526 Gg)"
-WLF,Wallis and Futuna,2,"Industry=0.0894 Gg, Agriculture=7.1735 Gg","Reporting fewer than 3 non-zero sectors (2 active: Industry=0.0894 Gg, Agriculture=7.1735 Gg)"
-AIA,Anguilla,4,"Energy=0.8957 Gg, Industry=1.0304 Gg, Transport=20.3054 Gg, Buildings=0.0158 Gg",structural zero in Agriculture; imputation would create an artificial cluster
-GIB,Gibraltar,4,"Energy=106.8442 Gg, Industry=0.4552 Gg, Transport=527.5228 Gg, Buildings=0.0074 Gg",structural zero in Agriculture; imputation would create an artificial cluster
-GUM,Guam,3,"Industry=1.2188 Gg, Agriculture=4.6696 Gg, Buildings=0.1730 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
-NIU,Niue,3,"Industry=0.0143 Gg, Agriculture=1.4195 Gg, Buildings=0.0010 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
-PLW,Palau,4,"Energy=500.4519 Gg, Industry=94.0211 Gg, Transport=746.0309 Gg, Buildings=103.6063 Gg",structural zero in Agriculture; imputation would create an artificial cluster
-TCA,Turks and Caicos Islands,4,"Energy=113.2792 Gg, Industry=15.9083 Gg, Transport=77.3449 Gg, Buildings=18.0081 Gg",structural zero in Agriculture; imputation would create an artificial cluster
-VIR,Virgin Islands_USA,3,"Industry=0.1490 Gg, Agriculture=20.9023 Gg, Buildings=0.0285 Gg","structural zero in Energy, Transport; imputation would create an artificial cluster"
+Country_code_A3,Name,category,non_zero_kept_features_count,exclusion_reason
+AIR,Int. Aviation,International Bunker Aggregate,0,Non-sovereign international bunker aggregate (AIR) excluded per protocol
+SEA,Int. Shipping,International Bunker Aggregate,0,Non-sovereign international bunker aggregate (SEA) excluded per protocol
+ASM,American Samoa,Micro-Entity (< 6 non-zero kept sub-sectors),5,"Reporting fewer than 6 non-zero kept sub-sector features (5 active: Livestock, Other agriculture, Other industrial processes/products, Soils, Waste)"
+MHL,Marshall Islands,Micro-Entity (< 6 non-zero kept sub-sectors),2,"Reporting fewer than 6 non-zero kept sub-sector features (2 active: Other industrial processes/products, Waste)"
+MNP,Northern Mariana Islands,Micro-Entity (< 6 non-zero kept sub-sectors),2,"Reporting fewer than 6 non-zero kept sub-sector features (2 active: Other industrial processes/products, Waste)"
+MYT,Mayotte,Micro-Entity (< 6 non-zero kept sub-sectors),2,"Reporting fewer than 6 non-zero kept sub-sector features (2 active: Other industrial processes/products, Waste)"
+NFK,Norfolk Island,Micro-Entity (< 6 non-zero kept sub-sectors),1,Reporting fewer than 6 non-zero kept sub-sector features (1 active: Other industrial processes/products)
+NRU,Nauru,Micro-Entity (< 6 non-zero kept sub-sectors),5,"Reporting fewer than 6 non-zero kept sub-sector features (5 active: Livestock, Other agriculture, Other industrial processes/products, Soils, Waste)"
+PCN,Pitcairn,Micro-Entity (< 6 non-zero kept sub-sectors),1,Reporting fewer than 6 non-zero kept sub-sector features (1 active: Other industrial processes/products)
+TKL,Tokelau,Micro-Entity (< 6 non-zero kept sub-sectors),5,"Reporting fewer than 6 non-zero kept sub-sector features (5 active: Livestock, Other agriculture, Other industrial processes/products, Soils, Waste)"
+TUV,Tuvalu,Micro-Entity (< 6 non-zero kept sub-sectors),5,"Reporting fewer than 6 non-zero kept sub-sector features (5 active: Livestock, Other agriculture, Other industrial processes/products, Soils, Waste)"
+WLF,Wallis and Futuna,Micro-Entity (< 6 non-zero kept sub-sectors),5,"Reporting fewer than 6 non-zero kept sub-sector features (5 active: Livestock, Other agriculture, Other industrial processes/products, Soils, Waste)"

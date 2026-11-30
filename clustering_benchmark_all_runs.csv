@@ -1,165 +1,109 @@
-Algorithm,Family,Config,k,Silhouette,Davies-Bouldin,Calinski-Harabasz,Rule1_Passed,Rule2_Passed,Valid,Min_Cluster_Size,Largest_Cluster_Share,Noise_Count,Rejection_Reason
-K-Means,K-Means,k=2,2,0.2992683282,1.1806171086,103.7865173064,True,True,True,84,0.5882352941,0,None
-K-Means,K-Means,k=3,3,0.2834560838,1.2083163753,92.9600884561,True,True,True,26,0.5294117647,0,None
-K-Means,K-Means,k=4,4,0.2956348465,0.9978084883,81.1788251975,False,True,False,3,0.5343137255,0,Cluster size < 5 (min: 3)
-K-Means,K-Means,k=5,5,0.3041578836,1.0521267355,74.2846126646,False,True,False,3,0.5245098039,0,Cluster size < 5 (min: 3)
-K-Means,K-Means,k=6,6,0.2170560559,1.1734908678,69.8703013789,False,True,False,3,0.3823529412,0,Cluster size < 5 (min: 3)
-K-Means,K-Means,k=7,7,0.2340373807,1.1036525829,69.6680700414,False,True,False,3,0.2549019608,0,Cluster size < 5 (min: 3)
-K-Means,K-Means,k=8,8,0.2245680636,1.0185259347,69.0611723967,False,True,False,1,0.2450980392,0,Cluster size < 5 (min: 1)
-K-Means,K-Means,k=9,9,0.2068000378,1.1184406100,65.2728619353,False,True,False,1,0.2450980392,0,Cluster size < 5 (min: 1)
-K-Means,K-Means,k=10,10,0.2279562225,0.9536175036,69.4860848658,False,True,False,1,0.2205882353,0,Cluster size < 5 (min: 1)
-GMM (full),GMM,"k=2, cov=full",2,0.2955264423,1.5907540387,49.1547853718,True,False,False,43,0.7892156863,0,Largest cluster share 78.9% > 60%
-GMM (full),GMM,"k=3, cov=full",3,0.3104659146,1.5593009168,44.9087941145,True,False,False,18,0.7843137255,0,Largest cluster share 78.4% > 60%
-GMM (full),GMM,"k=4, cov=full",4,0.2843423654,3.3769454473,30.9149127995,True,False,False,6,0.7892156863,0,Largest cluster share 78.9% > 60%
-GMM (full),GMM,"k=5, cov=full",5,0.1530774793,4.4412005153,26.9871344694,True,True,True,6,0.3921568627,0,None
-GMM (full),GMM,"k=6, cov=full",6,0.2284635082,1.9149274972,38.0570531684,False,True,False,4,0.5000000000,0,Cluster size < 5 (min: 4)
-GMM (full),GMM,"k=7, cov=full",7,0.1688361126,1.6784325236,35.5071020884,False,True,False,2,0.4411764706,0,Cluster size < 5 (min: 2)
-GMM (full),GMM,"k=8, cov=full",8,0.1189853172,1.4751272922,32.8054177685,False,True,False,1,0.2794117647,0,Cluster size < 5 (min: 1)
-GMM (full),GMM,"k=9, cov=full",9,0.0846372786,1.5708250689,27.8462549614,False,True,False,1,0.2647058824,0,Cluster size < 5 (min: 1)
-GMM (full),GMM,"k=10, cov=full",10,0.0912661234,1.6101648806,26.3927962634,False,True,False,1,0.2843137255,0,Cluster size < 5 (min: 1)
-GMM (diag),GMM,"k=2, cov=diag",2,0.4696373927,1.0829574058,77.3411227580,True,False,False,23,0.8872549020,0,Largest cluster share 88.7% > 60%
-GMM (diag),GMM,"k=3, cov=diag",3,0.2773355662,1.2586516196,85.2364034595,True,True,True,29,0.5392156863,0,None
-GMM (diag),GMM,"k=4, cov=diag",4,0.1479238732,1.3448731161,60.3893325586,True,True,True,29,0.3872549020,0,None
-GMM (diag),GMM,"k=5, cov=diag",5,0.1988143392,1.2112864534,64.6179502411,False,True,False,4,0.3578431373,0,Cluster size < 5 (min: 4)
-GMM (diag),GMM,"k=6, cov=diag",6,0.2041065692,1.4769715835,61.6861434930,False,True,False,4,0.3725490196,0,Cluster size < 5 (min: 4)
-GMM (diag),GMM,"k=7, cov=diag",7,0.2126694342,1.2401233281,63.4402529191,False,True,False,2,0.3774509804,0,Cluster size < 5 (min: 2)
-GMM (diag),GMM,"k=8, cov=diag",8,0.2069012557,1.1055753103,59.9551724085,False,True,False,1,0.3774509804,0,Cluster size < 5 (min: 1)
-GMM (diag),GMM,"k=9, cov=diag",9,0.1767910661,1.2050917703,56.2897171930,False,True,False,1,0.3431372549,0,Cluster size < 5 (min: 1)
-GMM (diag),GMM,"k=10, cov=diag",10,0.1774903985,1.2341860620,54.5258295574,False,True,False,1,0.2303921569,0,Cluster size < 5 (min: 1)
-GMM (tied),GMM,"k=2, cov=tied",2,0.4775416941,0.9088108234,33.3784749535,True,False,False,9,0.9558823529,0,Largest cluster share 95.6% > 60%
-GMM (tied),GMM,"k=3, cov=tied",3,0.2709637468,1.1151889376,66.5955841680,True,False,False,10,0.7009803922,0,Largest cluster share 70.1% > 60%
-GMM (tied),GMM,"k=4, cov=tied",4,0.1976123927,1.4260475126,49.0486361123,True,False,False,7,0.6176470588,0,Largest cluster share 61.8% > 60%
-GMM (tied),GMM,"k=5, cov=tied",5,0.1878694273,1.3207836095,48.4883429992,False,True,False,3,0.5490196078,0,Cluster size < 5 (min: 3)
-GMM (tied),GMM,"k=6, cov=tied",6,0.1496862207,1.2473831168,45.2578542582,False,True,False,3,0.5735294118,0,Cluster size < 5 (min: 3)
-GMM (tied),GMM,"k=7, cov=tied",7,0.2101126875,1.0177679744,59.8342822213,False,True,False,1,0.5000000000,0,Cluster size < 5 (min: 1)
-GMM (tied),GMM,"k=8, cov=tied",8,0.1611231195,0.9874992144,44.7725398851,False,True,False,1,0.4705882353,0,Cluster size < 5 (min: 1)
-GMM (tied),GMM,"k=9, cov=tied",9,0.1451354501,0.9924500414,45.3873665882,False,True,False,1,0.4313725490,0,Cluster size < 5 (min: 1)
-GMM (tied),GMM,"k=10, cov=tied",10,0.1409719038,1.1616596907,49.0857095351,False,True,False,1,0.2892156863,0,Cluster size < 5 (min: 1)
-GMM (spherical),GMM,"k=2, cov=spherical",2,0.4439427639,1.5017189107,57.4105313231,True,False,False,33,0.8382352941,0,Largest cluster share 83.8% > 60%
-GMM (spherical),GMM,"k=3, cov=spherical",3,0.2664298270,1.6812124810,60.2824295209,True,True,True,31,0.5245098039,0,None
-GMM (spherical),GMM,"k=4, cov=spherical",4,0.1431473880,1.6085320505,44.2004993292,True,True,True,17,0.4215686275,0,None
-GMM (spherical),GMM,"k=5, cov=spherical",5,0.1732635279,1.1061713599,60.8999339223,False,True,False,3,0.4215686275,0,Cluster size < 5 (min: 3)
-GMM (spherical),GMM,"k=6, cov=spherical",6,0.1891635268,1.3928410314,55.7203889014,False,True,False,3,0.3872549020,0,Cluster size < 5 (min: 3)
-GMM (spherical),GMM,"k=7, cov=spherical",7,0.2035872771,1.1758680329,64.3931095764,False,True,False,2,0.3725490196,0,Cluster size < 5 (min: 2)
-GMM (spherical),GMM,"k=8, cov=spherical",8,0.2149062149,0.9514757303,60.4032189819,False,True,False,1,0.4264705882,0,Cluster size < 5 (min: 1)
-GMM (spherical),GMM,"k=9, cov=spherical",9,0.1834563069,0.9803403886,56.0418203642,False,True,False,1,0.4656862745,0,Cluster size < 5 (min: 1)
-GMM (spherical),GMM,"k=10, cov=spherical",10,0.1897972786,1.0934106435,54.7698933436,False,True,False,1,0.2990196078,0,Cluster size < 5 (min: 1)
-Agglomerative (ward),Agglomerative,"k=2, linkage=ward",2,0.4664828690,0.9717270608,74.4288932583,True,False,False,19,0.9068627451,0,Largest cluster share 90.7% > 60%
-Agglomerative (ward),Agglomerative,"k=3, linkage=ward",3,0.2770336804,1.2006602285,77.2709912682,True,False,False,19,0.6715686275,0,Largest cluster share 67.2% > 60%
-Agglomerative (ward),Agglomerative,"k=4, linkage=ward",4,0.1527008215,1.5157373468,67.4199604085,True,True,True,19,0.4264705882,0,None
-Agglomerative (ward),Agglomerative,"k=5, linkage=ward",5,0.1686883355,1.2889776109,65.7900036616,False,True,False,3,0.4264705882,0,Cluster size < 5 (min: 3)
-Agglomerative (ward),Agglomerative,"k=6, linkage=ward",6,0.1882517103,1.1753516583,64.0258891226,False,True,False,3,0.4264705882,0,Cluster size < 5 (min: 3)
-Agglomerative (ward),Agglomerative,"k=7, linkage=ward",7,0.1909747003,1.0248476423,62.2770618322,False,True,False,1,0.4264705882,0,Cluster size < 5 (min: 1)
-Agglomerative (ward),Agglomerative,"k=8, linkage=ward",8,0.1957580452,1.0612132158,62.4187869876,False,True,False,1,0.2450980392,0,Cluster size < 5 (min: 1)
-Agglomerative (ward),Agglomerative,"k=9, linkage=ward",9,0.2014019317,0.9478741076,63.3939386811,False,True,False,1,0.2450980392,0,Cluster size < 5 (min: 1)
-Agglomerative (ward),Agglomerative,"k=10, linkage=ward",10,0.1937659305,0.9635069520,62.7832891681,False,True,False,1,0.2450980392,0,Cluster size < 5 (min: 1)
-Agglomerative (average),Agglomerative,"k=2, linkage=average",2,0.6152926472,0.6393027525,30.3260499885,False,False,False,3,0.9852941176,0,Cluster size < 5 (min: 3); Largest cluster share 98.5% > 60%
-Agglomerative (average),Agglomerative,"k=3, linkage=average",3,0.5646843494,0.5194971181,20.2420285744,False,False,False,1,0.9803921569,0,Cluster size < 5 (min: 1); Largest cluster share 98.0% > 60%
-Agglomerative (average),Agglomerative,"k=4, linkage=average",4,0.5227324520,0.5177765926,22.6752592511,False,False,False,1,0.9656862745,0,Cluster size < 5 (min: 1); Largest cluster share 96.6% > 60%
-Agglomerative (average),Agglomerative,"k=5, linkage=average",5,0.4876955174,0.4055445890,18.6139326298,False,False,False,1,0.9656862745,0,Cluster size < 5 (min: 1); Largest cluster share 96.6% > 60%
-Agglomerative (average),Agglomerative,"k=6, linkage=average",6,0.3837058923,0.6758519379,37.4419279631,False,False,False,1,0.8382352941,0,Cluster size < 5 (min: 1); Largest cluster share 83.8% > 60%
-Agglomerative (average),Agglomerative,"k=7, linkage=average",7,0.2866901847,0.6485576725,32.1148061278,False,False,False,1,0.8333333333,0,Cluster size < 5 (min: 1); Largest cluster share 83.3% > 60%
-Agglomerative (average),Agglomerative,"k=8, linkage=average",8,0.2842121970,0.6663792151,31.8769730594,False,False,False,1,0.8333333333,0,Cluster size < 5 (min: 1); Largest cluster share 83.3% > 60%
-Agglomerative (average),Agglomerative,"k=9, linkage=average",9,0.2651619547,0.6884379833,29.3882352788,False,False,False,1,0.8333333333,0,Cluster size < 5 (min: 1); Largest cluster share 83.3% > 60%
-Agglomerative (average),Agglomerative,"k=10, linkage=average",10,0.2125928698,0.7667355936,27.4897264258,False,False,False,1,0.8186274510,0,Cluster size < 5 (min: 1); Largest cluster share 81.9% > 60%
-Agglomerative (complete),Agglomerative,"k=2, linkage=complete",2,0.3972201777,1.1132462871,79.3140974528,True,False,False,29,0.8578431373,0,Largest cluster share 85.8% > 60%
-Agglomerative (complete),Agglomerative,"k=3, linkage=complete",3,0.4033034294,0.9080140864,57.1454469060,False,False,False,3,0.8431372549,0,Cluster size < 5 (min: 3); Largest cluster share 84.3% > 60%
-Agglomerative (complete),Agglomerative,"k=4, linkage=complete",4,0.3822301944,0.7630300368,45.4752742322,False,False,False,1,0.8431372549,0,Cluster size < 5 (min: 1); Largest cluster share 84.3% > 60%
-Agglomerative (complete),Agglomerative,"k=5, linkage=complete",5,0.3864510362,0.6653994126,39.4306002393,False,False,False,1,0.8382352941,0,Cluster size < 5 (min: 1); Largest cluster share 83.8% > 60%
-Agglomerative (complete),Agglomerative,"k=6, linkage=complete",6,0.2493140208,0.7438701356,50.1984431868,False,False,False,1,0.7107843137,0,Cluster size < 5 (min: 1); Largest cluster share 71.1% > 60%
-Agglomerative (complete),Agglomerative,"k=7, linkage=complete",7,0.2342762608,0.7685787747,50.8107550540,False,False,False,1,0.7107843137,0,Cluster size < 5 (min: 1); Largest cluster share 71.1% > 60%
-Agglomerative (complete),Agglomerative,"k=8, linkage=complete",8,0.1118569211,1.0213367413,48.3475903950,False,True,False,1,0.5784313725,0,Cluster size < 5 (min: 1)
-Agglomerative (complete),Agglomerative,"k=9, linkage=complete",9,0.1135324978,0.9800254058,47.6518960496,False,True,False,1,0.5784313725,0,Cluster size < 5 (min: 1)
-Agglomerative (complete),Agglomerative,"k=10, linkage=complete",10,0.1594998066,0.9750811226,57.9871546826,False,True,False,1,0.3088235294,0,Cluster size < 5 (min: 1)
-DBSCAN,DBSCAN,"eps=0.2, min_samples=2",5,-0.4159429207,1.4529289793,1.5394078925,False,True,False,2,0.0147058824,192,Cluster size < 5 (min: 2); Noise > 10% (192/204 = 94.1%)
-DBSCAN,DBSCAN,"eps=0.2, min_samples=3",2,-0.1812353706,1.2976900367,2.4190271829,False,True,False,3,0.0147058824,198,Cluster size < 5 (min: 3); Noise > 10% (198/204 = 97.1%)
-DBSCAN,DBSCAN,"eps=0.2, min_samples=4",0,-1.0000000000,999.0000000000,0.0000000000,False,True,False,0,0.0000000000,204,Fewer than 2 dense clusters (0); Cluster size < 5 (min: 0); Noise > 10% (204/204 = 100.0%)
-DBSCAN,DBSCAN,"eps=0.2, min_samples=5",0,-1.0000000000,999.0000000000,0.0000000000,False,True,False,0,0.0000000000,204,Fewer than 2 dense clusters (0); Cluster size < 5 (min: 0); Noise > 10% (204/204 = 100.0%)
-DBSCAN,DBSCAN,"eps=0.3, min_samples=2",18,-0.3540022332,1.9430994576,1.1369477130,False,True,False,2,0.0245098039,161,Cluster size < 5 (min: 2); Noise > 10% (161/204 = 78.9%)
-DBSCAN,DBSCAN,"eps=0.3, min_samples=3",4,-0.3762163484,1.8995058065,2.5077069016,False,True,False,3,0.0245098039,189,Cluster size < 5 (min: 3); Noise > 10% (189/204 = 92.6%)
-DBSCAN,DBSCAN,"eps=0.3, min_samples=4",2,-0.2981351698,1.4852263752,2.8961220015,False,True,False,4,0.0245098039,195,Cluster size < 5 (min: 4); Noise > 10% (195/204 = 95.6%)
-DBSCAN,DBSCAN,"eps=0.3, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,True,False,5,0.0245098039,199,Fewer than 2 dense clusters (1); Noise > 10% (199/204 = 97.5%)
-DBSCAN,DBSCAN,"eps=0.4, min_samples=2",23,-0.1776992064,2.1984524526,1.7793435099,False,True,False,2,0.0441176471,119,Cluster size < 5 (min: 2); Noise > 10% (119/204 = 58.3%)
-DBSCAN,DBSCAN,"eps=0.4, min_samples=3",12,-0.2612691080,2.7067699051,2.0704368901,False,True,False,3,0.0441176471,141,Cluster size < 5 (min: 3); Noise > 10% (141/204 = 69.1%)
-DBSCAN,DBSCAN,"eps=0.4, min_samples=4",8,-0.3121236399,2.4799629413,2.5172716677,False,True,False,4,0.0343137255,161,Cluster size < 5 (min: 4); Noise > 10% (161/204 = 78.9%)
-DBSCAN,DBSCAN,"eps=0.4, min_samples=5",3,-0.3036278569,1.7202899319,3.0741544595,False,True,False,5,0.0343137255,187,Noise > 10% (187/204 = 91.7%)
-DBSCAN,DBSCAN,"eps=0.5, min_samples=2",24,-0.0660372826,2.6260483729,2.5335328668,False,True,False,2,0.1617647059,75,Cluster size < 5 (min: 2); Noise > 10% (75/204 = 36.8%)
-DBSCAN,DBSCAN,"eps=0.5, min_samples=3",11,-0.1134993784,2.9720790266,3.7514874641,False,True,False,3,0.1617647059,101,Cluster size < 5 (min: 3); Noise > 10% (101/204 = 49.5%)
-DBSCAN,DBSCAN,"eps=0.5, min_samples=4",9,-0.1339642214,3.1295392901,3.4238146752,False,True,False,4,0.1568627451,117,Cluster size < 5 (min: 4); Noise > 10% (117/204 = 57.4%)
-DBSCAN,DBSCAN,"eps=0.5, min_samples=5",7,-0.1826940246,3.0926443988,2.8198072080,False,True,False,5,0.1421568627,134,Noise > 10% (134/204 = 65.7%)
-DBSCAN,DBSCAN,"eps=0.6, min_samples=2",7,-0.1757503495,2.4070582419,4.1240945242,False,True,False,2,0.5882352941,59,Cluster size < 5 (min: 2); Noise > 10% (59/204 = 28.9%)
-DBSCAN,DBSCAN,"eps=0.6, min_samples=3",4,-0.1528111505,3.5632607826,4.6604094306,False,True,False,4,0.5882352941,65,Cluster size < 5 (min: 4); Noise > 10% (65/204 = 31.9%)
-DBSCAN,DBSCAN,"eps=0.6, min_samples=4",5,-0.1711859574,3.1177151910,4.2918032560,False,True,False,4,0.5490196078,70,Cluster size < 5 (min: 4); Noise > 10% (70/204 = 34.3%)
-DBSCAN,DBSCAN,"eps=0.6, min_samples=5",8,-0.1490229601,4.0896815730,3.6688118408,False,True,False,4,0.1764705882,94,Cluster size < 5 (min: 4); Noise > 10% (94/204 = 46.1%)
-DBSCAN,DBSCAN,"eps=0.7, min_samples=2",4,-0.1793612572,2.8726664001,3.5124048243,False,False,False,2,0.7401960784,46,Cluster size < 5 (min: 2); Noise > 10% (46/204 = 22.5%); Largest cluster share 74.0% > 60%
-DBSCAN,DBSCAN,"eps=0.7, min_samples=3",2,-0.0083139443,3.3959224151,5.4593594573,False,False,False,3,0.7401960784,50,Cluster size < 5 (min: 3); Noise > 10% (50/204 = 24.5%); Largest cluster share 74.0% > 60%
-DBSCAN,DBSCAN,"eps=0.7, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,146,0.7156862745,58,Fewer than 2 dense clusters (1); Noise > 10% (58/204 = 28.4%); Largest cluster share 71.6% > 60%
-DBSCAN,DBSCAN,"eps=0.7, min_samples=5",2,0.1361220026,4.1304426681,5.7225446018,False,False,False,4,0.6813725490,61,Cluster size < 5 (min: 4); Noise > 10% (61/204 = 29.9%); Largest cluster share 68.1% > 60%
-DBSCAN,DBSCAN,"eps=0.8, min_samples=2",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,164,0.8039215686,40,Fewer than 2 dense clusters (1); Noise > 10% (40/204 = 19.6%); Largest cluster share 80.4% > 60%
-DBSCAN,DBSCAN,"eps=0.8, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,164,0.8039215686,40,Fewer than 2 dense clusters (1); Noise > 10% (40/204 = 19.6%); Largest cluster share 80.4% > 60%
-DBSCAN,DBSCAN,"eps=0.8, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,161,0.7892156863,43,Fewer than 2 dense clusters (1); Noise > 10% (43/204 = 21.1%); Largest cluster share 78.9% > 60%
-DBSCAN,DBSCAN,"eps=0.8, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,158,0.7745098039,46,Fewer than 2 dense clusters (1); Noise > 10% (46/204 = 22.5%); Largest cluster share 77.5% > 60%
-DBSCAN,DBSCAN,"eps=0.9, min_samples=2",2,0.3531737436,2.7499782417,10.2082979294,False,False,False,2,0.8382352941,31,Cluster size < 5 (min: 2); Noise > 10% (31/204 = 15.2%); Largest cluster share 83.8% > 60%
-DBSCAN,DBSCAN,"eps=0.9, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,171,0.8382352941,33,Fewer than 2 dense clusters (1); Noise > 10% (33/204 = 16.2%); Largest cluster share 83.8% > 60%
-DBSCAN,DBSCAN,"eps=0.9, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,169,0.8284313725,35,Fewer than 2 dense clusters (1); Noise > 10% (35/204 = 17.2%); Largest cluster share 82.8% > 60%
-DBSCAN,DBSCAN,"eps=0.9, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,169,0.8284313725,35,Fewer than 2 dense clusters (1); Noise > 10% (35/204 = 17.2%); Largest cluster share 82.8% > 60%
-DBSCAN,DBSCAN,"eps=1.0, min_samples=2",4,0.3075778298,2.4700236611,7.4616574055,False,False,False,2,0.8529411765,24,Cluster size < 5 (min: 2); Noise > 10% (24/204 = 11.8%); Largest cluster share 85.3% > 60%
-DBSCAN,DBSCAN,"eps=1.0, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,174,0.8529411765,30,Fewer than 2 dense clusters (1); Noise > 10% (30/204 = 14.7%); Largest cluster share 85.3% > 60%
-DBSCAN,DBSCAN,"eps=1.0, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,173,0.8480392157,31,Fewer than 2 dense clusters (1); Noise > 10% (31/204 = 15.2%); Largest cluster share 84.8% > 60%
-DBSCAN,DBSCAN,"eps=1.0, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,173,0.8480392157,31,Fewer than 2 dense clusters (1); Noise > 10% (31/204 = 15.2%); Largest cluster share 84.8% > 60%
-DBSCAN,DBSCAN,"eps=1.1, min_samples=2",4,0.3296734534,2.5926724808,8.2354814618,False,False,False,2,0.8578431373,22,Cluster size < 5 (min: 2); Noise > 10% (22/204 = 10.8%); Largest cluster share 85.8% > 60%
-DBSCAN,DBSCAN,"eps=1.1, min_samples=3",2,0.3599928103,2.6738241207,11.9127330610,False,False,False,3,0.8578431373,26,Cluster size < 5 (min: 3); Noise > 10% (26/204 = 12.7%); Largest cluster share 85.8% > 60%
-DBSCAN,DBSCAN,"eps=1.1, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,175,0.8578431373,29,Fewer than 2 dense clusters (1); Noise > 10% (29/204 = 14.2%); Largest cluster share 85.8% > 60%
-DBSCAN,DBSCAN,"eps=1.1, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,175,0.8578431373,29,Fewer than 2 dense clusters (1); Noise > 10% (29/204 = 14.2%); Largest cluster share 85.8% > 60%
-DBSCAN,DBSCAN,"eps=1.2, min_samples=2",3,0.3636327031,2.7852980179,11.4220809472,False,False,False,3,0.8725490196,19,Cluster size < 5 (min: 3); Largest cluster share 87.3% > 60%
-DBSCAN,DBSCAN,"eps=1.2, min_samples=3",3,0.3636327031,2.7852980179,11.4220809472,False,False,False,3,0.8725490196,19,Cluster size < 5 (min: 3); Largest cluster share 87.3% > 60%
-DBSCAN,DBSCAN,"eps=1.2, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,178,0.8725490196,26,Fewer than 2 dense clusters (1); Noise > 10% (26/204 = 12.7%); Largest cluster share 87.3% > 60%
-DBSCAN,DBSCAN,"eps=1.2, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,178,0.8725490196,26,Fewer than 2 dense clusters (1); Noise > 10% (26/204 = 12.7%); Largest cluster share 87.3% > 60%
-DBSCAN,DBSCAN,"eps=1.3, min_samples=2",2,0.4233081753,2.9293255894,17.3241558865,True,False,False,7,0.9068627451,12,Largest cluster share 90.7% > 60%
-DBSCAN,DBSCAN,"eps=1.3, min_samples=3",2,0.4233081753,2.9293255894,17.3241558865,True,False,False,7,0.9068627451,12,Largest cluster share 90.7% > 60%
-DBSCAN,DBSCAN,"eps=1.3, min_samples=4",2,0.4186761466,3.0526895647,12.8073988854,False,False,False,4,0.9019607843,16,Cluster size < 5 (min: 4); Largest cluster share 90.2% > 60%
-DBSCAN,DBSCAN,"eps=1.3, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,183,0.8970588235,21,Fewer than 2 dense clusters (1); Noise > 10% (21/204 = 10.3%); Largest cluster share 89.7% > 60%
-DBSCAN,DBSCAN,"eps=1.4, min_samples=2",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,195,0.9558823529,9,Fewer than 2 dense clusters (1); Largest cluster share 95.6% > 60%
-DBSCAN,DBSCAN,"eps=1.4, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,195,0.9558823529,9,Fewer than 2 dense clusters (1); Largest cluster share 95.6% > 60%
-DBSCAN,DBSCAN,"eps=1.4, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,195,0.9558823529,9,Fewer than 2 dense clusters (1); Largest cluster share 95.6% > 60%
-DBSCAN,DBSCAN,"eps=1.4, min_samples=5",2,0.4425529034,2.2099758555,17.0592647462,False,False,False,4,0.9215686275,12,Cluster size < 5 (min: 4); Largest cluster share 92.2% > 60%
-DBSCAN,DBSCAN,"eps=1.5, min_samples=2",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.5, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.5, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.5, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.6, min_samples=2",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.6, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.6, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.6, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.7, min_samples=2",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.7, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.7, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.7, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.8, min_samples=2",2,0.5095872492,1.9887281616,11.0373813397,False,False,False,2,0.9607843137,6,Cluster size < 5 (min: 2); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.8, min_samples=3",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.8, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.8, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.9, min_samples=2",2,0.5108654461,1.3507894943,18.5014977211,False,False,False,3,0.9607843137,5,Cluster size < 5 (min: 3); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.9, min_samples=3",2,0.5108654461,1.3507894943,18.5014977211,False,False,False,3,0.9607843137,5,Cluster size < 5 (min: 3); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.9, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=1.9, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,196,0.9607843137,8,Fewer than 2 dense clusters (1); Largest cluster share 96.1% > 60%
-DBSCAN,DBSCAN,"eps=2.0, min_samples=2",2,0.5411211467,1.1115559514,19.5929893305,False,False,False,3,0.9705882353,3,Cluster size < 5 (min: 3); Largest cluster share 97.1% > 60%
-DBSCAN,DBSCAN,"eps=2.0, min_samples=3",2,0.5411211467,1.1115559514,19.5929893305,False,False,False,3,0.9705882353,3,Cluster size < 5 (min: 3); Largest cluster share 97.1% > 60%
-DBSCAN,DBSCAN,"eps=2.0, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,198,0.9705882353,6,Fewer than 2 dense clusters (1); Largest cluster share 97.1% > 60%
-DBSCAN,DBSCAN,"eps=2.0, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,198,0.9705882353,6,Fewer than 2 dense clusters (1); Largest cluster share 97.1% > 60%
-DBSCAN,DBSCAN,"eps=2.1, min_samples=2",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.1, min_samples=3",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.1, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.1, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.2, min_samples=2",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.2, min_samples=3",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.2, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.2, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.3, min_samples=2",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.3, min_samples=3",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.3, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.3, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.4, min_samples=2",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.4, min_samples=3",2,0.5472841349,1.3452536208,15.5288841828,False,False,False,3,0.9754901961,2,Cluster size < 5 (min: 3); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.4, min_samples=4",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
-DBSCAN,DBSCAN,"eps=2.4, min_samples=5",1,-1.0000000000,999.0000000000,0.0000000000,False,False,False,199,0.9754901961,5,Fewer than 2 dense clusters (1); Largest cluster share 97.5% > 60%
+Algorithm,Config,k,Silhouette,Davies-Bouldin,Calinski-Harabasz,Gap,BIC,Bootstrap_ARI_mean,Bootstrap_ARI_p5,Min_Cluster_Size,Largest_Cluster_Share,Noise_Count,Valid,Rejection_Reason,Global_Rank,Family_Rank
+K-Means,k=2,2,0.2429603141,1.6310678537,72.4645554974,0.9842091191,,0.8694249776,0.6581015321,103,0.5164319249,0,True,None,8.0000000000,4.0000000000
+K-Means,k=3,3,0.2512780201,1.4887606857,64.4983899508,1.1134039789,,0.8876858943,0.7103038738,43,0.4553990610,0,True,None,1.0000000000,1.0000000000
+K-Means,k=4,4,0.2146752200,1.7603095762,54.5531280942,1.1676886851,,0.7990933716,0.5659960648,41,0.3521126761,0,True,None,16.0000000000,8.0000000000
+K-Means,k=5,5,0.1944787410,1.7577028859,46.3835576814,1.1926913455,,0.6874818701,0.5272949454,21,0.2723004695,0,True,None,19.0000000000,9.0000000000
+K-Means,k=6,6,0.2163727980,1.4917382813,44.7219338043,1.2590581432,,0.6937354788,0.4774161651,5,0.2910798122,0,True,None,2.0000000000,2.0000000000
+K-Means,k=7,7,0.2053120578,1.5014115436,41.1993096207,1.2876659383,,0.6174154852,0.4414005324,5,0.1971830986,0,True,None,6.0000000000,3.0000000000
+K-Means,k=8,8,0.1765101740,1.5348571008,39.0028302466,1.3229793292,,0.5877824986,0.4452983361,5,0.1830985915,0,True,None,13.0000000000,5.0000000000
+K-Means,k=9,9,0.1820433600,1.5823123307,36.2927312497,1.3383410356,,0.6168195499,0.4500056897,5,0.1643192488,0,True,None,15.0000000000,7.0000000000
+K-Means,k=10,10,0.1890812626,1.5877192141,34.9604517607,1.3717259502,,0.6540084540,0.4648249358,5,0.1643192488,0,True,None,14.0000000000,6.0000000000
+GMM (full),"k=2, cov=full",2,0.2222958960,1.8064315815,56.8127313812,0.9397201698,11893.1927415660,0.6694630404,0.4849630555,83,0.6103286385,0,True,None,26.0000000000,9.0000000000
+GMM (full),"k=3, cov=full",3,0.2345244612,1.6292263057,54.3636215603,1.0680401813,12514.6845510080,0.6079989383,0.4550054091,48,0.5258215962,0,True,None,17.0000000000,5.0000000000
+GMM (full),"k=4, cov=full",4,0.1902409180,1.9585118843,44.2035851607,1.1009681469,12388.7919302541,0.5275173624,0.3378999338,23,0.3849765258,0,True,None,45.0000000000,22.0000000000
+GMM (full),"k=5, cov=full",5,0.1922938539,1.9600083531,42.8446423503,1.1717444297,12869.7038713453,0.4942250019,0.3062068421,17,0.3615023474,0,True,None,42.0000000000,20.0000000000
+GMM (full),"k=6, cov=full",6,0.1498710289,1.8754864525,38.7669419401,1.1990677774,13803.6104852810,0.3713952700,0.2584662541,26,0.2676056338,0,True,None,56.0000000000,31.0000000000
+GMM (full),"k=7, cov=full",7,0.1464591586,1.7515191621,35.5259130870,1.2212276843,13130.1352323217,0.3215319118,0.2208088871,5,0.2676056338,0,True,None,55.0000000000,30.0000000000
+GMM (full),"k=8, cov=full",8,0.1421607456,1.6938661047,33.6145532569,1.2533249650,12687.8283287613,0.2998495930,0.2092302148,5,0.1971830986,0,True,None,53.0000000000,28.0000000000
+GMM (full),"k=9, cov=full",9,0.1459538067,1.6110874115,30.8569720181,1.2575736638,12785.3066217763,0.2864804121,0.1634418327,3,0.1971830986,0,True,None,49.0000000000,24.0000000000
+GMM (full),"k=10, cov=full",10,0.1538990941,1.6036966017,31.0277532813,1.3100348073,13031.4775884042,0.2745180123,0.1618427851,3,0.2018779343,0,True,None,44.0000000000,21.0000000000
+GMM (diag),"k=2, cov=diag",2,0.2259979188,1.6851113723,65.2749536220,0.9627496312,15992.6923235547,0.8067251009,0.4831271400,99,0.5352112676,0,True,None,11.0000000000,4.0000000000
+GMM (diag),"k=3, cov=diag",3,0.2378697297,1.6145197322,57.2776635123,1.0866777386,15441.5482153276,0.8443818886,0.5797506800,38,0.4553990610,0,True,None,7.0000000000,3.0000000000
+GMM (diag),"k=4, cov=diag",4,0.2117847951,2.3609871221,41.8076481081,1.0908180533,15113.1571299970,0.6881378177,0.4644216402,24,0.4084507042,0,True,None,33.0000000000,13.0000000000
+GMM (diag),"k=5, cov=diag",5,0.1747024354,2.2906745272,34.5838997766,1.1006582978,14834.8240088114,0.5856350649,0.4304812724,20,0.3286384977,0,True,None,58.0000000000,32.0000000000
+GMM (diag),"k=6, cov=diag",6,0.1269560017,2.2002934579,31.6267360594,1.1295993826,14710.4107500935,0.5438971778,0.3976228060,17,0.3239436620,0,True,None,62.0000000000,35.0000000000
+GMM (diag),"k=7, cov=diag",7,0.1975875637,1.6619193674,36.0337846780,1.2493482737,14270.3038681789,0.6132068419,0.4462689343,5,0.3098591549,0,True,None,24.0000000000,8.0000000000
+GMM (diag),"k=8, cov=diag",8,0.1375159202,1.6835188248,34.6536235436,1.2929843096,14544.0838989558,0.5350042701,0.4030922118,5,0.2065727700,0,True,None,41.0000000000,19.0000000000
+GMM (diag),"k=9, cov=diag",9,0.1439788268,1.5991072470,32.1755870524,1.3039521683,14440.8711827627,0.5369825469,0.3972483077,3,0.2159624413,0,True,None,36.0000000000,15.0000000000
+GMM (diag),"k=10, cov=diag",10,0.1409430639,1.7501271922,29.2993998630,1.3003276890,14518.0825127224,0.4976335109,0.3548311831,3,0.1877934272,0,True,None,50.0000000000,25.0000000000
+GMM (tied),"k=2, cov=tied",2,0.2221985363,1.7391183758,63.3917427592,0.9584046390,12256.8225748129,0.7232493782,0.3749147546,106,0.5023474178,0,True,None,18.0000000000,6.0000000000
+GMM (tied),"k=3, cov=tied",3,0.2089600113,1.8615395253,47.4958583187,1.0287191618,12062.7451295003,0.5536013041,0.3029336319,44,0.4976525822,0,True,None,39.0000000000,17.0000000000
+GMM (tied),"k=4, cov=tied",4,0.1991768001,1.7899208655,38.6607918917,1.0612493734,11916.7979399642,0.5910463621,0.2889769599,11,0.3708920188,0,True,None,40.0000000000,18.0000000000
+GMM (tied),"k=5, cov=tied",5,0.1824688233,1.8736815082,36.0255851866,1.1159045321,12036.2805025073,0.5953547888,0.2705646663,6,0.3708920188,0,True,None,46.0000000000,23.0000000000
+GMM (tied),"k=6, cov=tied",6,0.1605238876,1.7492143496,35.6986396001,1.1776997188,12377.6363824949,0.4330502264,0.3194463047,8,0.2347417840,0,True,None,51.0000000000,26.0000000000
+GMM (tied),"k=7, cov=tied",7,0.1492329096,1.7715899387,32.1376685450,1.1907038836,11934.2799415942,0.4700433514,0.3484613234,5,0.2112676056,0,True,None,59.0000000000,33.0000000000
+GMM (tied),"k=8, cov=tied",8,0.1283769315,1.7384211742,28.5371527811,1.1899481221,11868.0358829213,0.4362775721,0.3033294184,5,0.2863849765,0,True,None,61.0000000000,34.0000000000
+GMM (tied),"k=9, cov=tied",9,0.1257195825,1.7023828292,25.5101213395,,11834.6055102849,,,2,0.2723004695,0,False,Min cluster size 2 < 3,,
+GMM (tied),"k=10, cov=tied",10,0.1394095434,1.7144614448,27.7124260048,1.2693450689,11907.4190526495,0.4993491944,0.4092704413,3,0.1877934272,0,True,None,54.0000000000,29.0000000000
+GMM (spherical),"k=2, cov=spherical",2,0.2182265690,1.5447539105,65.8598784527,0.9609021831,16896.4117318966,0.8705246538,0.2211124517,77,0.6384976526,0,True,None,4.0000000000,1.0000000000
+GMM (spherical),"k=3, cov=spherical",3,0.2246994282,1.5631717795,58.6707714158,1.0825736032,16496.4249201408,0.8036759951,0.5028877396,37,0.4694835681,0,True,None,5.0000000000,2.0000000000
+GMM (spherical),"k=4, cov=spherical",4,0.2131949128,1.8122869533,52.6147224512,1.1562623141,16361.9862671791,0.6778464083,0.4655780412,36,0.3333333333,0,True,None,22.0000000000,7.0000000000
+GMM (spherical),"k=5, cov=spherical",5,0.1672867679,1.7882399053,43.2157846486,1.1626052130,16264.0832603823,0.5948965083,0.4043600152,15,0.3333333333,0,True,None,38.0000000000,16.0000000000
+GMM (spherical),"k=6, cov=spherical",6,0.1019369772,1.7689012376,38.1792499510,1.1813522054,16060.0424491972,0.5241635057,0.3672725085,15,0.2347417840,0,True,None,52.0000000000,27.0000000000
+GMM (spherical),"k=7, cov=spherical",7,0.1300559447,1.5630568704,38.4244494259,1.2515633039,15855.7423704484,0.5373736809,0.3923028330,5,0.2582159624,0,True,None,34.0000000000,14.0000000000
+GMM (spherical),"k=8, cov=spherical",8,0.1379115919,1.5548056576,36.7118096570,1.2896668052,15655.2337282860,0.5601121405,0.4237079801,5,0.2488262911,0,True,None,30.0000000000,11.0000000000
+GMM (spherical),"k=9, cov=spherical",9,0.1463090928,1.4690048061,33.4441316256,1.2915400078,15719.9096817680,0.5545152058,0.3851765875,3,0.2582159624,0,True,None,28.0000000000,10.0000000000
+GMM (spherical),"k=10, cov=spherical",10,0.1414600213,1.4603493294,31.0768111984,1.2970254369,15726.9651027723,0.5305805489,0.3861380216,3,0.2535211268,0,True,None,32.0000000000,12.0000000000
+Agglomerative (ward),"k=2, linkage=ward",2,0.2160598861,1.5749509562,64.6867092633,0.9869413810,,0.6551520947,0.2964858224,79,0.6291079812,0,True,None,12.0000000000,4.0000000000
+Agglomerative (ward),"k=3, linkage=ward",3,0.2223376558,1.5752104216,56.9194722094,1.1061591788,,0.6185699547,0.4189655491,35,0.4647887324,0,True,None,9.0000000000,2.0000000000
+Agglomerative (ward),"k=4, linkage=ward",4,0.2114276774,1.8316970694,49.8587049873,1.1735044932,,0.6601957803,0.4835036027,35,0.3708920188,0,True,None,23.0000000000,7.0000000000
+Agglomerative (ward),"k=5, linkage=ward",5,0.2256629485,1.5374294714,44.7903255428,1.2214220457,,0.6554500520,0.5055259221,5,0.3708920188,0,True,None,3.0000000000,1.0000000000
+Agglomerative (ward),"k=6, linkage=ward",6,0.2047128178,1.5350016158,40.9451982662,1.2566864982,,0.6066475511,0.4751918778,5,0.3051643192,0,True,None,10.0000000000,3.0000000000
+Agglomerative (ward),"k=7, linkage=ward",7,0.2022012030,1.7073633334,38.2526452765,1.2897170812,,0.5926517970,0.4725707843,5,0.3051643192,0,True,None,21.0000000000,6.0000000000
+Agglomerative (ward),"k=8, linkage=ward",8,0.1697588631,1.6645097209,36.2459178617,1.3201675043,,0.5594883735,0.4568161483,5,0.1737089202,0,True,None,27.0000000000,9.0000000000
+Agglomerative (ward),"k=9, linkage=ward",9,0.1723469264,1.6380588515,35.0829083172,1.3555943441,,0.5824101664,0.4692367836,5,0.1737089202,0,True,None,25.0000000000,8.0000000000
+Agglomerative (ward),"k=10, linkage=ward",10,0.1816921356,1.6548245375,33.8750432312,1.3839996734,,0.6170957146,0.4941921752,5,0.1596244131,0,True,None,20.0000000000,5.0000000000
+Agglomerative (average),"k=2, linkage=average",2,0.2747653435,0.8894900571,11.6753654785,,,,,5,0.9765258216,0,False,Largest cluster share 97.7% > 70%,,
+Agglomerative (average),"k=3, linkage=average",3,0.1620997859,1.0784155899,7.8753232617,,,,,2,0.9671361502,0,False,Min cluster size 2 < 3; Largest cluster share 96.7% > 70%,,
+Agglomerative (average),"k=4, linkage=average",4,0.1094029091,1.2283952689,6.2648129297,,,,,2,0.9577464789,0,False,Min cluster size 2 < 3; Largest cluster share 95.8% > 70%,,
+Agglomerative (average),"k=5, linkage=average",5,0.0995497043,1.4213645910,7.2647601107,,,,,2,0.9154929577,0,False,Min cluster size 2 < 3; Largest cluster share 91.5% > 70%,,
+Agglomerative (average),"k=6, linkage=average",6,0.1840796363,1.3284270365,22.3469496451,,,,,2,0.5868544601,0,False,Min cluster size 2 < 3,,
+Agglomerative (average),"k=7, linkage=average",7,0.1745188258,1.2265932191,19.1342650006,,,,,1,0.5821596244,0,False,Min cluster size 1 < 3,,
+Agglomerative (average),"k=8, linkage=average",8,0.1541085674,1.0506502574,16.6735821536,,,,,1,0.5821596244,0,False,Min cluster size 1 < 3,,
+Agglomerative (average),"k=9, linkage=average",9,0.1527392788,1.0457618820,15.1937928431,,,,,1,0.5821596244,0,False,Min cluster size 1 < 3,,
+Agglomerative (average),"k=10, linkage=average",10,0.1345315346,1.0075972940,13.7879943968,,,,,1,0.5774647887,0,False,Min cluster size 1 < 3,,
+Agglomerative (complete),"k=2, linkage=complete",2,0.2151816175,1.7000151506,62.6319940613,0.9975624050,,0.3972853381,0.0439609768,91,0.5727699531,0,True,None,37.0000000000,13.0000000000
+Agglomerative (complete),"k=3, linkage=complete",3,0.2014270531,1.5072221878,39.8019826535,1.0191211775,,0.4467364972,0.2090439091,6,0.5727699531,0,True,None,35.0000000000,12.0000000000
+Agglomerative (complete),"k=4, linkage=complete",4,0.1893123713,1.7603996390,40.5283518066,1.1247508080,,0.4871655226,0.3145579285,6,0.3990610329,0,True,None,43.0000000000,14.0000000000
+Agglomerative (complete),"k=5, linkage=complete",5,0.1735198770,1.8672806531,35.7122393776,1.1575002459,,0.4868024695,0.3278602792,6,0.3990610329,0,True,None,57.0000000000,17.0000000000
+Agglomerative (complete),"k=6, linkage=complete",6,0.1593267396,1.8091880376,29.8105286105,1.1506043706,,0.4705460515,0.3232502361,3,0.3849765258,0,True,None,60.0000000000,18.0000000000
+Agglomerative (complete),"k=7, linkage=complete",7,0.1645282584,1.6113891104,28.9267642856,1.1908700935,,0.4715762047,0.2953576743,3,0.3849765258,0,True,None,47.0000000000,15.0000000000
+Agglomerative (complete),"k=8, linkage=complete",8,0.1601141261,1.6230442570,28.3034536024,1.2322581203,,0.4542890578,0.3229878388,3,0.3098591549,0,True,None,48.0000000000,16.0000000000
+Agglomerative (complete),"k=9, linkage=complete",9,0.1833264770,1.5702740750,31.1078229000,1.3305550652,,0.5014112941,0.3664137011,3,0.3098591549,0,True,None,29.0000000000,10.0000000000
+Agglomerative (complete),"k=10, linkage=complete",10,0.1893838638,1.5877732352,29.4746048865,1.3474399747,,0.5177995951,0.3838396115,3,0.3098591549,0,True,None,31.0000000000,11.0000000000
+DBSCAN,"eps=1.0, min_samples=2",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=1.0, min_samples=3",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=1.0, min_samples=4",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=1.0, min_samples=5",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=2.0, min_samples=2",7,-0.3362684186,1.2891688828,2.4267411394,,,,,2,0.0140845070,196,False,Min cluster size 2 < 3; Noise 196/213 (92.0%) > 10%,,
+DBSCAN,"eps=2.0, min_samples=3",3,-0.0825665279,0.9997831477,3.7215485725,,,,,3,0.0140845070,204,False,Noise 204/213 (95.8%) > 10%,,
+DBSCAN,"eps=2.0, min_samples=4",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=2.0, min_samples=5",0,-1.0000000000,999.0000000000,0.0000000000,,,,,0,0.0000000000,213,False,Clusters < 2 (0); Min cluster size 0 < 3; Noise 213/213 (100.0%) > 10%,,
+DBSCAN,"eps=3.0, min_samples=2",15,-0.2251036501,1.3263802141,3.5030015203,,,,,2,0.0328638498,163,False,Min cluster size 2 < 3; Noise 163/213 (76.5%) > 10%,,
+DBSCAN,"eps=3.0, min_samples=3",7,-0.2358806800,1.4077665532,4.5530946506,,,,,3,0.0328638498,179,False,Noise 179/213 (84.0%) > 10%,,
+DBSCAN,"eps=3.0, min_samples=4",4,-0.2815824804,1.5912800930,4.0625461163,,,,,4,0.0281690141,192,False,Noise 192/213 (90.1%) > 10%,,
+DBSCAN,"eps=3.0, min_samples=5",2,-0.0581679333,1.1335076275,5.8553753315,,,,,5,0.0281690141,202,False,Noise 202/213 (94.8%) > 10%,,
+DBSCAN,"eps=4.0, min_samples=2",11,-0.1068529674,1.3981760461,7.4173426935,,,,,2,0.1784037559,132,False,Min cluster size 2 < 3; Noise 132/213 (62.0%) > 10%,,
+DBSCAN,"eps=4.0, min_samples=3",6,-0.0343078927,1.4837621292,10.4223703217,,,,,3,0.1784037559,142,False,Noise 142/213 (66.7%) > 10%,,
+DBSCAN,"eps=4.0, min_samples=4",5,-0.0491833119,1.5008837138,11.2166923348,,,,,5,0.1690140845,148,False,Noise 148/213 (69.5%) > 10%,,
+DBSCAN,"eps=4.0, min_samples=5",4,-0.0812206547,1.5944321728,10.9071205881,,,,,7,0.1549295775,156,False,Noise 156/213 (73.2%) > 10%,,
+DBSCAN,"eps=5.0, min_samples=2",16,-0.0250872465,1.4588287704,8.3152226791,,,,,2,0.2535211268,95,False,Min cluster size 2 < 3; Noise 95/213 (44.6%) > 10%,,
+DBSCAN,"eps=5.0, min_samples=3",9,-0.0078582741,1.5773325649,11.2746215341,,,,,3,0.2535211268,109,False,Noise 109/213 (51.2%) > 10%,,
+DBSCAN,"eps=5.0, min_samples=4",4,0.0395963516,1.7312071853,17.6632066219,,,,,9,0.2488262911,125,False,Noise 125/213 (58.7%) > 10%,,
+DBSCAN,"eps=5.0, min_samples=5",4,0.0395963516,1.7312071853,17.6632066219,,,,,9,0.2488262911,125,False,Noise 125/213 (58.7%) > 10%,,
+DBSCAN,"eps=6.0, min_samples=2",11,0.0632981118,1.8152374203,12.8591523252,,,,,2,0.3521126761,62,False,Min cluster size 2 < 3; Noise 62/213 (29.1%) > 10%,,
+DBSCAN,"eps=6.0, min_samples=3",7,0.0675500037,2.0206845085,17.1921459897,,,,,4,0.3521126761,70,False,Noise 70/213 (32.9%) > 10%,,
+DBSCAN,"eps=6.0, min_samples=4",6,0.0931658778,1.8543433219,19.4500317187,,,,,4,0.3427230047,79,False,Noise 79/213 (37.1%) > 10%,,
+DBSCAN,"eps=6.0, min_samples=5",4,0.0849333941,2.1384065495,20.1944744774,,,,,5,0.3239436620,96,False,Noise 96/213 (45.1%) > 10%,,
+DBSCAN,"eps=7.0, min_samples=2",6,-0.0185940292,3.3341527656,6.8975896446,,,,,2,0.7558685446,32,False,Min cluster size 2 < 3; Largest cluster share 75.6% > 70%; Noise 32/213 (15.0%) > 10%,,
+DBSCAN,"eps=7.0, min_samples=3",4,0.0357901327,3.8418744758,8.5596229451,,,,,5,0.7558685446,36,False,Largest cluster share 75.6% > 70%; Noise 36/213 (16.9%) > 10%,,
+DBSCAN,"eps=7.0, min_samples=4",4,0.0129090584,3.7973558108,8.2470786958,,,,,4,0.7276995305,43,False,Largest cluster share 72.8% > 70%; Noise 43/213 (20.2%) > 10%,,
+DBSCAN,"eps=7.0, min_samples=5",2,0.0587449133,5.5722026733,7.5924079052,,,,,6,0.7230046948,53,False,Largest cluster share 72.3% > 70%; Noise 53/213 (24.9%) > 10%,,
+DBSCAN,"eps=8.0, min_samples=2",2,0.1437495430,3.9676104284,7.1491249273,,,,,5,0.8920187793,18,False,Largest cluster share 89.2% > 70%,,
+DBSCAN,"eps=8.0, min_samples=3",2,0.1437495430,3.9676104284,7.1491249273,,,,,5,0.8920187793,18,False,Largest cluster share 89.2% > 70%,,
+DBSCAN,"eps=8.0, min_samples=4",2,0.1496508746,4.4205084613,7.1045376400,,,,,5,0.8732394366,22,False,Largest cluster share 87.3% > 70%; Noise 22/213 (10.3%) > 10%,,
+DBSCAN,"eps=8.0, min_samples=5",2,0.1496508746,4.4205084613,7.1045376400,,,,,5,0.8732394366,22,False,Largest cluster share 87.3% > 70%; Noise 22/213 (10.3%) > 10%,,
+DBSCAN,"eps=9.0, min_samples=2",2,0.1655468682,2.8235468155,7.4296273744,,,,,5,0.9295774648,10,False,Largest cluster share 93.0% > 70%,,
+DBSCAN,"eps=9.0, min_samples=3",2,0.1655468682,2.8235468155,7.4296273744,,,,,5,0.9295774648,10,False,Largest cluster share 93.0% > 70%,,
+DBSCAN,"eps=9.0, min_samples=4",2,0.1759322899,2.5799805676,7.9976482808,,,,,5,0.9248826291,11,False,Largest cluster share 92.5% > 70%,,
+DBSCAN,"eps=9.0, min_samples=5",2,0.1852182570,3.0681237295,7.5130894193,-37.4977007344,,0.2437107663,0.0000000000,5,0.9201877934,12,False,Largest cluster share 92.0% > 70%,,

@@ -1,163 +1,667 @@
 {
-    "surrogate_decision_tree_max_depth_3": {
+    "feature_count": 18,
+    "feature_columns": [
+        "Aviation (domestic)",
+        "Buildings & other",
+        "Chemicals",
+        "Coal mining",
+        "Industry fuel use",
+        "Livestock",
+        "Minerals",
+        "Oil & gas fugitive",
+        "Other agriculture",
+        "Other energy industries",
+        "Other industrial processes/products",
+        "Other transport",
+        "Power & heat",
+        "Rice",
+        "Road transport",
+        "Soils",
+        "Waste",
+        "Other"
+    ],
+    "surrogate_decision_tree": {
+        "max_depth": 3,
+        "min_leaf_samples": 3,
         "global_feature_importance": {
-            "Energy": {
+            "Aviation (domestic)": {
+                "mean_importance": 0.1536776213,
+                "std_importance": 0.0186589779
+            },
+            "Buildings & other": {
                 "mean_importance": 0.0,
                 "std_importance": 0.0
             },
-            "Industry": {
+            "Chemicals": {
                 "mean_importance": 0.0,
                 "std_importance": 0.0
             },
-            "Transport": {
-                "mean_importance": 0.0137254902,
-                "std_importance": 0.0036682916
+            "Coal mining": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
             },
-            "Agriculture": {
-                "mean_importance": 0.4826797386,
-                "std_importance": 0.0270196426
+            "Industry fuel use": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
             },
-            "Buildings": {
-                "mean_importance": 0.0183006536,
-                "std_importance": 0.0064454519
+            "Livestock": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Minerals": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Oil & gas fugitive": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Other agriculture": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Other energy industries": {
+                "mean_importance": 0.3228482003,
+                "std_importance": 0.0266597043
+            },
+            "Other industrial processes/products": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Other transport": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Power & heat": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Rice": {
+                "mean_importance": 0.1676056338,
+                "std_importance": 0.0211058843
+            },
+            "Road transport": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Soils": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Waste": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Other": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
             }
         },
         "per_archetype_feature_importance": {
             "0": {
                 "cluster_id": 0,
-                "archetype_name": "Energy & Industry-Oriented Systems",
-                "sector_importances": {
-                    "Energy": {
+                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
+                        "mean_importance": 0.1004694836,
+                        "std_importance": 0.0180857843
+                    },
+                    "Buildings & other": {
                         "mean_importance": 0.0,
                         "std_importance": 0.0
                     },
-                    "Industry": {
+                    "Chemicals": {
+                        "mean_importance": 0.0560250391,
+                        "std_importance": 0.0136033263
+                    },
+                    "Coal mining": {
                         "mean_importance": 0.0,
                         "std_importance": 0.0
                     },
-                    "Transport": {
-                        "mean_importance": 0.0137254902,
-                        "std_importance": 0.0036682916
+                    "Industry fuel use": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Agriculture": {
-                        "mean_importance": 0.4826797386,
-                        "std_importance": 0.0270196426
+                    "Livestock": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Buildings": {
-                        "mean_importance": 0.0183006536,
-                        "std_importance": 0.0064454519
+                    "Minerals": {
+                        "mean_importance": 0.1455399061,
+                        "std_importance": 0.0136069265
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.0496087637,
+                        "std_importance": 0.0135356454
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Soils": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     }
                 }
             },
             "1": {
                 "cluster_id": 1,
-                "archetype_name": "Agriculture-Dominant Economies",
-                "sector_importances": {
-                    "Energy": {
+                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
                         "mean_importance": 0.0,
                         "std_importance": 0.0
                     },
-                    "Industry": {
+                    "Buildings & other": {
                         "mean_importance": 0.0,
                         "std_importance": 0.0
                     },
-                    "Transport": {
-                        "mean_importance": 0.0137254902,
-                        "std_importance": 0.0036682916
+                    "Chemicals": {
+                        "mean_importance": 0.127543036,
+                        "std_importance": 0.01519287
                     },
-                    "Agriculture": {
-                        "mean_importance": 0.4826797386,
-                        "std_importance": 0.0270196426
+                    "Coal mining": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Buildings": {
-                        "mean_importance": 0.0183006536,
-                        "std_importance": 0.0064454519
+                    "Industry fuel use": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Livestock": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Minerals": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.0253521127,
+                        "std_importance": 0.0073335678
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.1716744914,
+                        "std_importance": 0.0159294206
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Soils": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other": {
+                        "mean_importance": 0.0902973396,
+                        "std_importance": 0.0201635161
+                    }
+                }
+            },
+            "2": {
+                "cluster_id": 2,
+                "archetype_name": "Rice & Coal mining-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Buildings & other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Chemicals": {
+                        "mean_importance": 0.0262910798,
+                        "std_importance": 0.0106093592
+                    },
+                    "Coal mining": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Industry fuel use": {
+                        "mean_importance": 0.0713615023,
+                        "std_importance": 0.0136823117
+                    },
+                    "Livestock": {
+                        "mean_importance": 0.1247261346,
+                        "std_importance": 0.0199436905
+                    },
+                    "Minerals": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.0399061033,
+                        "std_importance": 0.0110270354
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0816901408,
+                        "std_importance": 0.0161090569
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Soils": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     }
                 }
             }
         },
-        "zero_importance_sectors": [
-            "Energy",
-            "Industry"
+        "zero_importance_subsectors": [
+            "Buildings & other",
+            "Chemicals",
+            "Coal mining",
+            "Industry fuel use",
+            "Livestock",
+            "Minerals",
+            "Oil & gas fugitive",
+            "Other agriculture",
+            "Other industrial processes/products",
+            "Other transport",
+            "Power & heat",
+            "Road transport",
+            "Soils",
+            "Waste",
+            "Other"
         ],
-        "zero_importance_note": "Sectors with zero permutation importance (['Energy', 'Industry']) were not selected for orthogonal splits under the max_depth=3 tree capacity constraint. Their non-linear structural variance is captured by the unconstrained Random Forest ensemble comparison."
+        "zero_importance_note": "15 of 18 kept sub-sectors received zero permutation importance in the pruned max_depth=3 surrogate tree because a compact orthogonal tree separates the 3 archetypes using top discriminating splits only. The Random Forest surrogate comparison captures importance across the broader sub-sector feature set."
     },
     "random_forest_surrogate_comparison": {
         "model": "RandomForestClassifier(n_estimators=100, max_depth=5)",
         "rf_train_accuracy": 1.0,
-        "rf_cv_accuracy_5fold": 0.9804878049,
+        "rf_cv_accuracy_5fold": 0.8875968992,
         "global_feature_importance": {
-            "Energy": {
-                "mean_importance": 0.014379085,
-                "std_importance": 0.0055072874
+            "Aviation (domestic)": {
+                "mean_importance": 0.0169014085,
+                "std_importance": 0.0076282051
             },
-            "Industry": {
-                "mean_importance": 0.0032679739,
-                "std_importance": 0.0023108065
+            "Buildings & other": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
             },
-            "Transport": {
-                "mean_importance": 0.0088235294,
-                "std_importance": 0.0019607843
+            "Chemicals": {
+                "mean_importance": 0.023943662,
+                "std_importance": 0.0090184848
             },
-            "Agriculture": {
-                "mean_importance": 0.4710784314,
-                "std_importance": 0.0268893885
+            "Coal mining": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
             },
-            "Buildings": {
-                "mean_importance": 0.0045751634,
-                "std_importance": 0.0033326925
+            "Industry fuel use": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Livestock": {
+                "mean_importance": 0.0006259781,
+                "std_importance": 0.0015959372
+            },
+            "Minerals": {
+                "mean_importance": 0.0075117371,
+                "std_importance": 0.002868592
+            },
+            "Oil & gas fugitive": {
+                "mean_importance": 0.0158059468,
+                "std_importance": 0.0059980494
+            },
+            "Other agriculture": {
+                "mean_importance": 0.0015649452,
+                "std_importance": 0.0022131668
+            },
+            "Other energy industries": {
+                "mean_importance": 0.0388106416,
+                "std_importance": 0.0099173581
+            },
+            "Other industrial processes/products": {
+                "mean_importance": 0.003599374,
+                "std_importance": 0.0019856929
+            },
+            "Other transport": {
+                "mean_importance": 0.0,
+                "std_importance": 0.0
+            },
+            "Power & heat": {
+                "mean_importance": 0.0004694836,
+                "std_importance": 0.0014084507
+            },
+            "Rice": {
+                "mean_importance": 0.0327073552,
+                "std_importance": 0.0080848772
+            },
+            "Road transport": {
+                "mean_importance": 0.0015649452,
+                "std_importance": 0.0022131668
+            },
+            "Soils": {
+                "mean_importance": 0.0045383412,
+                "std_importance": 0.0035306774
+            },
+            "Waste": {
+                "mean_importance": 0.0045383412,
+                "std_importance": 0.0008427488
+            },
+            "Other": {
+                "mean_importance": 0.0026604069,
+                "std_importance": 0.0026233262
             }
         },
         "per_archetype_feature_importance": {
             "0": {
                 "cluster_id": 0,
-                "archetype_name": "Energy & Industry-Oriented Systems",
-                "sector_importances": {
-                    "Energy": {
-                        "mean_importance": 0.014379085,
-                        "std_importance": 0.0055072874
+                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
+                        "mean_importance": 0.0226917058,
+                        "std_importance": 0.0064239048
                     },
-                    "Industry": {
-                        "mean_importance": 0.0032679739,
-                        "std_importance": 0.0023108065
+                    "Buildings & other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Transport": {
-                        "mean_importance": 0.0088235294,
-                        "std_importance": 0.0019607843
+                    "Chemicals": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Agriculture": {
-                        "mean_importance": 0.4709150327,
-                        "std_importance": 0.0267575026
+                    "Coal mining": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Buildings": {
-                        "mean_importance": 0.0045751634,
-                        "std_importance": 0.0033326925
+                    "Industry fuel use": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Livestock": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Minerals": {
+                        "mean_importance": 0.023943662,
+                        "std_importance": 0.0061032864
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.013771518,
+                        "std_importance": 0.0059302959
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0059467919,
+                        "std_importance": 0.0038205182
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.0004694836,
+                        "std_importance": 0.0014084507
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0029733959,
+                        "std_importance": 0.0033160595
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.0015649452,
+                        "std_importance": 0.0022131668
+                    },
+                    "Soils": {
+                        "mean_importance": 0.0025039124,
+                        "std_importance": 0.0023421955
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     }
                 }
             },
             "1": {
                 "cluster_id": 1,
-                "archetype_name": "Agriculture-Dominant Economies",
-                "sector_importances": {
-                    "Energy": {
-                        "mean_importance": 0.014379085,
-                        "std_importance": 0.0055072874
+                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
+                        "mean_importance": 0.0042253521,
+                        "std_importance": 0.0025282464
                     },
-                    "Industry": {
-                        "mean_importance": 0.0032679739,
-                        "std_importance": 0.0023108065
+                    "Buildings & other": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
                     },
-                    "Transport": {
-                        "mean_importance": 0.0088235294,
-                        "std_importance": 0.0019607843
+                    "Chemicals": {
+                        "mean_importance": 0.0264475743,
+                        "std_importance": 0.0095820153
                     },
-                    "Agriculture": {
-                        "mean_importance": 0.4710784314,
-                        "std_importance": 0.0268893885
+                    "Coal mining": {
+                        "mean_importance": 0.0012519562,
+                        "std_importance": 0.0020761345
                     },
-                    "Buildings": {
-                        "mean_importance": 0.0045751634,
-                        "std_importance": 0.0033326925
+                    "Industry fuel use": {
+                        "mean_importance": 0.0042253521,
+                        "std_importance": 0.0014084507
+                    },
+                    "Livestock": {
+                        "mean_importance": 0.0051643192,
+                        "std_importance": 0.0022186928
+                    },
+                    "Minerals": {
+                        "mean_importance": 0.0006259781,
+                        "std_importance": 0.0015959372
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.020970266,
+                        "std_importance": 0.0074462455
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0025039124,
+                        "std_importance": 0.0023421955
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.0467918623,
+                        "std_importance": 0.011207674
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0020344288,
+                        "std_importance": 0.0023264583
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0093896714,
+                        "std_importance": 0.0036366041
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Soils": {
+                        "mean_importance": 0.0031298905,
+                        "std_importance": 0.0030506399
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0,
+                        "std_importance": 0.0
+                    },
+                    "Other": {
+                        "mean_importance": 0.0029733959,
+                        "std_importance": 0.0022624151
+                    }
+                }
+            },
+            "2": {
+                "cluster_id": 2,
+                "archetype_name": "Rice & Coal mining-Intensive",
+                "subsector_importances": {
+                    "Aviation (domestic)": {
+                        "mean_importance": 0.0079812207,
+                        "std_importance": 0.0030061616
+                    },
+                    "Buildings & other": {
+                        "mean_importance": 0.0082942097,
+                        "std_importance": 0.0019856929
+                    },
+                    "Chemicals": {
+                        "mean_importance": 0.0236306729,
+                        "std_importance": 0.0097341606
+                    },
+                    "Coal mining": {
+                        "mean_importance": 0.0133020344,
+                        "std_importance": 0.0047078588
+                    },
+                    "Industry fuel use": {
+                        "mean_importance": 0.0093896714,
+                        "std_importance": 0.0032071833
+                    },
+                    "Livestock": {
+                        "mean_importance": 0.0122065728,
+                        "std_importance": 0.0060123232
+                    },
+                    "Minerals": {
+                        "mean_importance": 0.0067292645,
+                        "std_importance": 0.0039621249
+                    },
+                    "Oil & gas fugitive": {
+                        "mean_importance": 0.0067292645,
+                        "std_importance": 0.0028898569
+                    },
+                    "Other agriculture": {
+                        "mean_importance": 0.0007824726,
+                        "std_importance": 0.001749662
+                    },
+                    "Other energy industries": {
+                        "mean_importance": 0.023943662,
+                        "std_importance": 0.0070003973
+                    },
+                    "Other industrial processes/products": {
+                        "mean_importance": 0.0043818466,
+                        "std_importance": 0.0011710978
+                    },
+                    "Other transport": {
+                        "mean_importance": 0.0076682316,
+                        "std_importance": 0.0037329767
+                    },
+                    "Power & heat": {
+                        "mean_importance": 0.00657277,
+                        "std_importance": 0.0037558685
+                    },
+                    "Rice": {
+                        "mean_importance": 0.0525821596,
+                        "std_importance": 0.0092636298
+                    },
+                    "Road transport": {
+                        "mean_importance": 0.003599374,
+                        "std_importance": 0.0019856929
+                    },
+                    "Soils": {
+                        "mean_importance": 0.006885759,
+                        "std_importance": 0.003781861
+                    },
+                    "Waste": {
+                        "mean_importance": 0.0120500782,
+                        "std_importance": 0.0026233262
+                    },
+                    "Other": {
+                        "mean_importance": 0.0023474178,
+                        "std_importance": 0.0023474178
                     }
                 }
             }

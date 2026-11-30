@@ -1,5 +1,6 @@
 {
     "workbook_filename": "EDGAR_AR5_GHG_1970_2024.xlsx",
+    "sheet_name": "IPCC 1996",
     "content_description": "Emissions by country and main source category",
     "compound": "GWP_100_AR5_GHG",
     "gwp_metric": "IPCC AR5 GWP-100",
@@ -11,5 +12,5 @@
         "GWP_100_AR5_GHG"
     ],
     "co2_only_subset_supported": false,
-    "co2_sensitivity_note": "The workbook 'EDGAR_AR5_GHG_1970_2024.xlsx' provides exclusively GWP_100_AR5_GHG (aggregate greenhouse gas emissions expressed in Gigagrams CO2-equivalent, weighted by IPCC AR5 GWP-100). No separate substance-specific column (e.g. fossil CO2 only vs CH4/N2O) is present in this distribution. Therefore, a standalone CO2-only subset cannot be isolated from this specific workbook without external gas breakdowns."
+    "co2_sensitivity_note": "The workbook 'EDGAR_AR5_GHG_1970_2024.xlsx' provides exclusively GWP_100_AR5_GHG (multi-gas aggregate CO2-equivalent emissions in Gg, IPCC AR5 GWP-100). No standalone fossil CO2-only series is present."
 }

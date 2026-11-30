@@ -1,0 +1,89 @@
+{
+  "protocol_version": "2.0.0-subsector-frozen",
+  "data_source": {
+    "workbook_filename": "EDGAR_AR5_GHG_1970_2024.xlsx",
+    "sheet_name": "IPCC 1996",
+    "primary_year": 2023,
+    "temporal_stability_window": [2019, 2020, 2021, 2022, 2023],
+    "units": "CO2e (AR5 GWP-100)"
+  },
+  "feature_selection_rule": {
+    "ipcc_1996_subsector_mapping": {
+      "Power & heat": ["1A1a"],
+      "Other energy industries": ["1A1bc", "1A5"],
+      "Coal mining": ["1B1"],
+      "Oil & gas fugitive": ["1B2"],
+      "Industry fuel use": ["1A2"],
+      "Minerals": ["2A"],
+      "Chemicals": ["2B"],
+      "Metals": ["2C"],
+      "Other industrial processes/products": ["2D", "2E", "2F", "2G", "3"],
+      "Road transport": ["1A3b"],
+      "Aviation (domestic)": ["1A3a"],
+      "Other transport": ["1A3c", "1A3d", "1A3e"],
+      "Buildings & other": ["1A4"],
+      "Livestock": ["4A"],
+      "Rice": ["4C"],
+      "Soils": ["4D"],
+      "Other agriculture": ["4B", "4E", "4F", "4G"],
+      "Waste": ["6A", "6B", "6C", "6D"]
+    },
+    "excluded_ipcc_prefixes": ["5", "7", "1C"],
+    "keep_min_country_fraction": 0.20,
+    "keep_min_share_threshold": 0.01,
+    "merge_below_threshold_into": "Other"
+  },
+  "entity_filtering_rule": {
+    "exclude_aggregates": ["AIR", "SEA"],
+    "min_nonzero_kept_features": 6,
+    "zero_replacement_method": "multiplicative_replacement",
+    "default_zero_epsilon": 1e-05,
+    "sensitivity_epsilons": [1e-05, 1e-04, 1e-03]
+  },
+  "validity_constraints": {
+    "min_cluster_size": 3,
+    "max_largest_cluster_share": 0.70,
+    "max_noise_share": 0.10,
+    "min_clusters": 2
+  },
+  "algorithms": {
+    "k_range": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "kmeans": {
+      "n_init": 10
+    },
+    "gmm": {
+      "covariance_types": ["full", "diag", "tied", "spherical"],
+      "reg_covar": 1e-06
+    },
+    "agglomerative": {
+      "linkages": ["ward", "average", "complete"]
+    },
+    "dbscan": {
+      "eps_grid": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0],
+      "min_samples_grid": [2, 3, 4, 5]
+    }
+  },
+  "selection_rule": {
+    "metrics_ranked_globally": [
+      {"name": "Silhouette", "direction": "high"},
+      {"name": "Davies-Bouldin", "direction": "low"},
+      {"name": "Calinski-Harabasz", "direction": "high"},
+      {"name": "Gap", "direction": "high"},
+      {"name": "Bootstrap_ARI_mean", "direction": "high"}
+    ],
+    "gmm_extra_metric": "BIC",
+    "bootstrap_resamples": 100,
+    "gap_reference_draws": 20,
+    "winner_criterion": "lowest average Global_Rank over all VALID configurations",
+    "stability_tie_break_min_ari": 0.60,
+    "stable_label_threshold": 0.60
+  },
+  "hierarchical_reporting_rule": {
+    "trigger_mean_bootstrap_ari_below": 0.70,
+    "method": "Ward linkage cut nesting coarse macro-families and finer archetypes, validating each level independently"
+  },
+  "reproducibility": {
+    "random_seed": 42,
+    "float_precision": 10
+  }
+}

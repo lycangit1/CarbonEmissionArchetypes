@@ -1,4 +1,2 @@
-Country_code_A3,Name,Cluster_2023,Cluster_2019_2023_Avg,Shift_Description
-FIN,Finland,1,0,Transformed from Cluster 1 (2023) to Cluster 0 (5-year baseline)
-HRV,Croatia,0,1,Transformed from Cluster 0 (2023) to Cluster 1 (5-year baseline)
-TUR,Turkey,0,1,Transformed from Cluster 0 (2023) to Cluster 1 (5-year baseline)
+Country_code_A3,Name,cluster_2023,cluster_2019_2023
+CYP,Cyprus,0,1
