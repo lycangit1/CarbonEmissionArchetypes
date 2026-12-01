@@ -244,5 +244,10 @@
             "1": 1,
             "2": 2
         }
+    },
+    "archetype_names": {
+        "0": "Transport-Led Economies",
+        "1": "Power & Industry-Oriented Economies",
+        "2": "Agriculture-Dominant Economies"
     }
 }

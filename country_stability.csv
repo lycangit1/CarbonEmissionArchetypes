@@ -1,214 +1,214 @@
 Country_code_A3,Name,reference_cluster,archetype_name,stability_score,status,nearest_neighbor_1,nearest_neighbor_2,nearest_neighbor_3,gmm_top1_cluster,gmm_top1_prob,gmm_top2_cluster,gmm_top2_prob,gmm_top3_cluster,gmm_top3_prob
-ABW,Aruba,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,BHS (Bahamas),VGB (Virgin Islands_British),VCT (Saint Vincent and the Grenadines),0,0.9999999999,2,0.0000000001,1,0.0000000000
-AFG,Afghanistan,2,Rice & Coal mining-Intensive,0.9800000000,stable,BLZ (Belize),GIN (Guinea),GMB (Gambia),2,0.9999999830,1,0.0000000170,0,0.0000000000
-AGO,Angola,1,Chemicals & Other energy industries-Intensive,0.8800000000,stable,SDN (Sudan),IRL (Ireland),ARM (Armenia),1,0.9714120596,2,0.0285879404,0,0.0000000000
-AIA,Anguilla,1,Chemicals & Other energy industries-Intensive,0.7800000000,stable,GIB (Gibraltar),ANT (Netherlands Antilles),MUS (Mauritius),2,1.0000000000,1,0.0000000000,0,0.0000000000
-ALB,Albania,1,Chemicals & Other energy industries-Intensive,0.9000000000,stable,GTM (Guatemala),IRL (Ireland),ZWE (Zimbabwe),2,1.0000000000,1,0.0000000000,0,0.0000000000
-ANT,Netherlands Antilles,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,AIA (Anguilla),ESH (Western Sahara),MUS (Mauritius),2,1.0000000000,0,0.0000000000,1,0.0000000000
-ARE,United Arab Emirates,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SAU (Saudi Arabia),BHR (Bahrain),OMN (Oman),1,0.9999999999,2,0.0000000001,0,0.0000000000
-ARG,Argentina,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,BRA (Brazil),GRC (Greece),ITA (Italy),1,0.9999998207,2,0.0000001793,0,0.0000000000
-ARM,Armenia,1,Chemicals & Other energy industries-Intensive,0.6900000000,stable,YEM (Yemen),AGO (Angola),GTM (Guatemala),2,0.9929712340,1,0.0070287660,0,0.0000000000
-ATG,Antigua and Barbuda,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,KNA (Saint Kitts and Nevis),GRD (Grenada),BMU (Bermuda),0,0.9999999970,2,0.0000000030,1,0.0000000000
-AUS,Australia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,RUS (Russian Federation),KAZ (Kazakhstan),USA (United States),1,0.9999999797,2,0.0000000203,0,0.0000000000
-AUT,Austria,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,DEU (Germany),CZE (Czech Republic),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
-AZE,Azerbaijan,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,CHE (Switzerland),CHL (Chile),ISR (Israel),1,0.9999986635,2,0.0000013365,0,0.0000000000
-BDI,Burundi,2,Rice & Coal mining-Intensive,0.9800000000,stable,BFA (Burkina Faso),MDG (Madagascar),MRT (Mauritania),2,1.0000000000,1,0.0000000000,0,0.0000000000
-BEL,Belgium,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,AUT (Austria),NLD (Netherlands),SVK (Slovakia),1,1.0000000000,2,0.0000000000,0,0.0000000000
-BEN,Benin,2,Rice & Coal mining-Intensive,1.0000000000,stable,TGO (Togo),GIN (Guinea),HTI (Haiti),2,0.9999999622,1,0.0000000378,0,0.0000000000
-BFA,Burkina Faso,2,Rice & Coal mining-Intensive,0.9800000000,stable,MRT (Mauritania),BDI (Burundi),MLI (Mali),2,0.9999999999,1,0.0000000001,0,0.0000000000
-BGD,Bangladesh,1,Chemicals & Other energy industries-Intensive,0.5800000000,unstable,PAK (Pakistan),IND (India),MMR (Myanmar),1,0.9997930448,2,0.0002069552,0,0.0000000000
-BGR,Bulgaria,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,IND (India),TUR (Turkey),HUN (Hungary),1,0.9999999961,2,0.0000000039,0,0.0000000000
-BHR,Bahrain,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ARE (United Arab Emirates),OMN (Oman),SAU (Saudi Arabia),1,1.0000000000,2,0.0000000000,0,0.0000000000
-BHS,Bahamas,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,ABW (Aruba),VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),0,0.9999999992,2,0.0000000008,1,0.0000000000
-BIH,Bosnia and Herzegovina,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,"MKD (Macedonia, the former Yugoslav Republic of)",SCG (Serbia and Montenegro),ZWE (Zimbabwe),1,0.9996100104,2,0.0003899896,0,0.0000000000
-BLR,Belarus,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,NLD (Netherlands),DEU (Germany),ROU (Romania),1,0.9999999924,2,0.0000000076,0,0.0000000000
-BLZ,Belize,2,Rice & Coal mining-Intensive,0.7700000000,stable,AFG (Afghanistan),TLS (Timor-Leste),GMB (Gambia),2,1.0000000000,1,0.0000000000,0,0.0000000000
-BMU,Bermuda,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,CYM (Cayman Islands),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999991,2,0.0000000009,1,0.0000000000
-BOL,Bolivia,2,Rice & Coal mining-Intensive,0.8700000000,stable,NER (Niger),PER (Peru),GTM (Guatemala),1,0.9151041730,2,0.0848958270,0,0.0000000000
-BRA,Brazil,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ARG (Argentina),GRC (Greece),IND (India),1,0.9999779285,2,0.0000220715,0,0.0000000000
-BRB,Barbados,0,Aviation (domestic) & Other transport-Intensive,0.6800000000,stable,MTQ (Martinique),GLP (Guadeloupe),JAM (Jamaica),2,0.9309550593,1,0.0685923599,0,0.0004525808
-BRN,Brunei Darussalam,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,GAB (Gabon),IRQ (Iraq),MYS (Malaysia),1,0.9999980165,2,0.0000019835,0,0.0000000000
-BTN,Bhutan,2,Rice & Coal mining-Intensive,0.6100000000,stable,KEN (Kenya),FJI (Fiji),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
-BWA,Botswana,2,Rice & Coal mining-Intensive,0.7900000000,stable,DJI (Djibouti),REU (Reunion),MWI (Malawi),2,0.9999978150,0,0.0000021847,1,0.0000000004
-CAF,Central African Republic,2,Rice & Coal mining-Intensive,0.9800000000,stable,SOM (Somalia),GNB (Guinea-Bissau),MDG (Madagascar),2,1.0000000000,1,0.0000000000,0,0.0000000000
-CAN,Canada,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,NOR (Norway),GBR (United Kingdom),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
-CHE,Switzerland,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,AZE (Azerbaijan),ISR (Israel),GBR (United Kingdom),1,0.9999993263,2,0.0000006737,0,0.0000000000
-CHL,Chile,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,PRT (Portugal),ITA (Italy),ESP (Spain),1,0.9999999837,2,0.0000000163,0,0.0000000000
-CHN,China,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,JPN (Japan),IDN (Indonesia),IND (India),1,0.9999999958,2,0.0000000042,0,0.0000000000
-CIV,Cote d'Ivoire,2,Rice & Coal mining-Intensive,0.9900000000,stable,DOM (Dominican Republic),SEN (Senegal),SDN (Sudan),1,0.9944145798,2,0.0055854202,0,0.0000000000
-CMR,Cameroon,2,Rice & Coal mining-Intensive,0.9900000000,stable,TJK (Tajikistan),TZA (Tanzania_United Republic of),KGZ (Kyrgyzstan),2,0.9999837371,1,0.0000162629,0,0.0000000000
-COD,Congo_the Democratic Republic of the,2,Rice & Coal mining-Intensive,1.0000000000,stable,TCD (Chad),GIN (Guinea),PRY (Paraguay),2,1.0000000000,1,0.0000000000,0,0.0000000000
-COG,Congo,2,Rice & Coal mining-Intensive,0.9200000000,stable,BRB (Barbados),SDN (Sudan),TCD (Chad),2,0.9909824197,1,0.0090175803,0,0.0000000000
-COK,Cook Islands,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,PYF (French Polynesia),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999967,2,0.0000000033,1,0.0000000000
-COL,Colombia,1,Chemicals & Other energy industries-Intensive,0.8700000000,stable,NGA (Nigeria),PAK (Pakistan),BGR (Bulgaria),1,0.9999727235,2,0.0000272765,0,0.0000000000
-COM,Comoros,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,STP (Sao Tome and Principe),LSO (Lesotho),VCT (Saint Vincent and the Grenadines),0,0.9988876841,2,0.0011123159,1,0.0000000000
-CPV,Cape Verde,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,VGB (Virgin Islands_British),VCT (Saint Vincent and the Grenadines),DMA (Dominica),0,0.9999991781,2,0.0000008219,1,0.0000000000
-CRI,Costa Rica,2,Rice & Coal mining-Intensive,1.0000000000,stable,PRY (Paraguay),MLI (Mali),MAR (Morocco),2,1.0000000000,1,0.0000000000,0,0.0000000000
-CUB,Cuba,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,COL (Colombia),HUN (Hungary),BGR (Bulgaria),1,0.9999961107,2,0.0000038893,0,0.0000000000
-CYM,Cayman Islands,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,BMU (Bermuda),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999993,2,0.0000000007,1,0.0000000000
-CYP,Cyprus,0,Aviation (domestic) & Other transport-Intensive,0.7500000000,stable,JAM (Jamaica),MUS (Mauritius),JOR (Jordan),2,0.9999640705,0,0.0000354541,1,0.0000004755
-CZE,Czech Republic,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,POL (Poland),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
-DEU,Germany,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,AUT (Austria),POL (Poland),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
-DJI,Djibouti,2,Rice & Coal mining-Intensive,0.5600000000,unstable,GLP (Guadeloupe),REU (Reunion),BWA (Botswana),2,0.9978326942,0,0.0021673058,1,0.0000000000
-DMA,Dominica,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),CPV (Cape Verde),0,0.9999843879,2,0.0000156121,1,0.0000000000
-DNK,Denmark,1,Chemicals & Other energy industries-Intensive,0.9600000000,stable,IRL (Ireland),AZE (Azerbaijan),PNG (Papua New Guinea),1,0.9956559135,2,0.0043440865,0,0.0000000000
-DOM,Dominican Republic,2,Rice & Coal mining-Intensive,1.0000000000,stable,CIV (Cote d'Ivoire),SEN (Senegal),GHA (Ghana),1,0.9974208430,2,0.0025791570,0,0.0000000000
-DZA,Algeria,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ISR (Israel),CHE (Switzerland),GBR (United Kingdom),1,1.0000000000,2,0.0000000000,0,0.0000000000
-ECU,Ecuador,1,Chemicals & Other energy industries-Intensive,0.9400000000,stable,URY (Uruguay),AZE (Azerbaijan),SUR (Suriname),1,0.9999489754,2,0.0000510246,0,0.0000000000
-EGY,Egypt,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,"KOR (Korea, Republic of)","IRN (Iran, Islamic Republic of)",THA (Thailand),1,1.0000000000,2,0.0000000000,0,0.0000000000
-ERI,Eritrea,2,Rice & Coal mining-Intensive,0.9900000000,stable,DJI (Djibouti),BWA (Botswana),TZA (Tanzania_United Republic of),2,1.0000000000,1,0.0000000000,0,0.0000000000
-ESH,Western Sahara,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,KNA (Saint Kitts and Nevis),GRD (Grenada),MSR (Montserrat),0,0.9999034552,2,0.0000965448,1,0.0000000000
-ESP,Spain,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,FRA (France),ITA (Italy),PRT (Portugal),1,0.9999999972,2,0.0000000028,0,0.0000000000
-EST,Estonia,1,Chemicals & Other energy industries-Intensive,0.9800000000,stable,POL (Poland),TUN (Tunisia),CZE (Czech Republic),1,0.9996827918,2,0.0003172082,0,0.0000000000
-ETH,Ethiopia,2,Rice & Coal mining-Intensive,0.9900000000,stable,NPL (Nepal),PRY (Paraguay),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
-FIN,Finland,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SWE (Sweden),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
-FJI,Fiji,0,Aviation (domestic) & Other transport-Intensive,0.9300000000,stable,SLB (Solomon Islands),PAN (Panama),MRT (Mauritania),2,1.0000000000,1,0.0000000000,0,0.0000000000
-FLK,Falkland Islands (Malvinas),0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,LSO (Lesotho),DMA (Dominica),VGB (Virgin Islands_British),0,0.8737043576,2,0.1262956424,1,0.0000000000
-FRA,France,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ESP (Spain),GBR (United Kingdom),ROU (Romania),1,0.9999999976,2,0.0000000024,0,0.0000000000
-FRO,Faroe Islands,2,Rice & Coal mining-Intensive,0.9900000000,stable,VIR (Virgin Islands_USA),NIU (Niue),"FSM (Micronesia, Federated States of)",2,1.0000000000,1,0.0000000000,0,0.0000000000
-FSM,"Micronesia, Federated States of",2,Rice & Coal mining-Intensive,0.9900000000,stable,FRO (Faroe Islands),NIU (Niue),VIR (Virgin Islands_USA),2,1.0000000000,1,0.0000000000,0,0.0000000000
-GAB,Gabon,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,BRN (Brunei Darussalam),IRQ (Iraq),AZE (Azerbaijan),1,0.9999666989,2,0.0000333011,0,0.0000000000
-GBR,United Kingdom,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,FRA (France),CAN (Canada),HRV (Croatia),1,0.9999999989,2,0.0000000011,0,0.0000000000
-GEO,Georgia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SVN (Slovenia),ROU (Romania),BEL (Belgium),1,0.9999993134,2,0.0000006866,0,0.0000000000
-GHA,Ghana,2,Rice & Coal mining-Intensive,0.9400000000,stable,MOZ (Mozambique),DOM (Dominican Republic),CIV (Cote d'Ivoire),1,0.9996575758,2,0.0003424242,0,0.0000000000
-GIB,Gibraltar,1,Chemicals & Other energy industries-Intensive,0.9700000000,stable,AIA (Anguilla),TWN (Taiwan_Province of China),CHL (Chile),2,1.0000000000,1,0.0000000000,0,0.0000000000
-GIN,Guinea,2,Rice & Coal mining-Intensive,1.0000000000,stable,BEN (Benin),BFA (Burkina Faso),MLI (Mali),2,0.9999994964,1,0.0000005036,0,0.0000000000
-GLP,Guadeloupe,0,Aviation (domestic) & Other transport-Intensive,0.9700000000,stable,MTQ (Martinique),REU (Reunion),DJI (Djibouti),0,0.6104352089,2,0.3895646913,1,0.0000000998
-GMB,Gambia,2,Rice & Coal mining-Intensive,0.9700000000,stable,GNB (Guinea-Bissau),MDG (Madagascar),SLE (Sierra Leone),2,1.0000000000,1,0.0000000000,0,0.0000000000
-GNB,Guinea-Bissau,2,Rice & Coal mining-Intensive,0.9700000000,stable,GMB (Gambia),MDG (Madagascar),CAF (Central African Republic),2,1.0000000000,1,0.0000000000,0,0.0000000000
-GNQ,Equatorial Guinea,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,TTO (Trinidad and Tobago),LBY (Libyan Arab Jamahiriya),MYS (Malaysia),1,0.9999619944,2,0.0000380056,0,0.0000000000
-GRC,Greece,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ITA (Italy),USA (United States),ESP (Spain),1,0.9999999962,2,0.0000000038,0,0.0000000000
-GRD,Grenada,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,KNA (Saint Kitts and Nevis),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999825,2,0.0000000175,1,0.0000000000
-GRL,Greenland,0,Aviation (domestic) & Other transport-Intensive,0.9800000000,stable,BMU (Bermuda),CYM (Cayman Islands),SYC (Seychelles),0,0.9999999915,2,0.0000000085,1,0.0000000000
-GTM,Guatemala,2,Rice & Coal mining-Intensive,0.9100000000,stable,MAR (Morocco),SDN (Sudan),DOM (Dominican Republic),1,0.5770772389,2,0.4229227611,0,0.0000000000
-GUF,French Guiana,2,Rice & Coal mining-Intensive,0.9600000000,stable,LBR (Liberia),MRT (Mauritania),SLE (Sierra Leone),2,0.9999987108,1,0.0000012892,0,0.0000000000
-GUM,Guam,2,Rice & Coal mining-Intensive,0.9900000000,stable,NIU (Niue),VIR (Virgin Islands_USA),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
-GUY,Guyana,2,Rice & Coal mining-Intensive,0.9900000000,stable,KGZ (Kyrgyzstan),BOL (Bolivia),TZA (Tanzania_United Republic of),2,0.9999957251,1,0.0000042749,0,0.0000000000
-HKG,Hong Kong,1,Chemicals & Other energy industries-Intensive,0.6400000000,stable,BRB (Barbados),MLT (Malta),PRI (Puerto Rico),0,0.9999988632,2,0.0000011367,1,0.0000000000
-HND,Honduras,2,Rice & Coal mining-Intensive,0.9400000000,stable,MAR (Morocco),LKA (Sri Lanka),SLV (El Salvador),2,0.9999998522,1,0.0000001478,0,0.0000000000
-HRV,Croatia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,GBR (United Kingdom),DEU (Germany),CZE (Czech Republic),1,0.9999999999,2,0.0000000001,0,0.0000000000
-HTI,Haiti,2,Rice & Coal mining-Intensive,1.0000000000,stable,BEN (Benin),RWA (Rwanda),TGO (Togo),2,0.9999071953,1,0.0000928047,0,0.0000000000
-HUN,Hungary,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,MEX (Mexico),ROU (Romania),UZB (Uzbekistan),1,0.9999999997,2,0.0000000003,0,0.0000000000
-IDN,Indonesia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,IND (India),CHN (China),KAZ (Kazakhstan),1,0.9999999621,2,0.0000000379,0,0.0000000000
-IND,India,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,IDN (Indonesia),CHN (China),JPN (Japan),1,0.9999999199,2,0.0000000801,0,0.0000000000
-IRL,Ireland,1,Chemicals & Other energy industries-Intensive,0.9100000000,stable,JAM (Jamaica),DNK (Denmark),GTM (Guatemala),1,0.9795532773,2,0.0204467227,0,0.0000000000
-IRN,"Iran, Islamic Republic of",1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,EGY (Egypt),"KOR (Korea, Republic of)",ITA (Italy),1,1.0000000000,2,0.0000000000,0,0.0000000000
-IRQ,Iraq,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,LBY (Libyan Arab Jamahiriya),GAB (Gabon),SYR (Syrian Arab Republic),1,0.9999991143,2,0.0000008857,0,0.0000000000
-ISL,Iceland,1,Chemicals & Other energy industries-Intensive,0.5400000000,unstable,GEO (Georgia),LUX (Luxembourg),NZL (New Zealand),2,0.9999967169,1,0.0000032831,0,0.0000000000
-ISR,Israel,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,DZA (Algeria),CHE (Switzerland),GBR (United Kingdom),1,0.9999999986,2,0.0000000014,0,0.0000000000
-ITA,Italy,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,PRT (Portugal),GRC (Greece),ESP (Spain),1,0.9999999981,2,0.0000000019,0,0.0000000000
-JAM,Jamaica,1,Chemicals & Other energy industries-Intensive,0.7600000000,stable,IRL (Ireland),JOR (Jordan),BRB (Barbados),1,0.7996639666,2,0.2003359414,0,0.0000000920
-JOR,Jordan,1,Chemicals & Other energy industries-Intensive,0.9900000000,stable,JAM (Jamaica),GTM (Guatemala),IRL (Ireland),1,0.9710964608,2,0.0289035392,0,0.0000000000
-JPN,Japan,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,CHN (China),"KOR (Korea, Republic of)",IND (India),1,0.9999999992,2,0.0000000008,0,0.0000000000
-KAZ,Kazakhstan,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,AUS (Australia),RUS (Russian Federation),IDN (Indonesia),1,0.9999999778,2,0.0000000222,0,0.0000000000
-KEN,Kenya,2,Rice & Coal mining-Intensive,0.9600000000,stable,UGA (Uganda),MWI (Malawi),BFA (Burkina Faso),2,1.0000000000,1,0.0000000000,0,0.0000000000
-KGZ,Kyrgyzstan,2,Rice & Coal mining-Intensive,1.0000000000,stable,TZA (Tanzania_United Republic of),TGO (Togo),GIN (Guinea),2,0.9999999136,1,0.0000000864,0,0.0000000000
-KHM,Cambodia,2,Rice & Coal mining-Intensive,0.9800000000,stable,MRT (Mauritania),SLE (Sierra Leone),MLI (Mali),2,0.9999997700,1,0.0000002300,0,0.0000000000
-KIR,Kiribati,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,PYF (French Polynesia),WSM (Samoa),TON (Tonga),0,0.9999999858,2,0.0000000142,1,0.0000000000
-KNA,Saint Kitts and Nevis,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,ATG (Antigua and Barbuda),GRD (Grenada),SPM (Saint Pierre and Miquelon),0,0.9999999932,2,0.0000000068,1,0.0000000000
-KOR,"Korea, Republic of",1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,TWN (Taiwan_Province of China),JPN (Japan),EGY (Egypt),1,1.0000000000,2,0.0000000000,0,0.0000000000
-KWT,Kuwait,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,QAT (Qatar),TTO (Trinidad and Tobago),IRQ (Iraq),1,0.9999999994,2,0.0000000006,0,0.0000000000
-LAO,Lao People's Democratic Republic,2,Rice & Coal mining-Intensive,1.0000000000,stable,TZA (Tanzania_United Republic of),TGO (Togo),RWA (Rwanda),2,1.0000000000,1,0.0000000000,0,0.0000000000
-LBN,Lebanon,2,Rice & Coal mining-Intensive,0.6700000000,stable,SLV (El Salvador),MAR (Morocco),"MKD (Macedonia, the former Yugoslav Republic of)",2,0.9999999995,1,0.0000000005,0,0.0000000000
-LBR,Liberia,2,Rice & Coal mining-Intensive,0.9800000000,stable,SLE (Sierra Leone),BFA (Burkina Faso),BDI (Burundi),2,0.9999999995,1,0.0000000005,0,0.0000000000
-LBY,Libyan Arab Jamahiriya,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,IRQ (Iraq),SYR (Syrian Arab Republic),CZE (Czech Republic),1,0.9999999999,2,0.0000000001,0,0.0000000000
-LCA,Saint Lucia,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,DMA (Dominica),VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),0,0.9999951252,2,0.0000048748,1,0.0000000000
-LKA,Sri Lanka,2,Rice & Coal mining-Intensive,1.0000000000,stable,URY (Uruguay),HND (Honduras),SEN (Senegal),2,0.9994302470,1,0.0005697530,0,0.0000000000
-LSO,Lesotho,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,COM (Comoros),STP (Sao Tome and Principe),DMA (Dominica),0,0.9961372089,2,0.0038627911,1,0.0000000000
-LTU,Lithuania,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,HRV (Croatia),TUN (Tunisia),BLR (Belarus),1,0.9999999993,2,0.0000000007,0,0.0000000000
-LUX,Luxembourg,1,Chemicals & Other energy industries-Intensive,0.8800000000,stable,"MDA (Moldova, Republic of)",MAR (Morocco),HND (Honduras),2,0.9999941848,1,0.0000058152,0,0.0000000000
-LVA,Latvia,2,Rice & Coal mining-Intensive,0.9800000000,stable,"MDA (Moldova, Republic of)",COG (Congo),GLP (Guadeloupe),2,0.9999997326,0,0.0000002674,1,0.0000000000
-MAC,Macao,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,BHS (Bahamas),MDV (Maldives),ABW (Aruba),0,0.9999999999,2,0.0000000001,1,0.0000000000
-MAR,Morocco,2,Rice & Coal mining-Intensive,1.0000000000,stable,GTM (Guatemala),JOR (Jordan),LBN (Lebanon),2,0.9992906145,1,0.0007093855,0,0.0000000000
-MDA,"Moldova, Republic of",1,Chemicals & Other energy industries-Intensive,0.8000000000,stable,LUX (Luxembourg),LBN (Lebanon),MAR (Morocco),2,0.9999851964,1,0.0000148036,0,0.0000000000
-MDG,Madagascar,2,Rice & Coal mining-Intensive,0.9800000000,stable,BDI (Burundi),SLE (Sierra Leone),BFA (Burkina Faso),2,0.9999999997,1,0.0000000003,0,0.0000000000
-MDV,Maldives,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,TCA (Turks and Caicos Islands),ABW (Aruba),BHS (Bahamas),0,0.9999999996,2,0.0000000004,1,0.0000000000
-MEX,Mexico,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,HUN (Hungary),UZB (Uzbekistan),ROU (Romania),1,0.9999999937,2,0.0000000063,0,0.0000000000
-MKD,"Macedonia, the former Yugoslav Republic of",1,Chemicals & Other energy industries-Intensive,0.7500000000,stable,GTM (Guatemala),LBN (Lebanon),MAR (Morocco),1,0.9904681048,2,0.0095318952,0,0.0000000000
-MLI,Mali,2,Rice & Coal mining-Intensive,0.9800000000,stable,MRT (Mauritania),BFA (Burkina Faso),BDI (Burundi),2,0.9999999994,1,0.0000000006,0,0.0000000000
-MLT,Malta,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,MUS (Mauritius),SYC (Seychelles),GRD (Grenada),0,0.9999388187,2,0.0000611813,1,0.0000000000
-MMR,Myanmar,2,Rice & Coal mining-Intensive,0.9700000000,stable,PAK (Pakistan),PHL (Philippines),PER (Peru),1,0.9959377233,2,0.0040622767,0,0.0000000000
-MNG,Mongolia,2,Rice & Coal mining-Intensive,1.0000000000,stable,EST (Estonia),SDN (Sudan),JAM (Jamaica),2,0.9995026475,1,0.0004973525,0,0.0000000000
-MOZ,Mozambique,2,Rice & Coal mining-Intensive,0.9500000000,stable,GHA (Ghana),PER (Peru),GTM (Guatemala),1,0.9984893771,2,0.0015106229,0,0.0000000000
-MRT,Mauritania,2,Rice & Coal mining-Intensive,0.9800000000,stable,BFA (Burkina Faso),MLI (Mali),MWI (Malawi),2,0.9999999974,1,0.0000000026,0,0.0000000000
-MSR,Montserrat,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,KNA (Saint Kitts and Nevis),ESH (Western Sahara),GRD (Grenada),0,0.9999986247,2,0.0000013753,1,0.0000000000
-MTQ,Martinique,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,GLP (Guadeloupe),REU (Reunion),BRB (Barbados),0,0.9992728790,2,0.0007271184,1,0.0000000027
-MUS,Mauritius,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,MLT (Malta),SYC (Seychelles),GRD (Grenada),0,0.9999145359,2,0.0000854641,1,0.0000000000
-MWI,Malawi,2,Rice & Coal mining-Intensive,0.9800000000,stable,BFA (Burkina Faso),MRT (Mauritania),BDI (Burundi),2,0.9999999999,1,0.0000000001,0,0.0000000000
-MYS,Malaysia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,"IRN (Iran, Islamic Republic of)",EGY (Egypt),VEN (Venezuela),1,1.0000000000,2,0.0000000000,0,0.0000000000
-NAM,Namibia,2,Rice & Coal mining-Intensive,0.5600000000,unstable,KEN (Kenya),DJI (Djibouti),BWA (Botswana),2,0.9999999787,0,0.0000000213,1,0.0000000000
-NCL,New Caledonia,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,REU (Reunion),PYF (French Polynesia),FJI (Fiji),0,0.9999982660,2,0.0000017340,1,0.0000000000
-NER,Niger,2,Rice & Coal mining-Intensive,0.9900000000,stable,SDN (Sudan),BOL (Bolivia),RWA (Rwanda),2,0.9994586097,1,0.0005413903,0,0.0000000000
-NGA,Nigeria,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,COL (Colombia),PAK (Pakistan),THA (Thailand),1,0.9999983585,2,0.0000016415,0,0.0000000000
-NIC,Nicaragua,2,Rice & Coal mining-Intensive,1.0000000000,stable,SEN (Senegal),DOM (Dominican Republic),GTM (Guatemala),2,0.9774086873,1,0.0225913127,0,0.0000000000
-NIU,Niue,2,Rice & Coal mining-Intensive,0.9900000000,stable,VIR (Virgin Islands_USA),GUM (Guam),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
-NLD,Netherlands,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,BEL (Belgium),DEU (Germany),AUT (Austria),1,1.0000000000,2,0.0000000000,0,0.0000000000
-NOR,Norway,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,CAN (Canada),SWE (Sweden),FIN (Finland),1,1.0000000000,2,0.0000000000,0,0.0000000000
-NPL,Nepal,2,Rice & Coal mining-Intensive,1.0000000000,stable,ETH (Ethiopia),PRY (Paraguay),CRI (Costa Rica),2,1.0000000000,1,0.0000000000,0,0.0000000000
-NZL,New Zealand,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SWE (Sweden),FRA (France),FIN (Finland),1,0.9999990297,2,0.0000009703,0,0.0000000000
-OMN,Oman,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SAU (Saudi Arabia),ARE (United Arab Emirates),QAT (Qatar),1,1.0000000000,2,0.0000000000,0,0.0000000000
-PAK,Pakistan,1,Chemicals & Other energy industries-Intensive,0.9600000000,stable,BGD (Bangladesh),NGA (Nigeria),MMR (Myanmar),1,0.9999892775,2,0.0000107225,0,0.0000000000
-PAN,Panama,2,Rice & Coal mining-Intensive,0.7900000000,stable,FJI (Fiji),MRT (Mauritania),MLI (Mali),2,1.0000000000,1,0.0000000000,0,0.0000000000
-PER,Peru,1,Chemicals & Other energy industries-Intensive,0.9700000000,stable,BRA (Brazil),IND (India),ARG (Argentina),1,0.9999981872,2,0.0000018128,0,0.0000000000
-PHL,Philippines,2,Rice & Coal mining-Intensive,0.9700000000,stable,MMR (Myanmar),IND (India),DOM (Dominican Republic),1,0.9998987836,2,0.0001012164,0,0.0000000000
-PLW,Palau,0,Aviation (domestic) & Other transport-Intensive,0.9400000000,stable,GRL (Greenland),TCA (Turks and Caicos Islands),HKG (Hong Kong),0,0.9999999996,2,0.0000000004,1,0.0000000000
-PNG,Papua New Guinea,1,Chemicals & Other energy industries-Intensive,0.9300000000,stable,IRL (Ireland),AGO (Angola),BRB (Barbados),1,0.9994478764,2,0.0005521236,0,0.0000000000
-POL,Poland,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,CZE (Czech Republic),DEU (Germany),AUT (Austria),1,0.9999999998,2,0.0000000002,0,0.0000000000
-PRI,Puerto Rico,0,Aviation (domestic) & Other transport-Intensive,0.9800000000,stable,MLT (Malta),SYC (Seychelles),MTQ (Martinique),2,0.9993969431,0,0.0004311095,1,0.0001719474
-PRK,"Korea, Democratic People's Republic of",2,Rice & Coal mining-Intensive,1.0000000000,stable,PHL (Philippines),BGD (Bangladesh),IND (India),2,0.7943776458,1,0.2056223542,0,0.0000000000
-PRT,Portugal,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ITA (Italy),CHL (Chile),ESP (Spain),1,0.9999999923,2,0.0000000077,0,0.0000000000
-PRY,Paraguay,2,Rice & Coal mining-Intensive,1.0000000000,stable,CRI (Costa Rica),GIN (Guinea),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
-PYF,French Polynesia,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,WSM (Samoa),KIR (Kiribati),TON (Tonga),0,0.9999999973,2,0.0000000027,1,0.0000000000
-QAT,Qatar,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,OMN (Oman),BHR (Bahrain),SAU (Saudi Arabia),1,1.0000000000,2,0.0000000000,0,0.0000000000
-REU,Reunion,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,MTQ (Martinique),GLP (Guadeloupe),DJI (Djibouti),0,0.9993733751,2,0.0006266249,1,0.0000000000
-ROU,Romania,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,DEU (Germany),AUT (Austria),FRA (France),1,0.9999999998,2,0.0000000002,0,0.0000000000
-RUS,Russian Federation,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,AUS (Australia),KAZ (Kazakhstan),USA (United States),1,0.9999999996,2,0.0000000004,0,0.0000000000
-RWA,Rwanda,2,Rice & Coal mining-Intensive,1.0000000000,stable,NER (Niger),TZA (Tanzania_United Republic of),TGO (Togo),2,0.9991668760,1,0.0008331240,0,0.0000000000
-SAU,Saudi Arabia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ARE (United Arab Emirates),OMN (Oman),BHR (Bahrain),1,1.0000000000,2,0.0000000000,0,0.0000000000
-SCG,Serbia and Montenegro,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,CZE (Czech Republic),POL (Poland),SVK (Slovakia),1,0.9999999967,2,0.0000000033,0,0.0000000000
-SDN,Sudan,2,Rice & Coal mining-Intensive,1.0000000000,stable,NER (Niger),CIV (Cote d'Ivoire),GTM (Guatemala),2,0.9956338609,1,0.0043661391,0,0.0000000000
-SEN,Senegal,2,Rice & Coal mining-Intensive,1.0000000000,stable,DOM (Dominican Republic),NIC (Nicaragua),CIV (Cote d'Ivoire),2,0.9017973594,1,0.0982026406,0,0.0000000000
-SGP,Singapore,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,KWT (Kuwait),TWN (Taiwan_Province of China),QAT (Qatar),1,0.9999999996,2,0.0000000004,0,0.0000000000
-SHN,Saint Helena,2,Rice & Coal mining-Intensive,0.7000000000,stable,SDN (Sudan),EST (Estonia),BLZ (Belize),2,1.0000000000,1,0.0000000000,0,0.0000000000
-SLB,Solomon Islands,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,FJI (Fiji),GMB (Gambia),TON (Tonga),2,1.0000000000,1,0.0000000000,0,0.0000000000
-SLE,Sierra Leone,2,Rice & Coal mining-Intensive,0.9800000000,stable,LBR (Liberia),BDI (Burundi),BFA (Burkina Faso),2,0.9999999996,1,0.0000000004,0,0.0000000000
-SLV,El Salvador,2,Rice & Coal mining-Intensive,1.0000000000,stable,LBN (Lebanon),MAR (Morocco),HND (Honduras),2,1.0000000000,1,0.0000000000,0,0.0000000000
-SOM,Somalia,2,Rice & Coal mining-Intensive,0.9700000000,stable,CAF (Central African Republic),SWZ (Swaziland),LSO (Lesotho),2,1.0000000000,1,0.0000000000,0,0.0000000000
-SPM,Saint Pierre and Miquelon,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,BMU (Bermuda),ATG (Antigua and Barbuda),CYM (Cayman Islands),0,0.9999999990,2,0.0000000010,1,0.0000000000
-STP,Sao Tome and Principe,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,COM (Comoros),LSO (Lesotho),VCT (Saint Vincent and the Grenadines),0,0.9999922538,2,0.0000077462,1,0.0000000000
-SUR,Suriname,1,Chemicals & Other energy industries-Intensive,0.6500000000,stable,ECU (Ecuador),URY (Uruguay),TKM (Turkmenistan),1,0.8675895852,2,0.1324104148,0,0.0000000000
-SVK,Slovakia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,BEL (Belgium),SCG (Serbia and Montenegro),CZE (Czech Republic),1,1.0000000000,2,0.0000000000,0,0.0000000000
-SVN,Slovenia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,GEO (Georgia),POL (Poland),CZE (Czech Republic),1,0.9999715217,2,0.0000284783,0,0.0000000000
-SWE,Sweden,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,FIN (Finland),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
-SWZ,Swaziland,2,Rice & Coal mining-Intensive,0.9700000000,stable,SOM (Somalia),LSO (Lesotho),COM (Comoros),2,1.0000000000,1,0.0000000000,0,0.0000000000
-SYC,Seychelles,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,BMU (Bermuda),SPM (Saint Pierre and Miquelon),CYM (Cayman Islands),0,0.9999999930,2,0.0000000070,1,0.0000000000
-SYR,Syrian Arab Republic,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,LBY (Libyan Arab Jamahiriya),IRQ (Iraq),TTO (Trinidad and Tobago),1,0.9999998776,2,0.0000001224,0,0.0000000000
-TCA,Turks and Caicos Islands,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,MDV (Maldives),ABW (Aruba),BHS (Bahamas),0,1.0000000000,2,0.0000000000,1,0.0000000000
-TCD,Chad,2,Rice & Coal mining-Intensive,1.0000000000,stable,GIN (Guinea),SDN (Sudan),PRY (Paraguay),2,0.9999999991,1,0.0000000009,0,0.0000000000
-TGO,Togo,2,Rice & Coal mining-Intensive,1.0000000000,stable,TZA (Tanzania_United Republic of),BEN (Benin),RWA (Rwanda),2,0.9999999959,1,0.0000000041,0,0.0000000000
-THA,Thailand,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,EGY (Egypt),"KOR (Korea, Republic of)",IND (India),1,0.9999999992,2,0.0000000008,0,0.0000000000
-TJK,Tajikistan,2,Rice & Coal mining-Intensive,1.0000000000,stable,HTI (Haiti),CMR (Cameroon),BEN (Benin),2,0.9999932699,1,0.0000067301,0,0.0000000000
-TKM,Turkmenistan,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,UZB (Uzbekistan),LTU (Lithuania),MEX (Mexico),1,0.9999998707,2,0.0000001293,0,0.0000000000
-TLS,Timor-Leste,2,Rice & Coal mining-Intensive,0.8800000000,stable,BLZ (Belize),AFG (Afghanistan),ECU (Ecuador),2,1.0000000000,1,0.0000000000,0,0.0000000000
-TON,Tonga,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,WSM (Samoa),VUT (Vanuatu),PYF (French Polynesia),0,0.9999998727,2,0.0000001273,1,0.0000000000
-TTO,Trinidad and Tobago,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,KWT (Kuwait),SAU (Saudi Arabia),SYR (Syrian Arab Republic),1,1.0000000000,2,0.0000000000,0,0.0000000000
-TUN,Tunisia,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,HRV (Croatia),CZE (Czech Republic),POL (Poland),1,0.9999999764,2,0.0000000236,0,0.0000000000
-TUR,Turkey,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,ROU (Romania),ESP (Spain),ITA (Italy),1,0.9999999932,2,0.0000000068,0,0.0000000000
-TWN,Taiwan_Province of China,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,"KOR (Korea, Republic of)",JPN (Japan),EGY (Egypt),1,1.0000000000,2,0.0000000000,0,0.0000000000
-TZA,Tanzania_United Republic of,2,Rice & Coal mining-Intensive,1.0000000000,stable,TGO (Togo),KGZ (Kyrgyzstan),RWA (Rwanda),2,0.9999993488,1,0.0000006512,0,0.0000000000
-UGA,Uganda,2,Rice & Coal mining-Intensive,0.9900000000,stable,MWI (Malawi),KEN (Kenya),BFA (Burkina Faso),2,1.0000000000,1,0.0000000000,0,0.0000000000
-UKR,Ukraine,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SVK (Slovakia),SCG (Serbia and Montenegro),HUN (Hungary),1,0.9999999986,2,0.0000000014,0,0.0000000000
-URY,Uruguay,2,Rice & Coal mining-Intensive,0.9700000000,stable,LKA (Sri Lanka),ECU (Ecuador),NIC (Nicaragua),2,0.9817198352,1,0.0182801648,0,0.0000000000
-USA,United States,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,GRC (Greece),ITA (Italy),ARG (Argentina),1,0.9999999990,2,0.0000000010,0,0.0000000000
-UZB,Uzbekistan,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,HUN (Hungary),MEX (Mexico),BLR (Belarus),1,0.9999999583,2,0.0000000417,0,0.0000000000
-VCT,Saint Vincent and the Grenadines,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,VGB (Virgin Islands_British),DMA (Dominica),CPV (Cape Verde),0,0.9999994706,2,0.0000005294,1,0.0000000000
-VEN,Venezuela,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,"IRN (Iran, Islamic Republic of)",ARG (Argentina),NGA (Nigeria),1,0.9999999991,2,0.0000000009,0,0.0000000000
-VGB,Virgin Islands_British,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,VCT (Saint Vincent and the Grenadines),DMA (Dominica),CPV (Cape Verde),0,0.9999999589,2,0.0000000411,1,0.0000000000
-VIR,Virgin Islands_USA,2,Rice & Coal mining-Intensive,0.9900000000,stable,NIU (Niue),GUM (Guam),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
-VNM,Viet Nam,2,Rice & Coal mining-Intensive,0.9900000000,stable,BGD (Bangladesh),PHL (Philippines),PAK (Pakistan),1,0.9805603425,2,0.0194396575,0,0.0000000000
-VUT,Vanuatu,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,TON (Tonga),WSM (Samoa),PYF (French Polynesia),0,0.9999988487,2,0.0000011513,1,0.0000000000
-WSM,Samoa,0,Aviation (domestic) & Other transport-Intensive,0.9900000000,stable,TON (Tonga),VUT (Vanuatu),PYF (French Polynesia),0,0.9999999214,2,0.0000000786,1,0.0000000000
-YEM,Yemen,1,Chemicals & Other energy industries-Intensive,0.7800000000,stable,ARM (Armenia),AGO (Angola),JOR (Jordan),2,0.9952206057,1,0.0047793943,0,0.0000000000
-ZAF,South Africa,1,Chemicals & Other energy industries-Intensive,1.0000000000,stable,SWE (Sweden),FIN (Finland),AUT (Austria),1,0.9999999993,2,0.0000000007,0,0.0000000000
-ZMB,Zambia,2,Rice & Coal mining-Intensive,0.9700000000,stable,UGA (Uganda),"PRK (Korea, Democratic People's Republic of)",MWI (Malawi),2,0.9999999958,1,0.0000000042,0,0.0000000000
-ZWE,Zimbabwe,1,Chemicals & Other energy industries-Intensive,0.9400000000,stable,ZAF (South Africa),EST (Estonia),FIN (Finland),1,0.9931755106,2,0.0068244894,0,0.0000000000
+ABW,Aruba,0,Transport-Led Economies,0.9900000000,stable,BHS (Bahamas),VGB (Virgin Islands_British),VCT (Saint Vincent and the Grenadines),0,0.9999999999,2,0.0000000001,1,0.0000000000
+AFG,Afghanistan,2,Agriculture-Dominant Economies,0.9800000000,stable,BLZ (Belize),GIN (Guinea),GMB (Gambia),2,0.9999999830,1,0.0000000170,0,0.0000000000
+AGO,Angola,1,Power & Industry-Oriented Economies,0.8800000000,stable,SDN (Sudan),IRL (Ireland),ARM (Armenia),1,0.9714120596,2,0.0285879404,0,0.0000000000
+AIA,Anguilla,1,Power & Industry-Oriented Economies,0.7800000000,stable,GIB (Gibraltar),ANT (Netherlands Antilles),MUS (Mauritius),2,1.0000000000,1,0.0000000000,0,0.0000000000
+ALB,Albania,1,Power & Industry-Oriented Economies,0.9000000000,stable,GTM (Guatemala),IRL (Ireland),ZWE (Zimbabwe),2,1.0000000000,1,0.0000000000,0,0.0000000000
+ANT,Netherlands Antilles,0,Transport-Led Economies,0.9900000000,stable,AIA (Anguilla),ESH (Western Sahara),MUS (Mauritius),2,1.0000000000,0,0.0000000000,1,0.0000000000
+ARE,United Arab Emirates,1,Power & Industry-Oriented Economies,1.0000000000,stable,SAU (Saudi Arabia),BHR (Bahrain),OMN (Oman),1,0.9999999999,2,0.0000000001,0,0.0000000000
+ARG,Argentina,1,Power & Industry-Oriented Economies,1.0000000000,stable,BRA (Brazil),GRC (Greece),ITA (Italy),1,0.9999998207,2,0.0000001793,0,0.0000000000
+ARM,Armenia,1,Power & Industry-Oriented Economies,0.6900000000,stable,YEM (Yemen),AGO (Angola),GTM (Guatemala),2,0.9929712340,1,0.0070287660,0,0.0000000000
+ATG,Antigua and Barbuda,0,Transport-Led Economies,0.9900000000,stable,KNA (Saint Kitts and Nevis),GRD (Grenada),BMU (Bermuda),0,0.9999999970,2,0.0000000030,1,0.0000000000
+AUS,Australia,1,Power & Industry-Oriented Economies,1.0000000000,stable,RUS (Russian Federation),KAZ (Kazakhstan),USA (United States),1,0.9999999797,2,0.0000000203,0,0.0000000000
+AUT,Austria,1,Power & Industry-Oriented Economies,1.0000000000,stable,DEU (Germany),CZE (Czech Republic),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
+AZE,Azerbaijan,1,Power & Industry-Oriented Economies,1.0000000000,stable,CHE (Switzerland),CHL (Chile),ISR (Israel),1,0.9999986635,2,0.0000013365,0,0.0000000000
+BDI,Burundi,2,Agriculture-Dominant Economies,0.9800000000,stable,BFA (Burkina Faso),MDG (Madagascar),MRT (Mauritania),2,1.0000000000,1,0.0000000000,0,0.0000000000
+BEL,Belgium,1,Power & Industry-Oriented Economies,1.0000000000,stable,AUT (Austria),NLD (Netherlands),SVK (Slovakia),1,1.0000000000,2,0.0000000000,0,0.0000000000
+BEN,Benin,2,Agriculture-Dominant Economies,1.0000000000,stable,TGO (Togo),GIN (Guinea),HTI (Haiti),2,0.9999999622,1,0.0000000378,0,0.0000000000
+BFA,Burkina Faso,2,Agriculture-Dominant Economies,0.9800000000,stable,MRT (Mauritania),BDI (Burundi),MLI (Mali),2,0.9999999999,1,0.0000000001,0,0.0000000000
+BGD,Bangladesh,1,Power & Industry-Oriented Economies,0.5800000000,unstable,PAK (Pakistan),IND (India),MMR (Myanmar),1,0.9997930448,2,0.0002069552,0,0.0000000000
+BGR,Bulgaria,1,Power & Industry-Oriented Economies,1.0000000000,stable,IND (India),TUR (Turkey),HUN (Hungary),1,0.9999999961,2,0.0000000039,0,0.0000000000
+BHR,Bahrain,1,Power & Industry-Oriented Economies,1.0000000000,stable,ARE (United Arab Emirates),OMN (Oman),SAU (Saudi Arabia),1,1.0000000000,2,0.0000000000,0,0.0000000000
+BHS,Bahamas,0,Transport-Led Economies,0.9900000000,stable,ABW (Aruba),VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),0,0.9999999992,2,0.0000000008,1,0.0000000000
+BIH,Bosnia and Herzegovina,1,Power & Industry-Oriented Economies,1.0000000000,stable,"MKD (Macedonia, the former Yugoslav Republic of)",SCG (Serbia and Montenegro),ZWE (Zimbabwe),1,0.9996100104,2,0.0003899896,0,0.0000000000
+BLR,Belarus,1,Power & Industry-Oriented Economies,1.0000000000,stable,NLD (Netherlands),DEU (Germany),ROU (Romania),1,0.9999999924,2,0.0000000076,0,0.0000000000
+BLZ,Belize,2,Agriculture-Dominant Economies,0.7700000000,stable,AFG (Afghanistan),TLS (Timor-Leste),GMB (Gambia),2,1.0000000000,1,0.0000000000,0,0.0000000000
+BMU,Bermuda,0,Transport-Led Economies,0.9900000000,stable,CYM (Cayman Islands),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999991,2,0.0000000009,1,0.0000000000
+BOL,Bolivia,2,Agriculture-Dominant Economies,0.8700000000,stable,NER (Niger),PER (Peru),GTM (Guatemala),1,0.9151041730,2,0.0848958270,0,0.0000000000
+BRA,Brazil,1,Power & Industry-Oriented Economies,1.0000000000,stable,ARG (Argentina),GRC (Greece),IND (India),1,0.9999779285,2,0.0000220715,0,0.0000000000
+BRB,Barbados,0,Transport-Led Economies,0.6800000000,stable,MTQ (Martinique),GLP (Guadeloupe),JAM (Jamaica),2,0.9309550593,1,0.0685923599,0,0.0004525808
+BRN,Brunei Darussalam,1,Power & Industry-Oriented Economies,1.0000000000,stable,GAB (Gabon),IRQ (Iraq),MYS (Malaysia),1,0.9999980165,2,0.0000019835,0,0.0000000000
+BTN,Bhutan,2,Agriculture-Dominant Economies,0.6100000000,stable,KEN (Kenya),FJI (Fiji),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
+BWA,Botswana,2,Agriculture-Dominant Economies,0.7900000000,stable,DJI (Djibouti),REU (Reunion),MWI (Malawi),2,0.9999978150,0,0.0000021847,1,0.0000000004
+CAF,Central African Republic,2,Agriculture-Dominant Economies,0.9800000000,stable,SOM (Somalia),GNB (Guinea-Bissau),MDG (Madagascar),2,1.0000000000,1,0.0000000000,0,0.0000000000
+CAN,Canada,1,Power & Industry-Oriented Economies,1.0000000000,stable,NOR (Norway),GBR (United Kingdom),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
+CHE,Switzerland,1,Power & Industry-Oriented Economies,1.0000000000,stable,AZE (Azerbaijan),ISR (Israel),GBR (United Kingdom),1,0.9999993263,2,0.0000006737,0,0.0000000000
+CHL,Chile,1,Power & Industry-Oriented Economies,1.0000000000,stable,PRT (Portugal),ITA (Italy),ESP (Spain),1,0.9999999837,2,0.0000000163,0,0.0000000000
+CHN,China,1,Power & Industry-Oriented Economies,1.0000000000,stable,JPN (Japan),IDN (Indonesia),IND (India),1,0.9999999958,2,0.0000000042,0,0.0000000000
+CIV,Cote d'Ivoire,2,Agriculture-Dominant Economies,0.9900000000,stable,DOM (Dominican Republic),SEN (Senegal),SDN (Sudan),1,0.9944145798,2,0.0055854202,0,0.0000000000
+CMR,Cameroon,2,Agriculture-Dominant Economies,0.9900000000,stable,TJK (Tajikistan),TZA (Tanzania_United Republic of),KGZ (Kyrgyzstan),2,0.9999837371,1,0.0000162629,0,0.0000000000
+COD,Congo_the Democratic Republic of the,2,Agriculture-Dominant Economies,1.0000000000,stable,TCD (Chad),GIN (Guinea),PRY (Paraguay),2,1.0000000000,1,0.0000000000,0,0.0000000000
+COG,Congo,2,Agriculture-Dominant Economies,0.9200000000,stable,BRB (Barbados),SDN (Sudan),TCD (Chad),2,0.9909824197,1,0.0090175803,0,0.0000000000
+COK,Cook Islands,0,Transport-Led Economies,0.9900000000,stable,PYF (French Polynesia),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999967,2,0.0000000033,1,0.0000000000
+COL,Colombia,1,Power & Industry-Oriented Economies,0.8700000000,stable,NGA (Nigeria),PAK (Pakistan),BGR (Bulgaria),1,0.9999727235,2,0.0000272765,0,0.0000000000
+COM,Comoros,0,Transport-Led Economies,0.9900000000,stable,STP (Sao Tome and Principe),LSO (Lesotho),VCT (Saint Vincent and the Grenadines),0,0.9988876841,2,0.0011123159,1,0.0000000000
+CPV,Cape Verde,0,Transport-Led Economies,0.9900000000,stable,VGB (Virgin Islands_British),VCT (Saint Vincent and the Grenadines),DMA (Dominica),0,0.9999991781,2,0.0000008219,1,0.0000000000
+CRI,Costa Rica,2,Agriculture-Dominant Economies,1.0000000000,stable,PRY (Paraguay),MLI (Mali),MAR (Morocco),2,1.0000000000,1,0.0000000000,0,0.0000000000
+CUB,Cuba,1,Power & Industry-Oriented Economies,1.0000000000,stable,COL (Colombia),HUN (Hungary),BGR (Bulgaria),1,0.9999961107,2,0.0000038893,0,0.0000000000
+CYM,Cayman Islands,0,Transport-Led Economies,0.9900000000,stable,BMU (Bermuda),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999993,2,0.0000000007,1,0.0000000000
+CYP,Cyprus,0,Transport-Led Economies,0.7500000000,stable,JAM (Jamaica),MUS (Mauritius),JOR (Jordan),2,0.9999640705,0,0.0000354541,1,0.0000004755
+CZE,Czech Republic,1,Power & Industry-Oriented Economies,1.0000000000,stable,POL (Poland),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
+DEU,Germany,1,Power & Industry-Oriented Economies,1.0000000000,stable,AUT (Austria),POL (Poland),SWE (Sweden),1,1.0000000000,2,0.0000000000,0,0.0000000000
+DJI,Djibouti,2,Agriculture-Dominant Economies,0.5600000000,unstable,GLP (Guadeloupe),REU (Reunion),BWA (Botswana),2,0.9978326942,0,0.0021673058,1,0.0000000000
+DMA,Dominica,0,Transport-Led Economies,0.9900000000,stable,VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),CPV (Cape Verde),0,0.9999843879,2,0.0000156121,1,0.0000000000
+DNK,Denmark,1,Power & Industry-Oriented Economies,0.9600000000,stable,IRL (Ireland),AZE (Azerbaijan),PNG (Papua New Guinea),1,0.9956559135,2,0.0043440865,0,0.0000000000
+DOM,Dominican Republic,2,Agriculture-Dominant Economies,1.0000000000,stable,CIV (Cote d'Ivoire),SEN (Senegal),GHA (Ghana),1,0.9974208430,2,0.0025791570,0,0.0000000000
+DZA,Algeria,1,Power & Industry-Oriented Economies,1.0000000000,stable,ISR (Israel),CHE (Switzerland),GBR (United Kingdom),1,1.0000000000,2,0.0000000000,0,0.0000000000
+ECU,Ecuador,1,Power & Industry-Oriented Economies,0.9400000000,stable,URY (Uruguay),AZE (Azerbaijan),SUR (Suriname),1,0.9999489754,2,0.0000510246,0,0.0000000000
+EGY,Egypt,1,Power & Industry-Oriented Economies,1.0000000000,stable,"KOR (Korea, Republic of)","IRN (Iran, Islamic Republic of)",THA (Thailand),1,1.0000000000,2,0.0000000000,0,0.0000000000
+ERI,Eritrea,2,Agriculture-Dominant Economies,0.9900000000,stable,DJI (Djibouti),BWA (Botswana),TZA (Tanzania_United Republic of),2,1.0000000000,1,0.0000000000,0,0.0000000000
+ESH,Western Sahara,0,Transport-Led Economies,0.9900000000,stable,KNA (Saint Kitts and Nevis),GRD (Grenada),MSR (Montserrat),0,0.9999034552,2,0.0000965448,1,0.0000000000
+ESP,Spain,1,Power & Industry-Oriented Economies,1.0000000000,stable,FRA (France),ITA (Italy),PRT (Portugal),1,0.9999999972,2,0.0000000028,0,0.0000000000
+EST,Estonia,1,Power & Industry-Oriented Economies,0.9800000000,stable,POL (Poland),TUN (Tunisia),CZE (Czech Republic),1,0.9996827918,2,0.0003172082,0,0.0000000000
+ETH,Ethiopia,2,Agriculture-Dominant Economies,0.9900000000,stable,NPL (Nepal),PRY (Paraguay),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
+FIN,Finland,1,Power & Industry-Oriented Economies,1.0000000000,stable,SWE (Sweden),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
+FJI,Fiji,0,Transport-Led Economies,0.9300000000,stable,SLB (Solomon Islands),PAN (Panama),MRT (Mauritania),2,1.0000000000,1,0.0000000000,0,0.0000000000
+FLK,Falkland Islands (Malvinas),0,Transport-Led Economies,0.9900000000,stable,LSO (Lesotho),DMA (Dominica),VGB (Virgin Islands_British),0,0.8737043576,2,0.1262956424,1,0.0000000000
+FRA,France,1,Power & Industry-Oriented Economies,1.0000000000,stable,ESP (Spain),GBR (United Kingdom),ROU (Romania),1,0.9999999976,2,0.0000000024,0,0.0000000000
+FRO,Faroe Islands,2,Agriculture-Dominant Economies,0.9900000000,stable,VIR (Virgin Islands_USA),NIU (Niue),"FSM (Micronesia, Federated States of)",2,1.0000000000,1,0.0000000000,0,0.0000000000
+FSM,"Micronesia, Federated States of",2,Agriculture-Dominant Economies,0.9900000000,stable,FRO (Faroe Islands),NIU (Niue),VIR (Virgin Islands_USA),2,1.0000000000,1,0.0000000000,0,0.0000000000
+GAB,Gabon,1,Power & Industry-Oriented Economies,1.0000000000,stable,BRN (Brunei Darussalam),IRQ (Iraq),AZE (Azerbaijan),1,0.9999666989,2,0.0000333011,0,0.0000000000
+GBR,United Kingdom,1,Power & Industry-Oriented Economies,1.0000000000,stable,FRA (France),CAN (Canada),HRV (Croatia),1,0.9999999989,2,0.0000000011,0,0.0000000000
+GEO,Georgia,1,Power & Industry-Oriented Economies,1.0000000000,stable,SVN (Slovenia),ROU (Romania),BEL (Belgium),1,0.9999993134,2,0.0000006866,0,0.0000000000
+GHA,Ghana,2,Agriculture-Dominant Economies,0.9400000000,stable,MOZ (Mozambique),DOM (Dominican Republic),CIV (Cote d'Ivoire),1,0.9996575758,2,0.0003424242,0,0.0000000000
+GIB,Gibraltar,1,Power & Industry-Oriented Economies,0.9700000000,stable,AIA (Anguilla),TWN (Taiwan_Province of China),CHL (Chile),2,1.0000000000,1,0.0000000000,0,0.0000000000
+GIN,Guinea,2,Agriculture-Dominant Economies,1.0000000000,stable,BEN (Benin),BFA (Burkina Faso),MLI (Mali),2,0.9999994964,1,0.0000005036,0,0.0000000000
+GLP,Guadeloupe,0,Transport-Led Economies,0.9700000000,stable,MTQ (Martinique),REU (Reunion),DJI (Djibouti),0,0.6104352089,2,0.3895646913,1,0.0000000998
+GMB,Gambia,2,Agriculture-Dominant Economies,0.9700000000,stable,GNB (Guinea-Bissau),MDG (Madagascar),SLE (Sierra Leone),2,1.0000000000,1,0.0000000000,0,0.0000000000
+GNB,Guinea-Bissau,2,Agriculture-Dominant Economies,0.9700000000,stable,GMB (Gambia),MDG (Madagascar),CAF (Central African Republic),2,1.0000000000,1,0.0000000000,0,0.0000000000
+GNQ,Equatorial Guinea,1,Power & Industry-Oriented Economies,1.0000000000,stable,TTO (Trinidad and Tobago),LBY (Libyan Arab Jamahiriya),MYS (Malaysia),1,0.9999619944,2,0.0000380056,0,0.0000000000
+GRC,Greece,1,Power & Industry-Oriented Economies,1.0000000000,stable,ITA (Italy),USA (United States),ESP (Spain),1,0.9999999962,2,0.0000000038,0,0.0000000000
+GRD,Grenada,0,Transport-Led Economies,0.9900000000,stable,KNA (Saint Kitts and Nevis),ATG (Antigua and Barbuda),SPM (Saint Pierre and Miquelon),0,0.9999999825,2,0.0000000175,1,0.0000000000
+GRL,Greenland,0,Transport-Led Economies,0.9800000000,stable,BMU (Bermuda),CYM (Cayman Islands),SYC (Seychelles),0,0.9999999915,2,0.0000000085,1,0.0000000000
+GTM,Guatemala,2,Agriculture-Dominant Economies,0.9100000000,stable,MAR (Morocco),SDN (Sudan),DOM (Dominican Republic),1,0.5770772389,2,0.4229227611,0,0.0000000000
+GUF,French Guiana,2,Agriculture-Dominant Economies,0.9600000000,stable,LBR (Liberia),MRT (Mauritania),SLE (Sierra Leone),2,0.9999987108,1,0.0000012892,0,0.0000000000
+GUM,Guam,2,Agriculture-Dominant Economies,0.9900000000,stable,NIU (Niue),VIR (Virgin Islands_USA),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
+GUY,Guyana,2,Agriculture-Dominant Economies,0.9900000000,stable,KGZ (Kyrgyzstan),BOL (Bolivia),TZA (Tanzania_United Republic of),2,0.9999957251,1,0.0000042749,0,0.0000000000
+HKG,Hong Kong,1,Power & Industry-Oriented Economies,0.6400000000,stable,BRB (Barbados),MLT (Malta),PRI (Puerto Rico),0,0.9999988632,2,0.0000011367,1,0.0000000000
+HND,Honduras,2,Agriculture-Dominant Economies,0.9400000000,stable,MAR (Morocco),LKA (Sri Lanka),SLV (El Salvador),2,0.9999998522,1,0.0000001478,0,0.0000000000
+HRV,Croatia,1,Power & Industry-Oriented Economies,1.0000000000,stable,GBR (United Kingdom),DEU (Germany),CZE (Czech Republic),1,0.9999999999,2,0.0000000001,0,0.0000000000
+HTI,Haiti,2,Agriculture-Dominant Economies,1.0000000000,stable,BEN (Benin),RWA (Rwanda),TGO (Togo),2,0.9999071953,1,0.0000928047,0,0.0000000000
+HUN,Hungary,1,Power & Industry-Oriented Economies,1.0000000000,stable,MEX (Mexico),ROU (Romania),UZB (Uzbekistan),1,0.9999999997,2,0.0000000003,0,0.0000000000
+IDN,Indonesia,1,Power & Industry-Oriented Economies,1.0000000000,stable,IND (India),CHN (China),KAZ (Kazakhstan),1,0.9999999621,2,0.0000000379,0,0.0000000000
+IND,India,1,Power & Industry-Oriented Economies,1.0000000000,stable,IDN (Indonesia),CHN (China),JPN (Japan),1,0.9999999199,2,0.0000000801,0,0.0000000000
+IRL,Ireland,1,Power & Industry-Oriented Economies,0.9100000000,stable,JAM (Jamaica),DNK (Denmark),GTM (Guatemala),1,0.9795532773,2,0.0204467227,0,0.0000000000
+IRN,"Iran, Islamic Republic of",1,Power & Industry-Oriented Economies,1.0000000000,stable,EGY (Egypt),"KOR (Korea, Republic of)",ITA (Italy),1,1.0000000000,2,0.0000000000,0,0.0000000000
+IRQ,Iraq,1,Power & Industry-Oriented Economies,1.0000000000,stable,LBY (Libyan Arab Jamahiriya),GAB (Gabon),SYR (Syrian Arab Republic),1,0.9999991143,2,0.0000008857,0,0.0000000000
+ISL,Iceland,1,Power & Industry-Oriented Economies,0.5400000000,unstable,GEO (Georgia),LUX (Luxembourg),NZL (New Zealand),2,0.9999967169,1,0.0000032831,0,0.0000000000
+ISR,Israel,1,Power & Industry-Oriented Economies,1.0000000000,stable,DZA (Algeria),CHE (Switzerland),GBR (United Kingdom),1,0.9999999986,2,0.0000000014,0,0.0000000000
+ITA,Italy,1,Power & Industry-Oriented Economies,1.0000000000,stable,PRT (Portugal),GRC (Greece),ESP (Spain),1,0.9999999981,2,0.0000000019,0,0.0000000000
+JAM,Jamaica,1,Power & Industry-Oriented Economies,0.7600000000,stable,IRL (Ireland),JOR (Jordan),BRB (Barbados),1,0.7996639666,2,0.2003359414,0,0.0000000920
+JOR,Jordan,1,Power & Industry-Oriented Economies,0.9900000000,stable,JAM (Jamaica),GTM (Guatemala),IRL (Ireland),1,0.9710964608,2,0.0289035392,0,0.0000000000
+JPN,Japan,1,Power & Industry-Oriented Economies,1.0000000000,stable,CHN (China),"KOR (Korea, Republic of)",IND (India),1,0.9999999992,2,0.0000000008,0,0.0000000000
+KAZ,Kazakhstan,1,Power & Industry-Oriented Economies,1.0000000000,stable,AUS (Australia),RUS (Russian Federation),IDN (Indonesia),1,0.9999999778,2,0.0000000222,0,0.0000000000
+KEN,Kenya,2,Agriculture-Dominant Economies,0.9600000000,stable,UGA (Uganda),MWI (Malawi),BFA (Burkina Faso),2,1.0000000000,1,0.0000000000,0,0.0000000000
+KGZ,Kyrgyzstan,2,Agriculture-Dominant Economies,1.0000000000,stable,TZA (Tanzania_United Republic of),TGO (Togo),GIN (Guinea),2,0.9999999136,1,0.0000000864,0,0.0000000000
+KHM,Cambodia,2,Agriculture-Dominant Economies,0.9800000000,stable,MRT (Mauritania),SLE (Sierra Leone),MLI (Mali),2,0.9999997700,1,0.0000002300,0,0.0000000000
+KIR,Kiribati,0,Transport-Led Economies,0.9900000000,stable,PYF (French Polynesia),WSM (Samoa),TON (Tonga),0,0.9999999858,2,0.0000000142,1,0.0000000000
+KNA,Saint Kitts and Nevis,0,Transport-Led Economies,0.9900000000,stable,ATG (Antigua and Barbuda),GRD (Grenada),SPM (Saint Pierre and Miquelon),0,0.9999999932,2,0.0000000068,1,0.0000000000
+KOR,"Korea, Republic of",1,Power & Industry-Oriented Economies,1.0000000000,stable,TWN (Taiwan_Province of China),JPN (Japan),EGY (Egypt),1,1.0000000000,2,0.0000000000,0,0.0000000000
+KWT,Kuwait,1,Power & Industry-Oriented Economies,1.0000000000,stable,QAT (Qatar),TTO (Trinidad and Tobago),IRQ (Iraq),1,0.9999999994,2,0.0000000006,0,0.0000000000
+LAO,Lao People's Democratic Republic,2,Agriculture-Dominant Economies,1.0000000000,stable,TZA (Tanzania_United Republic of),TGO (Togo),RWA (Rwanda),2,1.0000000000,1,0.0000000000,0,0.0000000000
+LBN,Lebanon,2,Agriculture-Dominant Economies,0.6700000000,stable,SLV (El Salvador),MAR (Morocco),"MKD (Macedonia, the former Yugoslav Republic of)",2,0.9999999995,1,0.0000000005,0,0.0000000000
+LBR,Liberia,2,Agriculture-Dominant Economies,0.9800000000,stable,SLE (Sierra Leone),BFA (Burkina Faso),BDI (Burundi),2,0.9999999995,1,0.0000000005,0,0.0000000000
+LBY,Libyan Arab Jamahiriya,1,Power & Industry-Oriented Economies,1.0000000000,stable,IRQ (Iraq),SYR (Syrian Arab Republic),CZE (Czech Republic),1,0.9999999999,2,0.0000000001,0,0.0000000000
+LCA,Saint Lucia,0,Transport-Led Economies,0.9900000000,stable,DMA (Dominica),VCT (Saint Vincent and the Grenadines),VGB (Virgin Islands_British),0,0.9999951252,2,0.0000048748,1,0.0000000000
+LKA,Sri Lanka,2,Agriculture-Dominant Economies,1.0000000000,stable,URY (Uruguay),HND (Honduras),SEN (Senegal),2,0.9994302470,1,0.0005697530,0,0.0000000000
+LSO,Lesotho,0,Transport-Led Economies,0.9900000000,stable,COM (Comoros),STP (Sao Tome and Principe),DMA (Dominica),0,0.9961372089,2,0.0038627911,1,0.0000000000
+LTU,Lithuania,1,Power & Industry-Oriented Economies,1.0000000000,stable,HRV (Croatia),TUN (Tunisia),BLR (Belarus),1,0.9999999993,2,0.0000000007,0,0.0000000000
+LUX,Luxembourg,1,Power & Industry-Oriented Economies,0.8800000000,stable,"MDA (Moldova, Republic of)",MAR (Morocco),HND (Honduras),2,0.9999941848,1,0.0000058152,0,0.0000000000
+LVA,Latvia,2,Agriculture-Dominant Economies,0.9800000000,stable,"MDA (Moldova, Republic of)",COG (Congo),GLP (Guadeloupe),2,0.9999997326,0,0.0000002674,1,0.0000000000
+MAC,Macao,0,Transport-Led Economies,0.9900000000,stable,BHS (Bahamas),MDV (Maldives),ABW (Aruba),0,0.9999999999,2,0.0000000001,1,0.0000000000
+MAR,Morocco,2,Agriculture-Dominant Economies,1.0000000000,stable,GTM (Guatemala),JOR (Jordan),LBN (Lebanon),2,0.9992906145,1,0.0007093855,0,0.0000000000
+MDA,"Moldova, Republic of",1,Power & Industry-Oriented Economies,0.8000000000,stable,LUX (Luxembourg),LBN (Lebanon),MAR (Morocco),2,0.9999851964,1,0.0000148036,0,0.0000000000
+MDG,Madagascar,2,Agriculture-Dominant Economies,0.9800000000,stable,BDI (Burundi),SLE (Sierra Leone),BFA (Burkina Faso),2,0.9999999997,1,0.0000000003,0,0.0000000000
+MDV,Maldives,0,Transport-Led Economies,0.9900000000,stable,TCA (Turks and Caicos Islands),ABW (Aruba),BHS (Bahamas),0,0.9999999996,2,0.0000000004,1,0.0000000000
+MEX,Mexico,1,Power & Industry-Oriented Economies,1.0000000000,stable,HUN (Hungary),UZB (Uzbekistan),ROU (Romania),1,0.9999999937,2,0.0000000063,0,0.0000000000
+MKD,"Macedonia, the former Yugoslav Republic of",1,Power & Industry-Oriented Economies,0.7500000000,stable,GTM (Guatemala),LBN (Lebanon),MAR (Morocco),1,0.9904681048,2,0.0095318952,0,0.0000000000
+MLI,Mali,2,Agriculture-Dominant Economies,0.9800000000,stable,MRT (Mauritania),BFA (Burkina Faso),BDI (Burundi),2,0.9999999994,1,0.0000000006,0,0.0000000000
+MLT,Malta,0,Transport-Led Economies,0.9900000000,stable,MUS (Mauritius),SYC (Seychelles),GRD (Grenada),0,0.9999388187,2,0.0000611813,1,0.0000000000
+MMR,Myanmar,2,Agriculture-Dominant Economies,0.9700000000,stable,PAK (Pakistan),PHL (Philippines),PER (Peru),1,0.9959377233,2,0.0040622767,0,0.0000000000
+MNG,Mongolia,2,Agriculture-Dominant Economies,1.0000000000,stable,EST (Estonia),SDN (Sudan),JAM (Jamaica),2,0.9995026475,1,0.0004973525,0,0.0000000000
+MOZ,Mozambique,2,Agriculture-Dominant Economies,0.9500000000,stable,GHA (Ghana),PER (Peru),GTM (Guatemala),1,0.9984893771,2,0.0015106229,0,0.0000000000
+MRT,Mauritania,2,Agriculture-Dominant Economies,0.9800000000,stable,BFA (Burkina Faso),MLI (Mali),MWI (Malawi),2,0.9999999974,1,0.0000000026,0,0.0000000000
+MSR,Montserrat,0,Transport-Led Economies,0.9900000000,stable,KNA (Saint Kitts and Nevis),ESH (Western Sahara),GRD (Grenada),0,0.9999986247,2,0.0000013753,1,0.0000000000
+MTQ,Martinique,0,Transport-Led Economies,0.9900000000,stable,GLP (Guadeloupe),REU (Reunion),BRB (Barbados),0,0.9992728790,2,0.0007271184,1,0.0000000027
+MUS,Mauritius,0,Transport-Led Economies,0.9900000000,stable,MLT (Malta),SYC (Seychelles),GRD (Grenada),0,0.9999145359,2,0.0000854641,1,0.0000000000
+MWI,Malawi,2,Agriculture-Dominant Economies,0.9800000000,stable,BFA (Burkina Faso),MRT (Mauritania),BDI (Burundi),2,0.9999999999,1,0.0000000001,0,0.0000000000
+MYS,Malaysia,1,Power & Industry-Oriented Economies,1.0000000000,stable,"IRN (Iran, Islamic Republic of)",EGY (Egypt),VEN (Venezuela),1,1.0000000000,2,0.0000000000,0,0.0000000000
+NAM,Namibia,2,Agriculture-Dominant Economies,0.5600000000,unstable,KEN (Kenya),DJI (Djibouti),BWA (Botswana),2,0.9999999787,0,0.0000000213,1,0.0000000000
+NCL,New Caledonia,0,Transport-Led Economies,0.9900000000,stable,REU (Reunion),PYF (French Polynesia),FJI (Fiji),0,0.9999982660,2,0.0000017340,1,0.0000000000
+NER,Niger,2,Agriculture-Dominant Economies,0.9900000000,stable,SDN (Sudan),BOL (Bolivia),RWA (Rwanda),2,0.9994586097,1,0.0005413903,0,0.0000000000
+NGA,Nigeria,1,Power & Industry-Oriented Economies,1.0000000000,stable,COL (Colombia),PAK (Pakistan),THA (Thailand),1,0.9999983585,2,0.0000016415,0,0.0000000000
+NIC,Nicaragua,2,Agriculture-Dominant Economies,1.0000000000,stable,SEN (Senegal),DOM (Dominican Republic),GTM (Guatemala),2,0.9774086873,1,0.0225913127,0,0.0000000000
+NIU,Niue,2,Agriculture-Dominant Economies,0.9900000000,stable,VIR (Virgin Islands_USA),GUM (Guam),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
+NLD,Netherlands,1,Power & Industry-Oriented Economies,1.0000000000,stable,BEL (Belgium),DEU (Germany),AUT (Austria),1,1.0000000000,2,0.0000000000,0,0.0000000000
+NOR,Norway,1,Power & Industry-Oriented Economies,1.0000000000,stable,CAN (Canada),SWE (Sweden),FIN (Finland),1,1.0000000000,2,0.0000000000,0,0.0000000000
+NPL,Nepal,2,Agriculture-Dominant Economies,1.0000000000,stable,ETH (Ethiopia),PRY (Paraguay),CRI (Costa Rica),2,1.0000000000,1,0.0000000000,0,0.0000000000
+NZL,New Zealand,1,Power & Industry-Oriented Economies,1.0000000000,stable,SWE (Sweden),FRA (France),FIN (Finland),1,0.9999990297,2,0.0000009703,0,0.0000000000
+OMN,Oman,1,Power & Industry-Oriented Economies,1.0000000000,stable,SAU (Saudi Arabia),ARE (United Arab Emirates),QAT (Qatar),1,1.0000000000,2,0.0000000000,0,0.0000000000
+PAK,Pakistan,1,Power & Industry-Oriented Economies,0.9600000000,stable,BGD (Bangladesh),NGA (Nigeria),MMR (Myanmar),1,0.9999892775,2,0.0000107225,0,0.0000000000
+PAN,Panama,2,Agriculture-Dominant Economies,0.7900000000,stable,FJI (Fiji),MRT (Mauritania),MLI (Mali),2,1.0000000000,1,0.0000000000,0,0.0000000000
+PER,Peru,1,Power & Industry-Oriented Economies,0.9700000000,stable,BRA (Brazil),IND (India),ARG (Argentina),1,0.9999981872,2,0.0000018128,0,0.0000000000
+PHL,Philippines,2,Agriculture-Dominant Economies,0.9700000000,stable,MMR (Myanmar),IND (India),DOM (Dominican Republic),1,0.9998987836,2,0.0001012164,0,0.0000000000
+PLW,Palau,0,Transport-Led Economies,0.9400000000,stable,GRL (Greenland),TCA (Turks and Caicos Islands),HKG (Hong Kong),0,0.9999999996,2,0.0000000004,1,0.0000000000
+PNG,Papua New Guinea,1,Power & Industry-Oriented Economies,0.9300000000,stable,IRL (Ireland),AGO (Angola),BRB (Barbados),1,0.9994478764,2,0.0005521236,0,0.0000000000
+POL,Poland,1,Power & Industry-Oriented Economies,1.0000000000,stable,CZE (Czech Republic),DEU (Germany),AUT (Austria),1,0.9999999998,2,0.0000000002,0,0.0000000000
+PRI,Puerto Rico,0,Transport-Led Economies,0.9800000000,stable,MLT (Malta),SYC (Seychelles),MTQ (Martinique),2,0.9993969431,0,0.0004311095,1,0.0001719474
+PRK,"Korea, Democratic People's Republic of",2,Agriculture-Dominant Economies,1.0000000000,stable,PHL (Philippines),BGD (Bangladesh),IND (India),2,0.7943776458,1,0.2056223542,0,0.0000000000
+PRT,Portugal,1,Power & Industry-Oriented Economies,1.0000000000,stable,ITA (Italy),CHL (Chile),ESP (Spain),1,0.9999999923,2,0.0000000077,0,0.0000000000
+PRY,Paraguay,2,Agriculture-Dominant Economies,1.0000000000,stable,CRI (Costa Rica),GIN (Guinea),UGA (Uganda),2,1.0000000000,1,0.0000000000,0,0.0000000000
+PYF,French Polynesia,0,Transport-Led Economies,0.9900000000,stable,WSM (Samoa),KIR (Kiribati),TON (Tonga),0,0.9999999973,2,0.0000000027,1,0.0000000000
+QAT,Qatar,1,Power & Industry-Oriented Economies,1.0000000000,stable,OMN (Oman),BHR (Bahrain),SAU (Saudi Arabia),1,1.0000000000,2,0.0000000000,0,0.0000000000
+REU,Reunion,0,Transport-Led Economies,0.9900000000,stable,MTQ (Martinique),GLP (Guadeloupe),DJI (Djibouti),0,0.9993733751,2,0.0006266249,1,0.0000000000
+ROU,Romania,1,Power & Industry-Oriented Economies,1.0000000000,stable,DEU (Germany),AUT (Austria),FRA (France),1,0.9999999998,2,0.0000000002,0,0.0000000000
+RUS,Russian Federation,1,Power & Industry-Oriented Economies,1.0000000000,stable,AUS (Australia),KAZ (Kazakhstan),USA (United States),1,0.9999999996,2,0.0000000004,0,0.0000000000
+RWA,Rwanda,2,Agriculture-Dominant Economies,1.0000000000,stable,NER (Niger),TZA (Tanzania_United Republic of),TGO (Togo),2,0.9991668760,1,0.0008331240,0,0.0000000000
+SAU,Saudi Arabia,1,Power & Industry-Oriented Economies,1.0000000000,stable,ARE (United Arab Emirates),OMN (Oman),BHR (Bahrain),1,1.0000000000,2,0.0000000000,0,0.0000000000
+SCG,Serbia and Montenegro,1,Power & Industry-Oriented Economies,1.0000000000,stable,CZE (Czech Republic),POL (Poland),SVK (Slovakia),1,0.9999999967,2,0.0000000033,0,0.0000000000
+SDN,Sudan,2,Agriculture-Dominant Economies,1.0000000000,stable,NER (Niger),CIV (Cote d'Ivoire),GTM (Guatemala),2,0.9956338609,1,0.0043661391,0,0.0000000000
+SEN,Senegal,2,Agriculture-Dominant Economies,1.0000000000,stable,DOM (Dominican Republic),NIC (Nicaragua),CIV (Cote d'Ivoire),2,0.9017973594,1,0.0982026406,0,0.0000000000
+SGP,Singapore,1,Power & Industry-Oriented Economies,1.0000000000,stable,KWT (Kuwait),TWN (Taiwan_Province of China),QAT (Qatar),1,0.9999999996,2,0.0000000004,0,0.0000000000
+SHN,Saint Helena,2,Agriculture-Dominant Economies,0.7000000000,stable,SDN (Sudan),EST (Estonia),BLZ (Belize),2,1.0000000000,1,0.0000000000,0,0.0000000000
+SLB,Solomon Islands,0,Transport-Led Economies,0.9900000000,stable,FJI (Fiji),GMB (Gambia),TON (Tonga),2,1.0000000000,1,0.0000000000,0,0.0000000000
+SLE,Sierra Leone,2,Agriculture-Dominant Economies,0.9800000000,stable,LBR (Liberia),BDI (Burundi),BFA (Burkina Faso),2,0.9999999996,1,0.0000000004,0,0.0000000000
+SLV,El Salvador,2,Agriculture-Dominant Economies,1.0000000000,stable,LBN (Lebanon),MAR (Morocco),HND (Honduras),2,1.0000000000,1,0.0000000000,0,0.0000000000
+SOM,Somalia,2,Agriculture-Dominant Economies,0.9700000000,stable,CAF (Central African Republic),SWZ (Swaziland),LSO (Lesotho),2,1.0000000000,1,0.0000000000,0,0.0000000000
+SPM,Saint Pierre and Miquelon,0,Transport-Led Economies,0.9900000000,stable,BMU (Bermuda),ATG (Antigua and Barbuda),CYM (Cayman Islands),0,0.9999999990,2,0.0000000010,1,0.0000000000
+STP,Sao Tome and Principe,0,Transport-Led Economies,0.9900000000,stable,COM (Comoros),LSO (Lesotho),VCT (Saint Vincent and the Grenadines),0,0.9999922538,2,0.0000077462,1,0.0000000000
+SUR,Suriname,1,Power & Industry-Oriented Economies,0.6500000000,stable,ECU (Ecuador),URY (Uruguay),TKM (Turkmenistan),1,0.8675895852,2,0.1324104148,0,0.0000000000
+SVK,Slovakia,1,Power & Industry-Oriented Economies,1.0000000000,stable,BEL (Belgium),SCG (Serbia and Montenegro),CZE (Czech Republic),1,1.0000000000,2,0.0000000000,0,0.0000000000
+SVN,Slovenia,1,Power & Industry-Oriented Economies,1.0000000000,stable,GEO (Georgia),POL (Poland),CZE (Czech Republic),1,0.9999715217,2,0.0000284783,0,0.0000000000
+SWE,Sweden,1,Power & Industry-Oriented Economies,1.0000000000,stable,FIN (Finland),AUT (Austria),DEU (Germany),1,0.9999999999,2,0.0000000001,0,0.0000000000
+SWZ,Swaziland,2,Agriculture-Dominant Economies,0.9700000000,stable,SOM (Somalia),LSO (Lesotho),COM (Comoros),2,1.0000000000,1,0.0000000000,0,0.0000000000
+SYC,Seychelles,0,Transport-Led Economies,0.9900000000,stable,BMU (Bermuda),SPM (Saint Pierre and Miquelon),CYM (Cayman Islands),0,0.9999999930,2,0.0000000070,1,0.0000000000
+SYR,Syrian Arab Republic,1,Power & Industry-Oriented Economies,1.0000000000,stable,LBY (Libyan Arab Jamahiriya),IRQ (Iraq),TTO (Trinidad and Tobago),1,0.9999998776,2,0.0000001224,0,0.0000000000
+TCA,Turks and Caicos Islands,0,Transport-Led Economies,0.9900000000,stable,MDV (Maldives),ABW (Aruba),BHS (Bahamas),0,1.0000000000,2,0.0000000000,1,0.0000000000
+TCD,Chad,2,Agriculture-Dominant Economies,1.0000000000,stable,GIN (Guinea),SDN (Sudan),PRY (Paraguay),2,0.9999999991,1,0.0000000009,0,0.0000000000
+TGO,Togo,2,Agriculture-Dominant Economies,1.0000000000,stable,TZA (Tanzania_United Republic of),BEN (Benin),RWA (Rwanda),2,0.9999999959,1,0.0000000041,0,0.0000000000
+THA,Thailand,1,Power & Industry-Oriented Economies,1.0000000000,stable,EGY (Egypt),"KOR (Korea, Republic of)",IND (India),1,0.9999999992,2,0.0000000008,0,0.0000000000
+TJK,Tajikistan,2,Agriculture-Dominant Economies,1.0000000000,stable,HTI (Haiti),CMR (Cameroon),BEN (Benin),2,0.9999932699,1,0.0000067301,0,0.0000000000
+TKM,Turkmenistan,1,Power & Industry-Oriented Economies,1.0000000000,stable,UZB (Uzbekistan),LTU (Lithuania),MEX (Mexico),1,0.9999998707,2,0.0000001293,0,0.0000000000
+TLS,Timor-Leste,2,Agriculture-Dominant Economies,0.8800000000,stable,BLZ (Belize),AFG (Afghanistan),ECU (Ecuador),2,1.0000000000,1,0.0000000000,0,0.0000000000
+TON,Tonga,0,Transport-Led Economies,0.9900000000,stable,WSM (Samoa),VUT (Vanuatu),PYF (French Polynesia),0,0.9999998727,2,0.0000001273,1,0.0000000000
+TTO,Trinidad and Tobago,1,Power & Industry-Oriented Economies,1.0000000000,stable,KWT (Kuwait),SAU (Saudi Arabia),SYR (Syrian Arab Republic),1,1.0000000000,2,0.0000000000,0,0.0000000000
+TUN,Tunisia,1,Power & Industry-Oriented Economies,1.0000000000,stable,HRV (Croatia),CZE (Czech Republic),POL (Poland),1,0.9999999764,2,0.0000000236,0,0.0000000000
+TUR,Turkey,1,Power & Industry-Oriented Economies,1.0000000000,stable,ROU (Romania),ESP (Spain),ITA (Italy),1,0.9999999932,2,0.0000000068,0,0.0000000000
+TWN,Taiwan_Province of China,1,Power & Industry-Oriented Economies,1.0000000000,stable,"KOR (Korea, Republic of)",JPN (Japan),EGY (Egypt),1,1.0000000000,2,0.0000000000,0,0.0000000000
+TZA,Tanzania_United Republic of,2,Agriculture-Dominant Economies,1.0000000000,stable,TGO (Togo),KGZ (Kyrgyzstan),RWA (Rwanda),2,0.9999993488,1,0.0000006512,0,0.0000000000
+UGA,Uganda,2,Agriculture-Dominant Economies,0.9900000000,stable,MWI (Malawi),KEN (Kenya),BFA (Burkina Faso),2,1.0000000000,1,0.0000000000,0,0.0000000000
+UKR,Ukraine,1,Power & Industry-Oriented Economies,1.0000000000,stable,SVK (Slovakia),SCG (Serbia and Montenegro),HUN (Hungary),1,0.9999999986,2,0.0000000014,0,0.0000000000
+URY,Uruguay,2,Agriculture-Dominant Economies,0.9700000000,stable,LKA (Sri Lanka),ECU (Ecuador),NIC (Nicaragua),2,0.9817198352,1,0.0182801648,0,0.0000000000
+USA,United States,1,Power & Industry-Oriented Economies,1.0000000000,stable,GRC (Greece),ITA (Italy),ARG (Argentina),1,0.9999999990,2,0.0000000010,0,0.0000000000
+UZB,Uzbekistan,1,Power & Industry-Oriented Economies,1.0000000000,stable,HUN (Hungary),MEX (Mexico),BLR (Belarus),1,0.9999999583,2,0.0000000417,0,0.0000000000
+VCT,Saint Vincent and the Grenadines,0,Transport-Led Economies,0.9900000000,stable,VGB (Virgin Islands_British),DMA (Dominica),CPV (Cape Verde),0,0.9999994706,2,0.0000005294,1,0.0000000000
+VEN,Venezuela,1,Power & Industry-Oriented Economies,1.0000000000,stable,"IRN (Iran, Islamic Republic of)",ARG (Argentina),NGA (Nigeria),1,0.9999999991,2,0.0000000009,0,0.0000000000
+VGB,Virgin Islands_British,0,Transport-Led Economies,0.9900000000,stable,VCT (Saint Vincent and the Grenadines),DMA (Dominica),CPV (Cape Verde),0,0.9999999589,2,0.0000000411,1,0.0000000000
+VIR,Virgin Islands_USA,2,Agriculture-Dominant Economies,0.9900000000,stable,NIU (Niue),GUM (Guam),FRO (Faroe Islands),2,1.0000000000,1,0.0000000000,0,0.0000000000
+VNM,Viet Nam,2,Agriculture-Dominant Economies,0.9900000000,stable,BGD (Bangladesh),PHL (Philippines),PAK (Pakistan),1,0.9805603425,2,0.0194396575,0,0.0000000000
+VUT,Vanuatu,0,Transport-Led Economies,0.9900000000,stable,TON (Tonga),WSM (Samoa),PYF (French Polynesia),0,0.9999988487,2,0.0000011513,1,0.0000000000
+WSM,Samoa,0,Transport-Led Economies,0.9900000000,stable,TON (Tonga),VUT (Vanuatu),PYF (French Polynesia),0,0.9999999214,2,0.0000000786,1,0.0000000000
+YEM,Yemen,1,Power & Industry-Oriented Economies,0.7800000000,stable,ARM (Armenia),AGO (Angola),JOR (Jordan),2,0.9952206057,1,0.0047793943,0,0.0000000000
+ZAF,South Africa,1,Power & Industry-Oriented Economies,1.0000000000,stable,SWE (Sweden),FIN (Finland),AUT (Austria),1,0.9999999993,2,0.0000000007,0,0.0000000000
+ZMB,Zambia,2,Agriculture-Dominant Economies,0.9700000000,stable,UGA (Uganda),"PRK (Korea, Democratic People's Republic of)",MWI (Malawi),2,0.9999999958,1,0.0000000042,0,0.0000000000
+ZWE,Zimbabwe,1,Power & Industry-Oriented Economies,0.9400000000,stable,ZAF (South Africa),EST (Estonia),FIN (Finland),1,0.9931755106,2,0.0068244894,0,0.0000000000

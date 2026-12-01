@@ -217,17 +217,34 @@ def check_validity(labels: np.ndarray, N: int) -> Tuple[bool, Optional[str], Dic
     return valid, ("; ".join(reasons) if reasons else None), counts, min_size, largest_share, noise_count
 
 
+MACRO_DOMAIN_SHORT_LABELS = {
+    'Power & Energy': 'Power',
+    'Industry': 'Industry',
+    'Transport': 'Transport',
+    'Agriculture': 'Agriculture',
+    'Buildings & Waste': 'Buildings/Waste',
+}
+
+MACRO_DOMAIN_SUBSECTORS = {
+    'Power & Energy': ['Power & heat', 'Other energy industries', 'Coal mining', 'Oil & gas fugitive'],
+    'Industry': ['Industry fuel use', 'Minerals', 'Chemicals', 'Other industrial processes/products', 'Other'],
+    'Transport': ['Road transport', 'Aviation (domestic)', 'Other transport'],
+    'Agriculture': ['Livestock', 'Rice', 'Soils', 'Other agriculture'],
+    'Buildings & Waste': ['Buildings & other', 'Waste'],
+}
+
+
 def derive_archetype_names(
     props_df: pd.DataFrame,
     labels: np.ndarray,
     feature_cols: List[str]
 ) -> Dict[str, Any]:
     """
-    Derives structural archetype names by code from centroid elevation ratios
-    (archetype mean / overall mean, top 1-2 elevated sub-sectors).
-    STRICT NAMING RULE:
-      - NEVER use the word 'Dominant' unless that sub-sector is truly the largest absolute share.
-      - Flag clusters with < 10 countries as 'Specialised outlier type'.
+    Derives human-readable structural archetype names strictly from real cluster centroids.
+    When operating on the 18 EDGAR sub-sectors, rolls sub-sectors into the 5 macro-domains
+    (Power & Energy, Industry, Transport, Agriculture, Buildings & Waste) and ranks eligible
+    domains (cluster_macro_share >= 0.15) by elevation ratio >= 1.05 (with absolute-share fallback).
+    Preserves granular 18-subsector ratios under 'distinguishing_subsectors' for UI subtitles.
     """
     df_tmp = props_df[feature_cols].copy()
     df_tmp['Cluster'] = labels
@@ -235,38 +252,93 @@ def derive_archetype_names(
     grouped = df_tmp.groupby('Cluster')[feature_cols].mean()
     counts = df_tmp['Cluster'].value_counts().to_dict()
 
+    use_macro_domains = all(
+        sub in feature_cols
+        for subs in MACRO_DOMAIN_SUBSECTORS.values()
+        for sub in subs
+    )
+
+    global_macro_shares = {}
+    if use_macro_domains:
+        for dom, subs in MACRO_DOMAIN_SUBSECTORS.items():
+            global_macro_shares[dom] = float(sum(float(overall_mean[s]) for s in subs))
+
     archetype_meta = {}
     for cid in sorted(grouped.index):
         c_int = int(cid)
         c_mean = grouped.loc[cid]
         c_count = int(counts[cid])
 
-        # Compute elevation ratios cleanly
+        # Compute granular sub-sector elevation ratios cleanly
         ratios = {}
         for col in feature_cols:
             om = float(overall_mean[col])
             ratios[col] = float(c_mean[col] / om) if om > 1e-12 else 1.0
 
-        # Prioritize meaningful sub-sectors (mean share >= 1%) for naming elevation
         meaningful_cols = [col for col in feature_cols if float(c_mean[col]) >= 0.01]
         if not meaningful_cols:
             meaningful_cols = list(feature_cols)
 
         sorted_elevated = sorted(meaningful_cols, key=lambda col: ratios[col], reverse=True)
         top_1_2 = sorted_elevated[:2]
-        sec1 = top_1_2[0]
-        sec2 = top_1_2[1] if len(top_1_2) > 1 else sec1
 
-        # Largest absolute share check for 'Dominant' word constraint
         largest_abs_sector = str(c_mean.idxmax())
         largest_abs_share = float(c_mean[largest_abs_sector])
 
-        if sec1 == largest_abs_sector and largest_abs_share >= 0.25:
-            arch_name = f"{sec1}-Dominant ({sec2}-Elevated)"
-        elif sec1 != sec2:
-            arch_name = f"{sec1} & {sec2}-Intensive"
+        macro_shares = {}
+        macro_ratios = {}
+        selected_domains = []
+
+        if use_macro_domains:
+            for dom, subs in MACRO_DOMAIN_SUBSECTORS.items():
+                c_dom_share = float(sum(float(c_mean[s]) for s in subs))
+                g_dom_share = global_macro_shares[dom]
+                macro_shares[dom] = c_dom_share
+                macro_ratios[dom] = float(c_dom_share / g_dom_share) if g_dom_share > 1e-12 else 1.0
+
+            eligible_domains = [dom for dom, sh in macro_shares.items() if sh >= 0.15]
+            if not eligible_domains:
+                eligible_domains = list(MACRO_DOMAIN_SUBSECTORS.keys())
+
+            elevated_eligible = sorted(
+                [dom for dom in eligible_domains if macro_ratios[dom] >= 1.20],
+                key=lambda dom: macro_ratios[dom],
+                reverse=True
+            )
+            if elevated_eligible:
+                selected_domains = sorted(
+                    elevated_eligible[:2],
+                    key=lambda dom: macro_shares[dom],
+                    reverse=True
+                )
+            else:
+                selected_domains = sorted(
+                    eligible_domains,
+                    key=lambda dom: macro_shares[dom],
+                    reverse=True
+                )[:2]
+
+            largest_macro_dom = max(macro_shares, key=macro_shares.get)
+            if len(selected_domains) == 1:
+                dom1 = selected_domains[0]
+                lbl1 = MACRO_DOMAIN_SHORT_LABELS.get(dom1, dom1)
+                if dom1 == largest_macro_dom and macro_shares[dom1] >= 0.40:
+                    arch_name = f"{lbl1}-Dominant Economies"
+                else:
+                    arch_name = f"{lbl1}-Led Economies"
+            else:
+                lbl1 = MACRO_DOMAIN_SHORT_LABELS.get(selected_domains[0], selected_domains[0])
+                lbl2 = MACRO_DOMAIN_SHORT_LABELS.get(selected_domains[1], selected_domains[1])
+                arch_name = f"{lbl1} & {lbl2}-Oriented Economies"
         else:
-            arch_name = f"{sec1}-Oriented Profile"
+            sec1 = top_1_2[0]
+            sec2 = top_1_2[1] if len(top_1_2) > 1 else sec1
+            if sec1 == largest_abs_sector and largest_abs_share >= 0.25:
+                arch_name = f"{sec1}-Dominant ({sec2}-Elevated)"
+            elif sec1 != sec2:
+                arch_name = f"{sec1} & {sec2}-Intensive"
+            else:
+                arch_name = f"{sec1}-Oriented Profile"
 
         is_outlier_type = bool(c_count < 10)
         outlier_flag = "Specialised outlier type" if is_outlier_type else "Standard archetype"
@@ -278,8 +350,13 @@ def derive_archetype_names(
         if 'Name' in props_df.columns:
             example_names = props_df.loc[mask, 'Name'].tolist()[:8]
 
-        archetype_meta[str(c_int)] = {
+        subsector_drivers_summary = ", ".join(
+            f"{s} ({ratios[s]:.2f}x)" for s in top_1_2
+        )
+
+        entry = {
             'cluster_id': c_int,
+            'name': arch_name,
             'archetype_name': arch_name,
             'country_count': c_count,
             'outlier_flag': outlier_flag,
@@ -290,8 +367,21 @@ def derive_archetype_names(
             'elevation_ratios': ratios,
             'centroid_proportions': {col: float(c_mean[col]) for col in feature_cols},
             'global_mean_proportions': {col: float(overall_mean[col]) for col in feature_cols},
-            'example_countries': example_names
+            'example_countries': example_names,
+            'distinguishing_subsectors': {
+                'top_elevated_subsectors': top_1_2,
+                'top_elevation_ratios': {s: ratios[s] for s in top_1_2},
+                'elevation_ratios': ratios,
+                'summary': subsector_drivers_summary
+            }
         }
+        if use_macro_domains:
+            entry['macro_domain_shares'] = macro_shares
+            entry['macro_elevation_ratios'] = macro_ratios
+            entry['global_macro_domain_shares'] = global_macro_shares
+            entry['selected_macro_domains'] = selected_domains
+
+        archetype_meta[str(c_int)] = entry
     return archetype_meta
 
 

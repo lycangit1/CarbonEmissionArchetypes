@@ -25,7 +25,12 @@
         },
         "largest_cluster_share": 0.455399061,
         "noise_count": 0,
-        "total_grouped": 213
+        "total_grouped": 213,
+        "archetype_names": {
+            "0": "Transport-Led Economies",
+            "1": "Power & Industry-Oriented Economies",
+            "2": "Agriculture-Dominant Economies"
+        }
     },
     "hierarchical_reporting": null,
     "best_valid_per_algorithm": [

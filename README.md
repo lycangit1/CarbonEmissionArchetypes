@@ -49,10 +49,15 @@ Evaluated across **108 configurations** (`62` valid under pre-declared constrain
 | **DBSCAN** | `eps=9.0, min_samples=5` | 2 | 0.1852 | 3.0681 | 7.51 | -37.4977 | — | 0.2437 / 0.0000 | `{0: 196, 1: 5}` | 12 | 92.02% | N/A | **REJECTED** (`92.0% > 70%`) |
 
 ### Why `k = 3` (K-Means) Was Selected
-`K-Means (k=3)` placed **Global Rank #1** (composite rank score `11.00`) without tuning toward any target `k`. It achieves the highest Silhouette (`0.2513`), lowest Davies-Bouldin (`1.4888`), highest Bootstrap ARI (`0.8877`, 5th percentile `0.7103`, labeled `"stable"`), and balanced cluster sizes (`43`, `97`, `73` — max share `45.54%`):
-1. **Cluster 0 (`n=43`, `20.19%`):** *Aviation (domestic) & Other transport-Intensive* (e.g., `ABW`, `BHS`, `CYP`, `MDV`)
-2. **Cluster 1 (`n=97`, `45.54%`):** *Chemicals & Other energy industries-Intensive* (e.g., `USA`, `CHN`, `DEU`, `IND`, `BRA`)
-3. **Cluster 2 (`n=73`, `34.27%`):** *Rice & Coal mining-Intensive* (e.g., `AFG`, `VNM`, `KEN`, `PHL`, `URY`)
+`K-Means (k=3)` placed **Global Rank #1** (composite rank score `11.00`) without tuning toward any target `k`. It achieves the highest Silhouette (`0.2513`), lowest Davies-Bouldin (`1.4888`), highest Bootstrap ARI (`0.8877`, 5th percentile `0.7103`, labeled `"stable"`), and balanced cluster sizes (`43`, `97`, `73` — max share `45.54%`).
+
+### Discovered Archetypes (Macro-Domain Summary & Key Sub-Sector Drivers)
+
+| Cluster | Archetype Name | Nations | Power & Energy | Industry | Transport | Agriculture | Buildings & Waste | Key Sub-Sector Drivers |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **0** | **Transport-Led Economies** | 43 (20.19%) | 29.20% (`1.05x`) | 10.15% (`0.72x`) | **30.28% (`1.55x`)** | 11.82% (`0.52x`) | 18.56% (`1.17x`) | `Aviation (domestic)` (`3.00x`), `Other transport` (`2.48x`) |
+| **1** | **Power & Industry-Oriented Economies** | 97 (45.54%) | **34.39% (`1.24x`)** | **18.82% (`1.33x`)** | 19.63% (`1.00x`) | 13.08% (`0.58x`) | 14.08% (`0.89x`) | `Chemicals` (`2.18x`), `Other energy industries` (`2.12x`) |
+| **2** | **Agriculture-Dominant Economies** | 73 (34.27%) | 17.96% (`0.65x`) | 10.20% (`0.72x`) | 13.25% (`0.68x`) | **41.89% (`1.85x`)** | 16.70% (`1.05x`) | `Rice` (`2.41x`), `Coal mining` (`2.03x`) |
 
 ---
 

@@ -84,7 +84,7 @@
                 "country_code": "ABW",
                 "country_name": "Aruba",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.6213607467,
                 "y": -8.4058327347
             },
@@ -92,7 +92,7 @@
                 "country_code": "AFG",
                 "country_name": "Afghanistan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.0294549716,
                 "y": 1.7888139624
             },
@@ -100,7 +100,7 @@
                 "country_code": "AGO",
                 "country_name": "Angola",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.7364264933,
                 "y": 2.4786668283
             },
@@ -108,7 +108,7 @@
                 "country_code": "AIA",
                 "country_name": "Anguilla",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.0757753608,
                 "y": -5.385727319
             },
@@ -116,7 +116,7 @@
                 "country_code": "ALB",
                 "country_name": "Albania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.0274835836,
                 "y": 4.8061045707
             },
@@ -124,7 +124,7 @@
                 "country_code": "ANT",
                 "country_name": "Netherlands Antilles",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.0335243708,
                 "y": -5.1645039213
             },
@@ -132,7 +132,7 @@
                 "country_code": "ARE",
                 "country_name": "United Arab Emirates",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 11.9312806912,
                 "y": -2.5182961839
             },
@@ -140,7 +140,7 @@
                 "country_code": "ARG",
                 "country_name": "Argentina",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.4881196262,
                 "y": 1.2560094563
             },
@@ -148,7 +148,7 @@
                 "country_code": "ARM",
                 "country_name": "Armenia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.4603509386,
                 "y": 4.2027419028
             },
@@ -156,7 +156,7 @@
                 "country_code": "ATG",
                 "country_name": "Antigua and Barbuda",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.1506221046,
                 "y": -8.2661634926
             },
@@ -164,7 +164,7 @@
                 "country_code": "AUS",
                 "country_name": "Australia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5909395478,
                 "y": -0.4298850456
             },
@@ -172,7 +172,7 @@
                 "country_code": "AUT",
                 "country_name": "Austria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.9092468612,
                 "y": -1.2690444341
             },
@@ -180,7 +180,7 @@
                 "country_code": "AZE",
                 "country_name": "Azerbaijan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.9939140999,
                 "y": -1.6698072
             },
@@ -188,7 +188,7 @@
                 "country_code": "BDI",
                 "country_name": "Burundi",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.7321237708,
                 "y": 4.7941512622
             },
@@ -196,7 +196,7 @@
                 "country_code": "BEL",
                 "country_name": "Belgium",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.3511599429,
                 "y": -1.0560396258
             },
@@ -204,7 +204,7 @@
                 "country_code": "BEN",
                 "country_name": "Benin",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.7067524675,
                 "y": 6.6317746684
             },
@@ -212,7 +212,7 @@
                 "country_code": "BFA",
                 "country_name": "Burkina Faso",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.4167158519,
                 "y": 4.3841988245
             },
@@ -220,7 +220,7 @@
                 "country_code": "BGD",
                 "country_name": "Bangladesh",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.5427353874,
                 "y": 3.0037830845
             },
@@ -228,7 +228,7 @@
                 "country_code": "BGR",
                 "country_name": "Bulgaria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.066706486,
                 "y": 1.7168333077
             },
@@ -236,7 +236,7 @@
                 "country_code": "BHR",
                 "country_name": "Bahrain",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 14.8450161438,
                 "y": -3.3826430321
             },
@@ -244,7 +244,7 @@
                 "country_code": "BHS",
                 "country_name": "Bahamas",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4510966131,
                 "y": -7.6808409957
             },
@@ -252,7 +252,7 @@
                 "country_code": "BIH",
                 "country_name": "Bosnia and Herzegovina",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.9769651592,
                 "y": 2.8976928558
             },
@@ -260,7 +260,7 @@
                 "country_code": "BLR",
                 "country_name": "Belarus",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.8956784652,
                 "y": -0.9641594195
             },
@@ -268,7 +268,7 @@
                 "country_code": "BLZ",
                 "country_name": "Belize",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.635220088,
                 "y": -0.3868385399
             },
@@ -276,7 +276,7 @@
                 "country_code": "BMU",
                 "country_name": "Bermuda",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.437120214,
                 "y": -9.4674909548
             },
@@ -284,7 +284,7 @@
                 "country_code": "BOL",
                 "country_name": "Bolivia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 1.7058108825,
                 "y": 5.3628341676
             },
@@ -292,7 +292,7 @@
                 "country_code": "BRA",
                 "country_name": "Brazil",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.141797842,
                 "y": 2.1343410876
             },
@@ -300,7 +300,7 @@
                 "country_code": "BRB",
                 "country_name": "Barbados",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -0.5895655461,
                 "y": -2.4146468995
             },
@@ -308,7 +308,7 @@
                 "country_code": "BRN",
                 "country_name": "Brunei Darussalam",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.4891033937,
                 "y": 0.2693129663
             },
@@ -316,7 +316,7 @@
                 "country_code": "BTN",
                 "country_name": "Bhutan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.6650652872,
                 "y": -0.3507595776
             },
@@ -324,7 +324,7 @@
                 "country_code": "BWA",
                 "country_name": "Botswana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.0350223444,
                 "y": 0.2022436181
             },
@@ -332,7 +332,7 @@
                 "country_code": "CAF",
                 "country_name": "Central African Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.2701150634,
                 "y": 4.1715470228
             },
@@ -340,7 +340,7 @@
                 "country_code": "CAN",
                 "country_name": "Canada",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.5168252243,
                 "y": -2.9845820963
             },
@@ -348,7 +348,7 @@
                 "country_code": "CHE",
                 "country_name": "Switzerland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4375590039,
                 "y": -2.5058677232
             },
@@ -356,7 +356,7 @@
                 "country_code": "CHL",
                 "country_name": "Chile",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.4523122129,
                 "y": -1.9013565421
             },
@@ -364,7 +364,7 @@
                 "country_code": "CHN",
                 "country_name": "China",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.0584329157,
                 "y": 0.8374340512
             },
@@ -372,7 +372,7 @@
                 "country_code": "CIV",
                 "country_name": "Cote d'Ivoire",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.9752561156,
                 "y": 3.6929685069
             },
@@ -380,7 +380,7 @@
                 "country_code": "CMR",
                 "country_name": "Cameroon",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.6679240258,
                 "y": 7.2920958032
             },
@@ -388,7 +388,7 @@
                 "country_code": "COD",
                 "country_name": "Congo_the Democratic Republic of the",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.3723909214,
                 "y": 7.0299881976
             },
@@ -396,7 +396,7 @@
                 "country_code": "COG",
                 "country_name": "Congo",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.0021203878,
                 "y": 2.2875125083
             },
@@ -404,7 +404,7 @@
                 "country_code": "COK",
                 "country_name": "Cook Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -8.014469638,
                 "y": -9.5830901273
             },
@@ -412,7 +412,7 @@
                 "country_code": "COL",
                 "country_name": "Colombia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.1176495195,
                 "y": 4.8302057022
             },
@@ -420,7 +420,7 @@
                 "country_code": "COM",
                 "country_name": "Comoros",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.9087869969,
                 "y": -3.0658348251
             },
@@ -428,7 +428,7 @@
                 "country_code": "CPV",
                 "country_name": "Cape Verde",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.010101058,
                 "y": -5.2755055901
             },
@@ -436,7 +436,7 @@
                 "country_code": "CRI",
                 "country_name": "Costa Rica",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.7617760219,
                 "y": 3.329748585
             },
@@ -444,7 +444,7 @@
                 "country_code": "CUB",
                 "country_name": "Cuba",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5410400364,
                 "y": 3.8770186385
             },
@@ -452,7 +452,7 @@
                 "country_code": "CYM",
                 "country_name": "Cayman Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.9801123651,
                 "y": -9.0042696432
             },
@@ -460,7 +460,7 @@
                 "country_code": "CYP",
                 "country_name": "Cyprus",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.9775078502,
                 "y": -1.8483966557
             },
@@ -468,7 +468,7 @@
                 "country_code": "CZE",
                 "country_name": "Czech Republic",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4335039553,
                 "y": -0.7918978352
             },
@@ -476,7 +476,7 @@
                 "country_code": "DEU",
                 "country_name": "Germany",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4326879087,
                 "y": -2.0323307309
             },
@@ -484,7 +484,7 @@
                 "country_code": "DJI",
                 "country_name": "Djibouti",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.6274844421,
                 "y": -0.4810506228
             },
@@ -492,7 +492,7 @@
                 "country_code": "DMA",
                 "country_name": "Dominica",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.5688550118,
                 "y": -4.9324083043
             },
@@ -500,7 +500,7 @@
                 "country_code": "DNK",
                 "country_name": "Denmark",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.7568590961,
                 "y": -1.9332092084
             },
@@ -508,7 +508,7 @@
                 "country_code": "DOM",
                 "country_name": "Dominican Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.2135136065,
                 "y": 1.870302929
             },
@@ -516,7 +516,7 @@
                 "country_code": "DZA",
                 "country_name": "Algeria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.0891183073,
                 "y": -3.8098781284
             },
@@ -524,7 +524,7 @@
                 "country_code": "ECU",
                 "country_name": "Ecuador",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.2402521615,
                 "y": 0.9772493991
             },
@@ -532,7 +532,7 @@
                 "country_code": "EGY",
                 "country_name": "Egypt",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4992350282,
                 "y": 1.0493535808
             },
@@ -540,7 +540,7 @@
                 "country_code": "ERI",
                 "country_name": "Eritrea",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.5630802994,
                 "y": 2.8201693664
             },
@@ -548,7 +548,7 @@
                 "country_code": "ESH",
                 "country_name": "Western Sahara",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.1274387391,
                 "y": -4.634064308
             },
@@ -556,7 +556,7 @@
                 "country_code": "ESP",
                 "country_name": "Spain",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5552564699,
                 "y": -1.1637107727
             },
@@ -564,7 +564,7 @@
                 "country_code": "EST",
                 "country_name": "Estonia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.7448841358,
                 "y": 0.1724271488
             },
@@ -572,7 +572,7 @@
                 "country_code": "ETH",
                 "country_name": "Ethiopia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.9818747492,
                 "y": 7.8536941879
             },
@@ -580,7 +580,7 @@
                 "country_code": "FIN",
                 "country_name": "Finland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.1277489289,
                 "y": -2.4929164425
             },
@@ -588,7 +588,7 @@
                 "country_code": "FJI",
                 "country_name": "Fiji",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.524290636,
                 "y": -1.9123749981
             },
@@ -596,7 +596,7 @@
                 "country_code": "FLK",
                 "country_name": "Falkland Islands (Malvinas)",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -6.9820770526,
                 "y": -2.6818028636
             },
@@ -604,7 +604,7 @@
                 "country_code": "FRA",
                 "country_name": "France",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.2714468534,
                 "y": -1.4363562474
             },
@@ -612,7 +612,7 @@
                 "country_code": "FRO",
                 "country_name": "Faroe Islands",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.7890317078,
                 "y": 7.4146571555
             },
@@ -620,7 +620,7 @@
                 "country_code": "FSM",
                 "country_name": "Micronesia, Federated States of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.5582621093,
                 "y": 10.4718718637
             },
@@ -628,7 +628,7 @@
                 "country_code": "GAB",
                 "country_name": "Gabon",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.2243883567,
                 "y": 2.4013263885
             },
@@ -636,7 +636,7 @@
                 "country_code": "GBR",
                 "country_name": "United Kingdom",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.7359944758,
                 "y": -3.0996590402
             },
@@ -644,7 +644,7 @@
                 "country_code": "GEO",
                 "country_name": "Georgia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2096847475,
                 "y": -1.4159771529
             },
@@ -652,7 +652,7 @@
                 "country_code": "GHA",
                 "country_name": "Ghana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.5840236208,
                 "y": 4.1543974784
             },
@@ -660,7 +660,7 @@
                 "country_code": "GIB",
                 "country_name": "Gibraltar",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6003257988,
                 "y": -4.505991971
             },
@@ -668,7 +668,7 @@
                 "country_code": "GIN",
                 "country_name": "Guinea",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.8474269857,
                 "y": 5.6730620891
             },
@@ -676,7 +676,7 @@
                 "country_code": "GLP",
                 "country_name": "Guadeloupe",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.7273537848,
                 "y": -2.6325516782
             },
@@ -684,7 +684,7 @@
                 "country_code": "GMB",
                 "country_name": "Gambia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.6407811511,
                 "y": 1.8028335546
             },
@@ -692,7 +692,7 @@
                 "country_code": "GNB",
                 "country_name": "Guinea-Bissau",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.5810302758,
                 "y": 3.3362072821
             },
@@ -700,7 +700,7 @@
                 "country_code": "GNQ",
                 "country_name": "Equatorial Guinea",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.0658446413,
                 "y": -3.1166564572
             },
@@ -708,7 +708,7 @@
                 "country_code": "GRC",
                 "country_name": "Greece",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7873670424,
                 "y": -0.5081193754
             },
@@ -716,7 +716,7 @@
                 "country_code": "GRD",
                 "country_name": "Grenada",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4181993632,
                 "y": -7.7135716164
             },
@@ -724,7 +724,7 @@
                 "country_code": "GRL",
                 "country_name": "Greenland",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -0.6740434725,
                 "y": -8.0810968774
             },
@@ -732,7 +732,7 @@
                 "country_code": "GTM",
                 "country_name": "Guatemala",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.3733328587,
                 "y": 3.1096631263
             },
@@ -740,7 +740,7 @@
                 "country_code": "GUF",
                 "country_name": "French Guiana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.6766082706,
                 "y": 0.750206209
             },
@@ -748,7 +748,7 @@
                 "country_code": "GUM",
                 "country_name": "Guam",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5582579168,
                 "y": 5.9078738671
             },
@@ -756,7 +756,7 @@
                 "country_code": "GUY",
                 "country_name": "Guyana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.4238546108,
                 "y": 6.5342424811
             },
@@ -764,7 +764,7 @@
                 "country_code": "HKG",
                 "country_name": "Hong Kong",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.0598680003,
                 "y": -5.3817088025
             },
@@ -772,7 +772,7 @@
                 "country_code": "HND",
                 "country_name": "Honduras",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.2772925504,
                 "y": 0.2171484758
             },
@@ -780,7 +780,7 @@
                 "country_code": "HRV",
                 "country_name": "Croatia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0225980057,
                 "y": -1.9074174269
             },
@@ -788,7 +788,7 @@
                 "country_code": "HTI",
                 "country_name": "Haiti",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5810120978,
                 "y": 7.408077437
             },
@@ -796,7 +796,7 @@
                 "country_code": "HUN",
                 "country_name": "Hungary",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.6631039373,
                 "y": 1.2456819677
             },
@@ -804,7 +804,7 @@
                 "country_code": "IDN",
                 "country_name": "Indonesia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.3824010337,
                 "y": 1.9985310708
             },
@@ -812,7 +812,7 @@
                 "country_code": "IND",
                 "country_name": "India",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.0823428051,
                 "y": 2.1081816888
             },
@@ -820,7 +820,7 @@
                 "country_code": "IRL",
                 "country_name": "Ireland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.6558463158,
                 "y": 0.0633572669
             },
@@ -828,7 +828,7 @@
                 "country_code": "IRN",
                 "country_name": "Iran, Islamic Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.0172964112,
                 "y": 0.9420705381
             },
@@ -836,7 +836,7 @@
                 "country_code": "IRQ",
                 "country_name": "Iraq",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 9.0291102591,
                 "y": 1.9215275146
             },
@@ -844,7 +844,7 @@
                 "country_code": "ISL",
                 "country_name": "Iceland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.0303057702,
                 "y": -3.7855895451
             },
@@ -852,7 +852,7 @@
                 "country_code": "ISR",
                 "country_name": "Israel",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.0158786308,
                 "y": -3.430692979
             },
@@ -860,7 +860,7 @@
                 "country_code": "ITA",
                 "country_name": "Italy",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.666434853,
                 "y": -0.2935302388
             },
@@ -868,7 +868,7 @@
                 "country_code": "JAM",
                 "country_name": "Jamaica",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.1066813355,
                 "y": -1.3250923623
             },
@@ -876,7 +876,7 @@
                 "country_code": "JOR",
                 "country_name": "Jordan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6160070729,
                 "y": -0.846158367
             },
@@ -884,7 +884,7 @@
                 "country_code": "JPN",
                 "country_name": "Japan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.1128215358,
                 "y": -0.7100663882
             },
@@ -892,7 +892,7 @@
                 "country_code": "KAZ",
                 "country_name": "Kazakhstan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7053622071,
                 "y": 0.6910836343
             },
@@ -900,7 +900,7 @@
                 "country_code": "KEN",
                 "country_name": "Kenya",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.6084061448,
                 "y": 2.5284653316
             },
@@ -908,7 +908,7 @@
                 "country_code": "KGZ",
                 "country_name": "Kyrgyzstan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.048012661,
                 "y": 5.4550087079
             },
@@ -916,7 +916,7 @@
                 "country_code": "KHM",
                 "country_name": "Cambodia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.7285224349,
                 "y": 4.0437207574
             },
@@ -924,7 +924,7 @@
                 "country_code": "KIR",
                 "country_name": "Kiribati",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -9.3062755398,
                 "y": -7.0976408269
             },
@@ -932,7 +932,7 @@
                 "country_code": "KNA",
                 "country_name": "Saint Kitts and Nevis",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4509365399,
                 "y": -7.8497364668
             },
@@ -940,7 +940,7 @@
                 "country_code": "KOR",
                 "country_name": "Korea, Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.2340009446,
                 "y": 0.3710859236
             },
@@ -948,7 +948,7 @@
                 "country_code": "KWT",
                 "country_name": "Kuwait",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 12.766049508,
                 "y": -0.8733274346
             },
@@ -956,7 +956,7 @@
                 "country_code": "LAO",
                 "country_name": "Lao People's Democratic Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.8175287739,
                 "y": 7.1270450416
             },
@@ -964,7 +964,7 @@
                 "country_code": "LBN",
                 "country_name": "Lebanon",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.6297726195,
                 "y": 1.8451065853
             },
@@ -972,7 +972,7 @@
                 "country_code": "LBR",
                 "country_name": "Liberia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.1402709883,
                 "y": 3.640436308
             },
@@ -980,7 +980,7 @@
                 "country_code": "LBY",
                 "country_name": "Libyan Arab Jamahiriya",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 9.8409872186,
                 "y": 1.0507444091
             },
@@ -988,7 +988,7 @@
                 "country_code": "LCA",
                 "country_name": "Saint Lucia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -6.7864149626,
                 "y": -6.0907037334
             },
@@ -996,7 +996,7 @@
                 "country_code": "LKA",
                 "country_name": "Sri Lanka",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.1063560045,
                 "y": 1.8383042079
             },
@@ -1004,7 +1004,7 @@
                 "country_code": "LSO",
                 "country_name": "Lesotho",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.8476801897,
                 "y": -2.7546598634
             },
@@ -1012,7 +1012,7 @@
                 "country_code": "LTU",
                 "country_name": "Lithuania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.7210888606,
                 "y": -1.0392790841
             },
@@ -1020,7 +1020,7 @@
                 "country_code": "LUX",
                 "country_name": "Luxembourg",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.6251688389,
                 "y": -0.5061418593
             },
@@ -1028,7 +1028,7 @@
                 "country_code": "LVA",
                 "country_name": "Latvia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.526226696,
                 "y": 0.5911027225
             },
@@ -1036,7 +1036,7 @@
                 "country_code": "MAC",
                 "country_name": "Macao",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.8420052636,
                 "y": -10.6199812025
             },
@@ -1044,7 +1044,7 @@
                 "country_code": "MAR",
                 "country_name": "Morocco",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.1009921298,
                 "y": 0.925030444
             },
@@ -1052,7 +1052,7 @@
                 "country_code": "MDA",
                 "country_name": "Moldova, Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.4290970038,
                 "y": 0.7219624537
             },
@@ -1060,7 +1060,7 @@
                 "country_code": "MDG",
                 "country_name": "Madagascar",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.8508722973,
                 "y": 4.5007604324
             },
@@ -1068,7 +1068,7 @@
                 "country_code": "MDV",
                 "country_name": "Maldives",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.6780440721,
                 "y": -12.9055030292
             },
@@ -1076,7 +1076,7 @@
                 "country_code": "MEX",
                 "country_name": "Mexico",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.601814576,
                 "y": 1.2757075937
             },
@@ -1084,7 +1084,7 @@
                 "country_code": "MKD",
                 "country_name": "Macedonia, the former Yugoslav Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.9759167542,
                 "y": 3.297557908
             },
@@ -1092,7 +1092,7 @@
                 "country_code": "MLI",
                 "country_name": "Mali",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.0276239038,
                 "y": 4.0938119329
             },
@@ -1100,7 +1100,7 @@
                 "country_code": "MLT",
                 "country_name": "Malta",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.2596549536,
                 "y": -5.4334112108
             },
@@ -1108,7 +1108,7 @@
                 "country_code": "MMR",
                 "country_name": "Myanmar",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.7124384359,
                 "y": 5.0171485965
             },
@@ -1116,7 +1116,7 @@
                 "country_code": "MNG",
                 "country_name": "Mongolia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.3015476738,
                 "y": 1.7016295323
             },
@@ -1124,7 +1124,7 @@
                 "country_code": "MOZ",
                 "country_name": "Mozambique",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.508436879,
                 "y": 4.3511764844
             },
@@ -1132,7 +1132,7 @@
                 "country_code": "MRT",
                 "country_name": "Mauritania",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.3679317165,
                 "y": 3.1205771427
             },
@@ -1140,7 +1140,7 @@
                 "country_code": "MSR",
                 "country_name": "Montserrat",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.6935049439,
                 "y": -5.6464332886
             },
@@ -1148,7 +1148,7 @@
                 "country_code": "MTQ",
                 "country_name": "Martinique",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.0848394111,
                 "y": -3.7886577374
             },
@@ -1156,7 +1156,7 @@
                 "country_code": "MUS",
                 "country_name": "Mauritius",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.7357359101,
                 "y": -5.3014386399
             },
@@ -1164,7 +1164,7 @@
                 "country_code": "MWI",
                 "country_name": "Malawi",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.3851487091,
                 "y": 3.4029722819
             },
@@ -1172,7 +1172,7 @@
                 "country_code": "MYS",
                 "country_name": "Malaysia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.5017924009,
                 "y": 1.950743357
             },
@@ -1180,7 +1180,7 @@
                 "country_code": "NAM",
                 "country_name": "Namibia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.608031364,
                 "y": 0.2453962542
             },
@@ -1188,7 +1188,7 @@
                 "country_code": "NCL",
                 "country_name": "New Caledonia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.6303320008,
                 "y": -6.6614831784
             },
@@ -1196,7 +1196,7 @@
                 "country_code": "NER",
                 "country_name": "Niger",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.0786662552,
                 "y": 6.6984590617
             },
@@ -1204,7 +1204,7 @@
                 "country_code": "NGA",
                 "country_name": "Nigeria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.8515204759,
                 "y": 4.6960325464
             },
@@ -1212,7 +1212,7 @@
                 "country_code": "NIC",
                 "country_name": "Nicaragua",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.843485502,
                 "y": 4.0561945467
             },
@@ -1220,7 +1220,7 @@
                 "country_code": "NIU",
                 "country_name": "Niue",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.6456738416,
                 "y": 7.0201949204
             },
@@ -1228,7 +1228,7 @@
                 "country_code": "NLD",
                 "country_name": "Netherlands",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.8728730362,
                 "y": -2.0295365477
             },
@@ -1236,7 +1236,7 @@
                 "country_code": "NOR",
                 "country_name": "Norway",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.3994983507,
                 "y": -3.3378032102
             },
@@ -1244,7 +1244,7 @@
                 "country_code": "NPL",
                 "country_name": "Nepal",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.513436502,
                 "y": 8.72831918
             },
@@ -1252,7 +1252,7 @@
                 "country_code": "NZL",
                 "country_name": "New Zealand",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2691629499,
                 "y": -0.9542355513
             },
@@ -1260,7 +1260,7 @@
                 "country_code": "OMN",
                 "country_name": "Oman",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 13.0834814959,
                 "y": -1.6200475696
             },
@@ -1268,7 +1268,7 @@
                 "country_code": "PAK",
                 "country_name": "Pakistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6098383426,
                 "y": 3.7279604652
             },
@@ -1276,7 +1276,7 @@
                 "country_code": "PAN",
                 "country_name": "Panama",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.029575173,
                 "y": 0.4575642937
             },
@@ -1284,7 +1284,7 @@
                 "country_code": "PER",
                 "country_name": "Peru",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.3096725769,
                 "y": 3.0772180165
             },
@@ -1292,7 +1292,7 @@
                 "country_code": "PHL",
                 "country_name": "Philippines",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.2674649858,
                 "y": 2.4449788587
             },
@@ -1300,7 +1300,7 @@
                 "country_code": "PLW",
                 "country_name": "Palau",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": 2.1809700638,
                 "y": -11.0138998573
             },
@@ -1308,7 +1308,7 @@
                 "country_code": "PNG",
                 "country_name": "Papua New Guinea",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.048767797,
                 "y": -0.7882344642
             },
@@ -1316,7 +1316,7 @@
                 "country_code": "POL",
                 "country_name": "Poland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0479582312,
                 "y": -0.4781974527
             },
@@ -1324,7 +1324,7 @@
                 "country_code": "PRI",
                 "country_name": "Puerto Rico",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.6850593465,
                 "y": -4.1162263941
             },
@@ -1332,7 +1332,7 @@
                 "country_code": "PRK",
                 "country_name": "Korea, Democratic People's Republic of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.1496653587,
                 "y": 2.3147989758
             },
@@ -1340,7 +1340,7 @@
                 "country_code": "PRT",
                 "country_name": "Portugal",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7351208471,
                 "y": 0.2177036981
             },
@@ -1348,7 +1348,7 @@
                 "country_code": "PRY",
                 "country_name": "Paraguay",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.1604051904,
                 "y": 7.0084829968
             },
@@ -1356,7 +1356,7 @@
                 "country_code": "PYF",
                 "country_name": "French Polynesia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -8.7572555716,
                 "y": -8.1671538173
             },
@@ -1364,7 +1364,7 @@
                 "country_code": "QAT",
                 "country_name": "Qatar",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 15.1252212852,
                 "y": -0.4638510063
             },
@@ -1372,7 +1372,7 @@
                 "country_code": "REU",
                 "country_name": "Reunion",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.9914140789,
                 "y": -3.8319593194
             },
@@ -1380,7 +1380,7 @@
                 "country_code": "ROU",
                 "country_name": "Romania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0828218605,
                 "y": -0.1688393634
             },
@@ -1388,7 +1388,7 @@
                 "country_code": "RUS",
                 "country_name": "Russian Federation",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.6380432125,
                 "y": -1.1258776917
             },
@@ -1396,7 +1396,7 @@
                 "country_code": "RWA",
                 "country_name": "Rwanda",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.454401971,
                 "y": 5.9802453728
             },
@@ -1404,7 +1404,7 @@
                 "country_code": "SAU",
                 "country_name": "Saudi Arabia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 12.3220815734,
                 "y": -3.0489124939
             },
@@ -1412,7 +1412,7 @@
                 "country_code": "SCG",
                 "country_name": "Serbia and Montenegro",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.2461025653,
                 "y": 0.5200474047
             },
@@ -1420,7 +1420,7 @@
                 "country_code": "SDN",
                 "country_name": "Sudan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.0893127061,
                 "y": 3.9452454298
             },
@@ -1428,7 +1428,7 @@
                 "country_code": "SEN",
                 "country_name": "Senegal",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.6511713879,
                 "y": 4.8324561833
             },
@@ -1436,7 +1436,7 @@
                 "country_code": "SGP",
                 "country_name": "Singapore",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 11.7221190106,
                 "y": -7.4078625265
             },
@@ -1444,7 +1444,7 @@
                 "country_code": "SHN",
                 "country_name": "Saint Helena",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.537981055,
                 "y": 1.9802715872
             },
@@ -1452,7 +1452,7 @@
                 "country_code": "SLB",
                 "country_name": "Solomon Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -11.3885765105,
                 "y": -3.0675242091
             },
@@ -1460,7 +1460,7 @@
                 "country_code": "SLE",
                 "country_name": "Sierra Leone",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.9309546981,
                 "y": 4.5267440441
             },
@@ -1468,7 +1468,7 @@
                 "country_code": "SLV",
                 "country_name": "El Salvador",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.7526977487,
                 "y": 1.8956481218
             },
@@ -1476,7 +1476,7 @@
                 "country_code": "SOM",
                 "country_name": "Somalia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.5106294166,
                 "y": 2.3982874269
             },
@@ -1484,7 +1484,7 @@
                 "country_code": "SPM",
                 "country_name": "Saint Pierre and Miquelon",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.7860996788,
                 "y": -9.1219183878
             },
@@ -1492,7 +1492,7 @@
                 "country_code": "STP",
                 "country_name": "Sao Tome and Principe",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.6177961765,
                 "y": -4.3522840381
             },
@@ -1500,7 +1500,7 @@
                 "country_code": "SUR",
                 "country_name": "Suriname",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.9569719919,
                 "y": 1.9192797425
             },
@@ -1508,7 +1508,7 @@
                 "country_code": "SVK",
                 "country_name": "Slovakia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.7537944798,
                 "y": 0.3374627824
             },
@@ -1516,7 +1516,7 @@
                 "country_code": "SVN",
                 "country_name": "Slovenia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.4211020134,
                 "y": 0.6786126722
             },
@@ -1524,7 +1524,7 @@
                 "country_code": "SWE",
                 "country_name": "Sweden",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.04147628,
                 "y": -2.1773860299
             },
@@ -1532,7 +1532,7 @@
                 "country_code": "SWZ",
                 "country_name": "Swaziland",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.7203482841,
                 "y": 1.6393594787
             },
@@ -1540,7 +1540,7 @@
                 "country_code": "SYC",
                 "country_name": "Seychelles",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.8870514201,
                 "y": -8.5779992923
             },
@@ -1548,7 +1548,7 @@
                 "country_code": "SYR",
                 "country_name": "Syrian Arab Republic",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.270956696,
                 "y": -0.179423323
             },
@@ -1556,7 +1556,7 @@
                 "country_code": "TCA",
                 "country_name": "Turks and Caicos Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -2.8651574804,
                 "y": -11.3601355739
             },
@@ -1564,7 +1564,7 @@
                 "country_code": "TCD",
                 "country_name": "Chad",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.9191802926,
                 "y": 6.9447808556
             },
@@ -1572,7 +1572,7 @@
                 "country_code": "TGO",
                 "country_name": "Togo",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.7278181027,
                 "y": 7.5050810306
             },
@@ -1580,7 +1580,7 @@
                 "country_code": "THA",
                 "country_name": "Thailand",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2645484711,
                 "y": 1.9531091741
             },
@@ -1588,7 +1588,7 @@
                 "country_code": "TJK",
                 "country_name": "Tajikistan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5903808773,
                 "y": 7.4424443247
             },
@@ -1596,7 +1596,7 @@
                 "country_code": "TKM",
                 "country_name": "Turkmenistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4271135041,
                 "y": -0.4103583362
             },
@@ -1604,7 +1604,7 @@
                 "country_code": "TLS",
                 "country_name": "Timor-Leste",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.6650451014,
                 "y": 0.2809334462
             },
@@ -1612,7 +1612,7 @@
                 "country_code": "TON",
                 "country_name": "Tonga",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.1431205863,
                 "y": -6.346083475
             },
@@ -1620,7 +1620,7 @@
                 "country_code": "TTO",
                 "country_name": "Trinidad and Tobago",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.9984219611,
                 "y": -1.9932190916
             },
@@ -1628,7 +1628,7 @@
                 "country_code": "TUN",
                 "country_name": "Tunisia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.0206565501,
                 "y": -0.9710271255
             },
@@ -1636,7 +1636,7 @@
                 "country_code": "TUR",
                 "country_name": "Turkey",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.3409906675,
                 "y": 0.0585819868
             },
@@ -1644,7 +1644,7 @@
                 "country_code": "TWN",
                 "country_name": "Taiwan_Province of China",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.8053483795,
                 "y": -0.6834057952
             },
@@ -1652,7 +1652,7 @@
                 "country_code": "TZA",
                 "country_name": "Tanzania_United Republic of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.2166039461,
                 "y": 6.9584234345
             },
@@ -1660,7 +1660,7 @@
                 "country_code": "UGA",
                 "country_name": "Uganda",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.0515715146,
                 "y": 5.5100774167
             },
@@ -1668,7 +1668,7 @@
                 "country_code": "UKR",
                 "country_name": "Ukraine",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.0590647069,
                 "y": 1.8560554345
             },
@@ -1676,7 +1676,7 @@
                 "country_code": "URY",
                 "country_name": "Uruguay",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.0230385429,
                 "y": 3.4544574986
             },
@@ -1684,7 +1684,7 @@
                 "country_code": "USA",
                 "country_name": "United States",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.8986044205,
                 "y": -0.9894312377
             },
@@ -1692,7 +1692,7 @@
                 "country_code": "UZB",
                 "country_name": "Uzbekistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.8639734181,
                 "y": 1.5072830961
             },
@@ -1700,7 +1700,7 @@
                 "country_code": "VCT",
                 "country_name": "Saint Vincent and the Grenadines",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.1971041051,
                 "y": -5.6933890533
             },
@@ -1708,7 +1708,7 @@
                 "country_code": "VEN",
                 "country_name": "Venezuela",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.5778246496,
                 "y": 2.638545756
             },
@@ -1716,7 +1716,7 @@
                 "country_code": "VGB",
                 "country_name": "Virgin Islands_British",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.0537669742,
                 "y": -6.3932573383
             },
@@ -1724,7 +1724,7 @@
                 "country_code": "VIR",
                 "country_name": "Virgin Islands_USA",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5890762326,
                 "y": 6.8246060337
             },
@@ -1732,7 +1732,7 @@
                 "country_code": "VNM",
                 "country_name": "Viet Nam",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.7954407487,
                 "y": 2.5270047062
             },
@@ -1740,7 +1740,7 @@
                 "country_code": "VUT",
                 "country_name": "Vanuatu",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -9.8799873758,
                 "y": -5.4798878391
             },
@@ -1748,7 +1748,7 @@
                 "country_code": "WSM",
                 "country_name": "Samoa",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.0435040962,
                 "y": -6.5067884715
             },
@@ -1756,7 +1756,7 @@
                 "country_code": "YEM",
                 "country_name": "Yemen",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.4351049888,
                 "y": 4.9492139708
             },
@@ -1764,7 +1764,7 @@
                 "country_code": "ZAF",
                 "country_name": "South Africa",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.1545119974,
                 "y": -1.8965136384
             },
@@ -1772,7 +1772,7 @@
                 "country_code": "ZMB",
                 "country_name": "Zambia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.4343118561,
                 "y": 2.9006103095
             },
@@ -1780,7 +1780,7 @@
                 "country_code": "ZWE",
                 "country_name": "Zimbabwe",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.4206371172,
                 "y": -0.3229595735
             }
@@ -1890,7 +1890,7 @@
                 "country_code": "ABW",
                 "country_name": "Aruba",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.6213607467,
                 "y": -8.4058327347,
                 "z": 1.2907637184
@@ -1899,7 +1899,7 @@
                 "country_code": "AFG",
                 "country_name": "Afghanistan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.0294549716,
                 "y": 1.7888139624,
                 "z": 3.3703653929
@@ -1908,7 +1908,7 @@
                 "country_code": "AGO",
                 "country_name": "Angola",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.7364264933,
                 "y": 2.4786668283,
                 "z": 0.7077038602
@@ -1917,7 +1917,7 @@
                 "country_code": "AIA",
                 "country_name": "Anguilla",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.0757753608,
                 "y": -5.385727319,
                 "z": 4.1357434666
@@ -1926,7 +1926,7 @@
                 "country_code": "ALB",
                 "country_name": "Albania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.0274835836,
                 "y": 4.8061045707,
                 "z": -5.5750147528
@@ -1935,7 +1935,7 @@
                 "country_code": "ANT",
                 "country_name": "Netherlands Antilles",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.0335243708,
                 "y": -5.1645039213,
                 "z": 1.2555399855
@@ -1944,7 +1944,7 @@
                 "country_code": "ARE",
                 "country_name": "United Arab Emirates",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 11.9312806912,
                 "y": -2.5182961839,
                 "z": 0.095236139
@@ -1953,7 +1953,7 @@
                 "country_code": "ARG",
                 "country_name": "Argentina",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.4881196262,
                 "y": 1.2560094563,
                 "z": -0.2631506648
@@ -1962,7 +1962,7 @@
                 "country_code": "ARM",
                 "country_name": "Armenia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.4603509386,
                 "y": 4.2027419028,
                 "z": -0.1033315519
@@ -1971,7 +1971,7 @@
                 "country_code": "ATG",
                 "country_name": "Antigua and Barbuda",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.1506221046,
                 "y": -8.2661634926,
                 "z": 0.6644864723
@@ -1980,7 +1980,7 @@
                 "country_code": "AUS",
                 "country_name": "Australia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5909395478,
                 "y": -0.4298850456,
                 "z": -1.6628697909
@@ -1989,7 +1989,7 @@
                 "country_code": "AUT",
                 "country_name": "Austria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.9092468612,
                 "y": -1.2690444341,
                 "z": -3.9940916908
@@ -1998,7 +1998,7 @@
                 "country_code": "AZE",
                 "country_name": "Azerbaijan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.9939140999,
                 "y": -1.6698072,
                 "z": 1.4048425073
@@ -2007,7 +2007,7 @@
                 "country_code": "BDI",
                 "country_name": "Burundi",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.7321237708,
                 "y": 4.7941512622,
                 "z": 0.7351371297
@@ -2016,7 +2016,7 @@
                 "country_code": "BEL",
                 "country_name": "Belgium",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.3511599429,
                 "y": -1.0560396258,
                 "z": -4.3097030909
@@ -2025,7 +2025,7 @@
                 "country_code": "BEN",
                 "country_name": "Benin",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.7067524675,
                 "y": 6.6317746684,
                 "z": 2.1185322316
@@ -2034,7 +2034,7 @@
                 "country_code": "BFA",
                 "country_name": "Burkina Faso",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.4167158519,
                 "y": 4.3841988245,
                 "z": 0.843321619
@@ -2043,7 +2043,7 @@
                 "country_code": "BGD",
                 "country_name": "Bangladesh",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.5427353874,
                 "y": 3.0037830845,
                 "z": 1.9564768817
@@ -2052,7 +2052,7 @@
                 "country_code": "BGR",
                 "country_name": "Bulgaria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.066706486,
                 "y": 1.7168333077,
                 "z": -0.3037988965
@@ -2061,7 +2061,7 @@
                 "country_code": "BHR",
                 "country_name": "Bahrain",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 14.8450161438,
                 "y": -3.3826430321,
                 "z": 1.836758491
@@ -2070,7 +2070,7 @@
                 "country_code": "BHS",
                 "country_name": "Bahamas",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4510966131,
                 "y": -7.6808409957,
                 "z": 0.4869279003
@@ -2079,7 +2079,7 @@
                 "country_code": "BIH",
                 "country_name": "Bosnia and Herzegovina",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.9769651592,
                 "y": 2.8976928558,
                 "z": -3.5782757035
@@ -2088,7 +2088,7 @@
                 "country_code": "BLR",
                 "country_name": "Belarus",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.8956784652,
                 "y": -0.9641594195,
                 "z": -3.6172343776
@@ -2097,7 +2097,7 @@
                 "country_code": "BLZ",
                 "country_name": "Belize",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.635220088,
                 "y": -0.3868385399,
                 "z": 3.2061150719
@@ -2106,7 +2106,7 @@
                 "country_code": "BMU",
                 "country_name": "Bermuda",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.437120214,
                 "y": -9.4674909548,
                 "z": 1.8172059403
@@ -2115,7 +2115,7 @@
                 "country_code": "BOL",
                 "country_name": "Bolivia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 1.7058108825,
                 "y": 5.3628341676,
                 "z": 4.0620290663
@@ -2124,7 +2124,7 @@
                 "country_code": "BRA",
                 "country_name": "Brazil",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.141797842,
                 "y": 2.1343410876,
                 "z": -0.9166438885
@@ -2133,7 +2133,7 @@
                 "country_code": "BRB",
                 "country_name": "Barbados",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -0.5895655461,
                 "y": -2.4146468995,
                 "z": 2.461331523
@@ -2142,7 +2142,7 @@
                 "country_code": "BRN",
                 "country_name": "Brunei Darussalam",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.4891033937,
                 "y": 0.2693129663,
                 "z": 7.1108247663
@@ -2151,7 +2151,7 @@
                 "country_code": "BTN",
                 "country_name": "Bhutan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.6650652872,
                 "y": -0.3507595776,
                 "z": -2.6233394462
@@ -2160,7 +2160,7 @@
                 "country_code": "BWA",
                 "country_name": "Botswana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.0350223444,
                 "y": 0.2022436181,
                 "z": -2.697065078
@@ -2169,7 +2169,7 @@
                 "country_code": "CAF",
                 "country_name": "Central African Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.2701150634,
                 "y": 4.1715470228,
                 "z": -2.4223537384
@@ -2178,7 +2178,7 @@
                 "country_code": "CAN",
                 "country_name": "Canada",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.5168252243,
                 "y": -2.9845820963,
                 "z": -2.9623795639
@@ -2187,7 +2187,7 @@
                 "country_code": "CHE",
                 "country_name": "Switzerland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4375590039,
                 "y": -2.5058677232,
                 "z": -1.3906149668
@@ -2196,7 +2196,7 @@
                 "country_code": "CHL",
                 "country_name": "Chile",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.4523122129,
                 "y": -1.9013565421,
                 "z": 0.6041864651
@@ -2205,7 +2205,7 @@
                 "country_code": "CHN",
                 "country_name": "China",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.0584329157,
                 "y": 0.8374340512,
                 "z": 0.3594921592
@@ -2214,7 +2214,7 @@
                 "country_code": "CIV",
                 "country_name": "Cote d'Ivoire",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.9752561156,
                 "y": 3.6929685069,
                 "z": 4.068482818
@@ -2223,7 +2223,7 @@
                 "country_code": "CMR",
                 "country_name": "Cameroon",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.6679240258,
                 "y": 7.2920958032,
                 "z": 2.3472624602
@@ -2232,7 +2232,7 @@
                 "country_code": "COD",
                 "country_name": "Congo_the Democratic Republic of the",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.3723909214,
                 "y": 7.0299881976,
                 "z": 1.0436939507
@@ -2241,7 +2241,7 @@
                 "country_code": "COG",
                 "country_name": "Congo",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.0021203878,
                 "y": 2.2875125083,
                 "z": 4.1533787122
@@ -2250,7 +2250,7 @@
                 "country_code": "COK",
                 "country_name": "Cook Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -8.014469638,
                 "y": -9.5830901273,
                 "z": -1.3261260879
@@ -2259,7 +2259,7 @@
                 "country_code": "COL",
                 "country_name": "Colombia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.1176495195,
                 "y": 4.8302057022,
                 "z": 1.2425192748
@@ -2268,7 +2268,7 @@
                 "country_code": "COM",
                 "country_name": "Comoros",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.9087869969,
                 "y": -3.0658348251,
                 "z": -1.1988858077
@@ -2277,7 +2277,7 @@
                 "country_code": "CPV",
                 "country_name": "Cape Verde",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.010101058,
                 "y": -5.2755055901,
                 "z": -1.4423724143
@@ -2286,7 +2286,7 @@
                 "country_code": "CRI",
                 "country_name": "Costa Rica",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.7617760219,
                 "y": 3.329748585,
                 "z": -0.8849249032
@@ -2295,7 +2295,7 @@
                 "country_code": "CUB",
                 "country_name": "Cuba",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5410400364,
                 "y": 3.8770186385,
                 "z": -0.2365209684
@@ -2304,7 +2304,7 @@
                 "country_code": "CYM",
                 "country_name": "Cayman Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.9801123651,
                 "y": -9.0042696432,
                 "z": 1.3063340606
@@ -2313,7 +2313,7 @@
                 "country_code": "CYP",
                 "country_name": "Cyprus",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.9775078502,
                 "y": -1.8483966557,
                 "z": -0.7222007063
@@ -2322,7 +2322,7 @@
                 "country_code": "CZE",
                 "country_name": "Czech Republic",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4335039553,
                 "y": -0.7918978352,
                 "z": -3.2828428476
@@ -2331,7 +2331,7 @@
                 "country_code": "DEU",
                 "country_name": "Germany",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4326879087,
                 "y": -2.0323307309,
                 "z": -3.2726990298
@@ -2340,7 +2340,7 @@
                 "country_code": "DJI",
                 "country_name": "Djibouti",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.6274844421,
                 "y": -0.4810506228,
                 "z": -2.2903651792
@@ -2349,7 +2349,7 @@
                 "country_code": "DMA",
                 "country_name": "Dominica",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.5688550118,
                 "y": -4.9324083043,
                 "z": -1.9065583417
@@ -2358,7 +2358,7 @@
                 "country_code": "DNK",
                 "country_name": "Denmark",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.7568590961,
                 "y": -1.9332092084,
                 "z": 0.7612082721
@@ -2367,7 +2367,7 @@
                 "country_code": "DOM",
                 "country_name": "Dominican Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.2135136065,
                 "y": 1.870302929,
                 "z": 3.8672399557
@@ -2376,7 +2376,7 @@
                 "country_code": "DZA",
                 "country_name": "Algeria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.0891183073,
                 "y": -3.8098781284,
                 "z": -1.533697494
@@ -2385,7 +2385,7 @@
                 "country_code": "ECU",
                 "country_name": "Ecuador",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.2402521615,
                 "y": 0.9772493991,
                 "z": 5.8954260698
@@ -2394,7 +2394,7 @@
                 "country_code": "EGY",
                 "country_name": "Egypt",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4992350282,
                 "y": 1.0493535808,
                 "z": 1.7441154099
@@ -2403,7 +2403,7 @@
                 "country_code": "ERI",
                 "country_name": "Eritrea",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.5630802994,
                 "y": 2.8201693664,
                 "z": -3.481793935
@@ -2412,7 +2412,7 @@
                 "country_code": "ESH",
                 "country_name": "Western Sahara",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.1274387391,
                 "y": -4.634064308,
                 "z": -1.2931739743
@@ -2421,7 +2421,7 @@
                 "country_code": "ESP",
                 "country_name": "Spain",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.5552564699,
                 "y": -1.1637107727,
                 "z": -0.9828050669
@@ -2430,7 +2430,7 @@
                 "country_code": "EST",
                 "country_name": "Estonia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.7448841358,
                 "y": 0.1724271488,
                 "z": -2.673422322
@@ -2439,7 +2439,7 @@
                 "country_code": "ETH",
                 "country_name": "Ethiopia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.9818747492,
                 "y": 7.8536941879,
                 "z": -3.7097312485
@@ -2448,7 +2448,7 @@
                 "country_code": "FIN",
                 "country_name": "Finland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.1277489289,
                 "y": -2.4929164425,
                 "z": -4.5553827469
@@ -2457,7 +2457,7 @@
                 "country_code": "FJI",
                 "country_name": "Fiji",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.524290636,
                 "y": -1.9123749981,
                 "z": -0.3962818303
@@ -2466,7 +2466,7 @@
                 "country_code": "FLK",
                 "country_name": "Falkland Islands (Malvinas)",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -6.9820770526,
                 "y": -2.6818028636,
                 "z": -3.5554493485
@@ -2475,7 +2475,7 @@
                 "country_code": "FRA",
                 "country_name": "France",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.2714468534,
                 "y": -1.4363562474,
                 "z": -2.3481595759
@@ -2484,7 +2484,7 @@
                 "country_code": "FRO",
                 "country_name": "Faroe Islands",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.7890317078,
                 "y": 7.4146571555,
                 "z": -8.1333508802
@@ -2493,7 +2493,7 @@
                 "country_code": "FSM",
                 "country_name": "Micronesia, Federated States of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.5582621093,
                 "y": 10.4718718637,
                 "z": -5.1457862297
@@ -2502,7 +2502,7 @@
                 "country_code": "GAB",
                 "country_name": "Gabon",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.2243883567,
                 "y": 2.4013263885,
                 "z": 4.5159154104
@@ -2511,7 +2511,7 @@
                 "country_code": "GBR",
                 "country_name": "United Kingdom",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.7359944758,
                 "y": -3.0996590402,
                 "z": -2.8453573769
@@ -2520,7 +2520,7 @@
                 "country_code": "GEO",
                 "country_name": "Georgia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2096847475,
                 "y": -1.4159771529,
                 "z": -4.58070421
@@ -2529,7 +2529,7 @@
                 "country_code": "GHA",
                 "country_name": "Ghana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.5840236208,
                 "y": 4.1543974784,
                 "z": 3.5347247779
@@ -2538,7 +2538,7 @@
                 "country_code": "GIB",
                 "country_name": "Gibraltar",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6003257988,
                 "y": -4.505991971,
                 "z": 3.6055400366
@@ -2547,7 +2547,7 @@
                 "country_code": "GIN",
                 "country_name": "Guinea",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.8474269857,
                 "y": 5.6730620891,
                 "z": 3.7334220337
@@ -2556,7 +2556,7 @@
                 "country_code": "GLP",
                 "country_name": "Guadeloupe",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.7273537848,
                 "y": -2.6325516782,
                 "z": 0.4324065596
@@ -2565,7 +2565,7 @@
                 "country_code": "GMB",
                 "country_name": "Gambia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.6407811511,
                 "y": 1.8028335546,
                 "z": 1.8410537412
@@ -2574,7 +2574,7 @@
                 "country_code": "GNB",
                 "country_name": "Guinea-Bissau",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.5810302758,
                 "y": 3.3362072821,
                 "z": 1.2730681747
@@ -2583,7 +2583,7 @@
                 "country_code": "GNQ",
                 "country_name": "Equatorial Guinea",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.0658446413,
                 "y": -3.1166564572,
                 "z": 0.8158172532
@@ -2592,7 +2592,7 @@
                 "country_code": "GRC",
                 "country_name": "Greece",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7873670424,
                 "y": -0.5081193754,
                 "z": 0.1445016343
@@ -2601,7 +2601,7 @@
                 "country_code": "GRD",
                 "country_name": "Grenada",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4181993632,
                 "y": -7.7135716164,
                 "z": 0.0108384259
@@ -2610,7 +2610,7 @@
                 "country_code": "GRL",
                 "country_name": "Greenland",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -0.6740434725,
                 "y": -8.0810968774,
                 "z": 4.5143633045
@@ -2619,7 +2619,7 @@
                 "country_code": "GTM",
                 "country_name": "Guatemala",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.3733328587,
                 "y": 3.1096631263,
                 "z": 0.7245270378
@@ -2628,7 +2628,7 @@
                 "country_code": "GUF",
                 "country_name": "French Guiana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.6766082706,
                 "y": 0.750206209,
                 "z": 3.8983469082
@@ -2637,7 +2637,7 @@
                 "country_code": "GUM",
                 "country_name": "Guam",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5582579168,
                 "y": 5.9078738671,
                 "z": -7.929787427
@@ -2646,7 +2646,7 @@
                 "country_code": "GUY",
                 "country_name": "Guyana",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.4238546108,
                 "y": 6.5342424811,
                 "z": 8.445991072
@@ -2655,7 +2655,7 @@
                 "country_code": "HKG",
                 "country_name": "Hong Kong",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.0598680003,
                 "y": -5.3817088025,
                 "z": 5.7087439562
@@ -2664,7 +2664,7 @@
                 "country_code": "HND",
                 "country_name": "Honduras",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.2772925504,
                 "y": 0.2171484758,
                 "z": 2.589249006
@@ -2673,7 +2673,7 @@
                 "country_code": "HRV",
                 "country_name": "Croatia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0225980057,
                 "y": -1.9074174269,
                 "z": -3.1180050116
@@ -2682,7 +2682,7 @@
                 "country_code": "HTI",
                 "country_name": "Haiti",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5810120978,
                 "y": 7.408077437,
                 "z": 2.4574292495
@@ -2691,7 +2691,7 @@
                 "country_code": "HUN",
                 "country_name": "Hungary",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.6631039373,
                 "y": 1.2456819677,
                 "z": -1.7398173092
@@ -2700,7 +2700,7 @@
                 "country_code": "IDN",
                 "country_name": "Indonesia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.3824010337,
                 "y": 1.9985310708,
                 "z": 0.8256250347
@@ -2709,7 +2709,7 @@
                 "country_code": "IND",
                 "country_name": "India",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.0823428051,
                 "y": 2.1081816888,
                 "z": 0.2575756976
@@ -2718,7 +2718,7 @@
                 "country_code": "IRL",
                 "country_name": "Ireland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.6558463158,
                 "y": 0.0633572669,
                 "z": -0.5281390451
@@ -2727,7 +2727,7 @@
                 "country_code": "IRN",
                 "country_name": "Iran, Islamic Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.0172964112,
                 "y": 0.9420705381,
                 "z": 2.0188291365
@@ -2736,7 +2736,7 @@
                 "country_code": "IRQ",
                 "country_name": "Iraq",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 9.0291102591,
                 "y": 1.9215275146,
                 "z": 3.2091911017
@@ -2745,7 +2745,7 @@
                 "country_code": "ISL",
                 "country_name": "Iceland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.0303057702,
                 "y": -3.7855895451,
                 "z": -7.1547259459
@@ -2754,7 +2754,7 @@
                 "country_code": "ISR",
                 "country_name": "Israel",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.0158786308,
                 "y": -3.430692979,
                 "z": -1.4343881946
@@ -2763,7 +2763,7 @@
                 "country_code": "ITA",
                 "country_name": "Italy",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.666434853,
                 "y": -0.2935302388,
                 "z": 0.797309084
@@ -2772,7 +2772,7 @@
                 "country_code": "JAM",
                 "country_name": "Jamaica",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.1066813355,
                 "y": -1.3250923623,
                 "z": 0.6815183631
@@ -2781,7 +2781,7 @@
                 "country_code": "JOR",
                 "country_name": "Jordan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6160070729,
                 "y": -0.846158367,
                 "z": 0.3906524236
@@ -2790,7 +2790,7 @@
                 "country_code": "JPN",
                 "country_name": "Japan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.1128215358,
                 "y": -0.7100663882,
                 "z": 1.0995764118
@@ -2799,7 +2799,7 @@
                 "country_code": "KAZ",
                 "country_name": "Kazakhstan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7053622071,
                 "y": 0.6910836343,
                 "z": 0.1330552894
@@ -2808,7 +2808,7 @@
                 "country_code": "KEN",
                 "country_name": "Kenya",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.6084061448,
                 "y": 2.5284653316,
                 "z": -2.857053754
@@ -2817,7 +2817,7 @@
                 "country_code": "KGZ",
                 "country_name": "Kyrgyzstan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.048012661,
                 "y": 5.4550087079,
                 "z": 4.3438521639
@@ -2826,7 +2826,7 @@
                 "country_code": "KHM",
                 "country_name": "Cambodia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.7285224349,
                 "y": 4.0437207574,
                 "z": 3.7550693223
@@ -2835,7 +2835,7 @@
                 "country_code": "KIR",
                 "country_name": "Kiribati",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -9.3062755398,
                 "y": -7.0976408269,
                 "z": -2.3417398193
@@ -2844,7 +2844,7 @@
                 "country_code": "KNA",
                 "country_name": "Saint Kitts and Nevis",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.4509365399,
                 "y": -7.8497364668,
                 "z": 0.1815174351
@@ -2853,7 +2853,7 @@
                 "country_code": "KOR",
                 "country_name": "Korea, Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.2340009446,
                 "y": 0.3710859236,
                 "z": 1.2281085987
@@ -2862,7 +2862,7 @@
                 "country_code": "KWT",
                 "country_name": "Kuwait",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 12.766049508,
                 "y": -0.8733274346,
                 "z": 1.9111613394
@@ -2871,7 +2871,7 @@
                 "country_code": "LAO",
                 "country_name": "Lao People's Democratic Republic",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.8175287739,
                 "y": 7.1270450416,
                 "z": 2.6718902843
@@ -2880,7 +2880,7 @@
                 "country_code": "LBN",
                 "country_name": "Lebanon",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.6297726195,
                 "y": 1.8451065853,
                 "z": -1.1455481888
@@ -2889,7 +2889,7 @@
                 "country_code": "LBR",
                 "country_name": "Liberia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.1402709883,
                 "y": 3.640436308,
                 "z": 2.314025002
@@ -2898,7 +2898,7 @@
                 "country_code": "LBY",
                 "country_name": "Libyan Arab Jamahiriya",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 9.8409872186,
                 "y": 1.0507444091,
                 "z": -0.407683345
@@ -2907,7 +2907,7 @@
                 "country_code": "LCA",
                 "country_name": "Saint Lucia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -6.7864149626,
                 "y": -6.0907037334,
                 "z": -1.0972136522
@@ -2916,7 +2916,7 @@
                 "country_code": "LKA",
                 "country_name": "Sri Lanka",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.1063560045,
                 "y": 1.8383042079,
                 "z": 4.7126773277
@@ -2925,7 +2925,7 @@
                 "country_code": "LSO",
                 "country_name": "Lesotho",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.8476801897,
                 "y": -2.7546598634,
                 "z": -3.1014549262
@@ -2934,7 +2934,7 @@
                 "country_code": "LTU",
                 "country_name": "Lithuania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.7210888606,
                 "y": -1.0392790841,
                 "z": -2.9027528172
@@ -2943,7 +2943,7 @@
                 "country_code": "LUX",
                 "country_name": "Luxembourg",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.6251688389,
                 "y": -0.5061418593,
                 "z": -0.793267981
@@ -2952,7 +2952,7 @@
                 "country_code": "LVA",
                 "country_name": "Latvia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.526226696,
                 "y": 0.5911027225,
                 "z": 0.7611766295
@@ -2961,7 +2961,7 @@
                 "country_code": "MAC",
                 "country_name": "Macao",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.8420052636,
                 "y": -10.6199812025,
                 "z": 1.4947984289
@@ -2970,7 +2970,7 @@
                 "country_code": "MAR",
                 "country_name": "Morocco",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.1009921298,
                 "y": 0.925030444,
                 "z": 1.3978254938
@@ -2979,7 +2979,7 @@
                 "country_code": "MDA",
                 "country_name": "Moldova, Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.4290970038,
                 "y": 0.7219624537,
                 "z": -1.3791979587
@@ -2988,7 +2988,7 @@
                 "country_code": "MDG",
                 "country_name": "Madagascar",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.8508722973,
                 "y": 4.5007604324,
                 "z": 2.1008625744
@@ -2997,7 +2997,7 @@
                 "country_code": "MDV",
                 "country_name": "Maldives",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.6780440721,
                 "y": -12.9055030292,
                 "z": 4.0445835142
@@ -3006,7 +3006,7 @@
                 "country_code": "MEX",
                 "country_name": "Mexico",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.601814576,
                 "y": 1.2757075937,
                 "z": -0.9314160172
@@ -3015,7 +3015,7 @@
                 "country_code": "MKD",
                 "country_name": "Macedonia, the former Yugoslav Republic of",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.9759167542,
                 "y": 3.297557908,
                 "z": -0.5153136585
@@ -3024,7 +3024,7 @@
                 "country_code": "MLI",
                 "country_name": "Mali",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.0276239038,
                 "y": 4.0938119329,
                 "z": 0.8851390054
@@ -3033,7 +3033,7 @@
                 "country_code": "MLT",
                 "country_name": "Malta",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.2596549536,
                 "y": -5.4334112108,
                 "z": 0.9654093731
@@ -3042,7 +3042,7 @@
                 "country_code": "MMR",
                 "country_name": "Myanmar",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.7124384359,
                 "y": 5.0171485965,
                 "z": 2.8239553033
@@ -3051,7 +3051,7 @@
                 "country_code": "MNG",
                 "country_name": "Mongolia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.3015476738,
                 "y": 1.7016295323,
                 "z": -1.1735921649
@@ -3060,7 +3060,7 @@
                 "country_code": "MOZ",
                 "country_name": "Mozambique",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.508436879,
                 "y": 4.3511764844,
                 "z": 1.1592901622
@@ -3069,7 +3069,7 @@
                 "country_code": "MRT",
                 "country_name": "Mauritania",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.3679317165,
                 "y": 3.1205771427,
                 "z": 1.2017564559
@@ -3078,7 +3078,7 @@
                 "country_code": "MSR",
                 "country_name": "Montserrat",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.6935049439,
                 "y": -5.6464332886,
                 "z": -1.5434508628
@@ -3087,7 +3087,7 @@
                 "country_code": "MTQ",
                 "country_name": "Martinique",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.0848394111,
                 "y": -3.7886577374,
                 "z": 1.5199680037
@@ -3096,7 +3096,7 @@
                 "country_code": "MUS",
                 "country_name": "Mauritius",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.7357359101,
                 "y": -5.3014386399,
                 "z": 0.4243893446
@@ -3105,7 +3105,7 @@
                 "country_code": "MWI",
                 "country_name": "Malawi",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.3851487091,
                 "y": 3.4029722819,
                 "z": -0.0617163948
@@ -3114,7 +3114,7 @@
                 "country_code": "MYS",
                 "country_name": "Malaysia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.5017924009,
                 "y": 1.950743357,
                 "z": 2.927406475
@@ -3123,7 +3123,7 @@
                 "country_code": "NAM",
                 "country_name": "Namibia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -9.608031364,
                 "y": 0.2453962542,
                 "z": -6.1431977079
@@ -3132,7 +3132,7 @@
                 "country_code": "NCL",
                 "country_name": "New Caledonia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.6303320008,
                 "y": -6.6614831784,
                 "z": -1.1935285922
@@ -3141,7 +3141,7 @@
                 "country_code": "NER",
                 "country_name": "Niger",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.0786662552,
                 "y": 6.6984590617,
                 "z": 1.248494843
@@ -3150,7 +3150,7 @@
                 "country_code": "NGA",
                 "country_name": "Nigeria",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.8515204759,
                 "y": 4.6960325464,
                 "z": 2.1803190588
@@ -3159,7 +3159,7 @@
                 "country_code": "NIC",
                 "country_name": "Nicaragua",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.843485502,
                 "y": 4.0561945467,
                 "z": 1.283966469
@@ -3168,7 +3168,7 @@
                 "country_code": "NIU",
                 "country_name": "Niue",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.6456738416,
                 "y": 7.0201949204,
                 "z": -8.6219249156
@@ -3177,7 +3177,7 @@
                 "country_code": "NLD",
                 "country_name": "Netherlands",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.8728730362,
                 "y": -2.0295365477,
                 "z": -4.3419554603
@@ -3186,7 +3186,7 @@
                 "country_code": "NOR",
                 "country_name": "Norway",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.3994983507,
                 "y": -3.3378032102,
                 "z": -4.0277063445
@@ -3195,7 +3195,7 @@
                 "country_code": "NPL",
                 "country_name": "Nepal",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.513436502,
                 "y": 8.72831918,
                 "z": 0.1616273984
@@ -3204,7 +3204,7 @@
                 "country_code": "NZL",
                 "country_name": "New Zealand",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2691629499,
                 "y": -0.9542355513,
                 "z": -4.9198051124
@@ -3213,7 +3213,7 @@
                 "country_code": "OMN",
                 "country_name": "Oman",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 13.0834814959,
                 "y": -1.6200475696,
                 "z": -0.4440194221
@@ -3222,7 +3222,7 @@
                 "country_code": "PAK",
                 "country_name": "Pakistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.6098383426,
                 "y": 3.7279604652,
                 "z": 1.1569471149
@@ -3231,7 +3231,7 @@
                 "country_code": "PAN",
                 "country_name": "Panama",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.029575173,
                 "y": 0.4575642937,
                 "z": 1.4398389526
@@ -3240,7 +3240,7 @@
                 "country_code": "PER",
                 "country_name": "Peru",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.3096725769,
                 "y": 3.0772180165,
                 "z": 2.5033759265
@@ -3249,7 +3249,7 @@
                 "country_code": "PHL",
                 "country_name": "Philippines",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.2674649858,
                 "y": 2.4449788587,
                 "z": 3.0010985671
@@ -3258,7 +3258,7 @@
                 "country_code": "PLW",
                 "country_name": "Palau",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": 2.1809700638,
                 "y": -11.0138998573,
                 "z": 8.6150028518
@@ -3267,7 +3267,7 @@
                 "country_code": "PNG",
                 "country_name": "Papua New Guinea",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 2.048767797,
                 "y": -0.7882344642,
                 "z": 3.3817841598
@@ -3276,7 +3276,7 @@
                 "country_code": "POL",
                 "country_name": "Poland",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0479582312,
                 "y": -0.4781974527,
                 "z": -3.5413119835
@@ -3285,7 +3285,7 @@
                 "country_code": "PRI",
                 "country_name": "Puerto Rico",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -1.6850593465,
                 "y": -4.1162263941,
                 "z": 3.5291969628
@@ -3294,7 +3294,7 @@
                 "country_code": "PRK",
                 "country_name": "Korea, Democratic People's Republic of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.1496653587,
                 "y": 2.3147989758,
                 "z": -0.613476465
@@ -3303,7 +3303,7 @@
                 "country_code": "PRT",
                 "country_name": "Portugal",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.7351208471,
                 "y": 0.2177036981,
                 "z": 0.3707011551
@@ -3312,7 +3312,7 @@
                 "country_code": "PRY",
                 "country_name": "Paraguay",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -5.1604051904,
                 "y": 7.0084829968,
                 "z": -0.294541319
@@ -3321,7 +3321,7 @@
                 "country_code": "PYF",
                 "country_name": "French Polynesia",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -8.7572555716,
                 "y": -8.1671538173,
                 "z": -1.6331278532
@@ -3330,7 +3330,7 @@
                 "country_code": "QAT",
                 "country_name": "Qatar",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 15.1252212852,
                 "y": -0.4638510063,
                 "z": -0.5286449838
@@ -3339,7 +3339,7 @@
                 "country_code": "REU",
                 "country_name": "Reunion",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -5.9914140789,
                 "y": -3.8319593194,
                 "z": -0.0565825817
@@ -3348,7 +3348,7 @@
                 "country_code": "ROU",
                 "country_name": "Romania",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.0828218605,
                 "y": -0.1688393634,
                 "z": -2.6124292619
@@ -3357,7 +3357,7 @@
                 "country_code": "RUS",
                 "country_name": "Russian Federation",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.6380432125,
                 "y": -1.1258776917,
                 "z": -0.6104127809
@@ -3366,7 +3366,7 @@
                 "country_code": "RWA",
                 "country_name": "Rwanda",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.454401971,
                 "y": 5.9802453728,
                 "z": 1.9946075302
@@ -3375,7 +3375,7 @@
                 "country_code": "SAU",
                 "country_name": "Saudi Arabia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 12.3220815734,
                 "y": -3.0489124939,
                 "z": -1.0315271808
@@ -3384,7 +3384,7 @@
                 "country_code": "SCG",
                 "country_name": "Serbia and Montenegro",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.2461025653,
                 "y": 0.5200474047,
                 "z": -4.0013560229
@@ -3393,7 +3393,7 @@
                 "country_code": "SDN",
                 "country_name": "Sudan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -1.0893127061,
                 "y": 3.9452454298,
                 "z": 0.593574787
@@ -3402,7 +3402,7 @@
                 "country_code": "SEN",
                 "country_name": "Senegal",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.6511713879,
                 "y": 4.8324561833,
                 "z": 2.2503378363
@@ -3411,7 +3411,7 @@
                 "country_code": "SGP",
                 "country_name": "Singapore",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 11.7221190106,
                 "y": -7.4078625265,
                 "z": 1.3716446208
@@ -3420,7 +3420,7 @@
                 "country_code": "SHN",
                 "country_name": "Saint Helena",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.537981055,
                 "y": 1.9802715872,
                 "z": 0.7008009408
@@ -3429,7 +3429,7 @@
                 "country_code": "SLB",
                 "country_name": "Solomon Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -11.3885765105,
                 "y": -3.0675242091,
                 "z": 0.5127505605
@@ -3438,7 +3438,7 @@
                 "country_code": "SLE",
                 "country_name": "Sierra Leone",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -8.9309546981,
                 "y": 4.5267440441,
                 "z": 2.3514620658
@@ -3447,7 +3447,7 @@
                 "country_code": "SLV",
                 "country_name": "El Salvador",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.7526977487,
                 "y": 1.8956481218,
                 "z": -0.9628573502
@@ -3456,7 +3456,7 @@
                 "country_code": "SOM",
                 "country_name": "Somalia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.5106294166,
                 "y": 2.3982874269,
                 "z": -4.1788799883
@@ -3465,7 +3465,7 @@
                 "country_code": "SPM",
                 "country_name": "Saint Pierre and Miquelon",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -4.7860996788,
                 "y": -9.1219183878,
                 "z": 1.2968781323
@@ -3474,7 +3474,7 @@
                 "country_code": "STP",
                 "country_name": "Sao Tome and Principe",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.6177961765,
                 "y": -4.3522840381,
                 "z": -1.8225767731
@@ -3483,7 +3483,7 @@
                 "country_code": "SUR",
                 "country_name": "Suriname",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 1.9569719919,
                 "y": 1.9192797425,
                 "z": 7.6211087323
@@ -3492,7 +3492,7 @@
                 "country_code": "SVK",
                 "country_name": "Slovakia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 8.7537944798,
                 "y": 0.3374627824,
                 "z": -4.5428276897
@@ -3501,7 +3501,7 @@
                 "country_code": "SVN",
                 "country_name": "Slovenia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.4211020134,
                 "y": 0.6786126722,
                 "z": -3.6644347787
@@ -3510,7 +3510,7 @@
                 "country_code": "SWE",
                 "country_name": "Sweden",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.04147628,
                 "y": -2.1773860299,
                 "z": -4.5271374473
@@ -3519,7 +3519,7 @@
                 "country_code": "SWZ",
                 "country_name": "Swaziland",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.7203482841,
                 "y": 1.6393594787,
                 "z": -2.1894032379
@@ -3528,7 +3528,7 @@
                 "country_code": "SYC",
                 "country_name": "Seychelles",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -3.8870514201,
                 "y": -8.5779992923,
                 "z": 1.9289081855
@@ -3537,7 +3537,7 @@
                 "country_code": "SYR",
                 "country_name": "Syrian Arab Republic",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.270956696,
                 "y": -0.179423323,
                 "z": -0.2786263445
@@ -3546,7 +3546,7 @@
                 "country_code": "TCA",
                 "country_name": "Turks and Caicos Islands",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -2.8651574804,
                 "y": -11.3601355739,
                 "z": 5.0195380978
@@ -3555,7 +3555,7 @@
                 "country_code": "TCD",
                 "country_name": "Chad",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.9191802926,
                 "y": 6.9447808556,
                 "z": 0.8880959562
@@ -3564,7 +3564,7 @@
                 "country_code": "TGO",
                 "country_name": "Togo",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.7278181027,
                 "y": 7.5050810306,
                 "z": 1.8666956115
@@ -3573,7 +3573,7 @@
                 "country_code": "THA",
                 "country_name": "Thailand",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.2645484711,
                 "y": 1.9531091741,
                 "z": 2.5414125315
@@ -3582,7 +3582,7 @@
                 "country_code": "TJK",
                 "country_name": "Tajikistan",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5903808773,
                 "y": 7.4424443247,
                 "z": 1.3937624195
@@ -3591,7 +3591,7 @@
                 "country_code": "TKM",
                 "country_name": "Turkmenistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.4271135041,
                 "y": -0.4103583362,
                 "z": 2.5976101634
@@ -3600,7 +3600,7 @@
                 "country_code": "TLS",
                 "country_name": "Timor-Leste",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -3.6650451014,
                 "y": 0.2809334462,
                 "z": 6.3957057671
@@ -3609,7 +3609,7 @@
                 "country_code": "TON",
                 "country_name": "Tonga",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.1431205863,
                 "y": -6.346083475,
                 "z": -3.7713236224
@@ -3618,7 +3618,7 @@
                 "country_code": "TTO",
                 "country_name": "Trinidad and Tobago",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 10.9984219611,
                 "y": -1.9932190916,
                 "z": 0.5798047506
@@ -3627,7 +3627,7 @@
                 "country_code": "TUN",
                 "country_name": "Tunisia",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.0206565501,
                 "y": -0.9710271255,
                 "z": -1.4062994824
@@ -3636,7 +3636,7 @@
                 "country_code": "TUR",
                 "country_name": "Turkey",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.3409906675,
                 "y": 0.0585819868,
                 "z": -0.9749293039
@@ -3645,7 +3645,7 @@
                 "country_code": "TWN",
                 "country_name": "Taiwan_Province of China",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 6.8053483795,
                 "y": -0.6834057952,
                 "z": 1.3246983486
@@ -3654,7 +3654,7 @@
                 "country_code": "TZA",
                 "country_name": "Tanzania_United Republic of",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -4.2166039461,
                 "y": 6.9584234345,
                 "z": 2.4487425812
@@ -3663,7 +3663,7 @@
                 "country_code": "UGA",
                 "country_name": "Uganda",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -7.0515715146,
                 "y": 5.5100774167,
                 "z": -2.040681632
@@ -3672,7 +3672,7 @@
                 "country_code": "UKR",
                 "country_name": "Ukraine",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.0590647069,
                 "y": 1.8560554345,
                 "z": -2.8067147027
@@ -3681,7 +3681,7 @@
                 "country_code": "URY",
                 "country_name": "Uruguay",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": 0.0230385429,
                 "y": 3.4544574986,
                 "z": 2.7016078739
@@ -3690,7 +3690,7 @@
                 "country_code": "USA",
                 "country_name": "United States",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 4.8986044205,
                 "y": -0.9894312377,
                 "z": 1.2736954187
@@ -3699,7 +3699,7 @@
                 "country_code": "UZB",
                 "country_name": "Uzbekistan",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.8639734181,
                 "y": 1.5072830961,
                 "z": -0.2449313689
@@ -3708,7 +3708,7 @@
                 "country_code": "VCT",
                 "country_name": "Saint Vincent and the Grenadines",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.1971041051,
                 "y": -5.6933890533,
                 "z": -0.9320312842
@@ -3717,7 +3717,7 @@
                 "country_code": "VEN",
                 "country_name": "Venezuela",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 7.5778246496,
                 "y": 2.638545756,
                 "z": 1.0056775902
@@ -3726,7 +3726,7 @@
                 "country_code": "VGB",
                 "country_name": "Virgin Islands_British",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -7.0537669742,
                 "y": -6.3932573383,
                 "z": -0.7131771212
@@ -3735,7 +3735,7 @@
                 "country_code": "VIR",
                 "country_name": "Virgin Islands_USA",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -2.5890762326,
                 "y": 6.8246060337,
                 "z": -8.3111762012
@@ -3744,7 +3744,7 @@
                 "country_code": "VNM",
                 "country_name": "Viet Nam",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -0.7954407487,
                 "y": 2.5270047062,
                 "z": 2.7119942089
@@ -3753,7 +3753,7 @@
                 "country_code": "VUT",
                 "country_name": "Vanuatu",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -9.8799873758,
                 "y": -5.4798878391,
                 "z": -3.9615344189
@@ -3762,7 +3762,7 @@
                 "country_code": "WSM",
                 "country_name": "Samoa",
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "x": -10.0435040962,
                 "y": -6.5067884715,
                 "z": -3.5230793127
@@ -3771,7 +3771,7 @@
                 "country_code": "YEM",
                 "country_name": "Yemen",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 3.4351049888,
                 "y": 4.9492139708,
                 "z": 0.0463786897
@@ -3780,7 +3780,7 @@
                 "country_code": "ZAF",
                 "country_name": "South Africa",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 5.1545119974,
                 "y": -1.8965136384,
                 "z": -3.8818160509
@@ -3789,7 +3789,7 @@
                 "country_code": "ZMB",
                 "country_name": "Zambia",
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "x": -6.4343118561,
                 "y": 2.9006103095,
                 "z": -4.6387177909
@@ -3798,7 +3798,7 @@
                 "country_code": "ZWE",
                 "country_name": "Zimbabwe",
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "x": 0.4206371172,
                 "y": -0.3229595735,
                 "z": -5.3632339028

@@ -69,7 +69,7 @@
             "leaf_id": 0,
             "node_id": 3,
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "sample_count": 25,
             "purity_percentage": 56.0,
             "conditions": [
@@ -94,13 +94,13 @@
                     "threshold": 0.0008581509
                 }
             ],
-            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) <= 0.09% THEN Classify as 'Chemicals & Other energy industries-Intensive' (Cluster 1, n=25, purity=56.0%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) <= 0.09% THEN Classify as 'Power & Industry-Oriented Economies' (Cluster 1, n=25, purity=56.0%)"
         },
         {
             "leaf_id": 1,
             "node_id": 4,
             "cluster_id": 0,
-            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "archetype_name": "Transport-Led Economies",
             "sample_count": 44,
             "purity_percentage": 88.6363636364,
             "conditions": [
@@ -125,13 +125,13 @@
                     "threshold": 0.0008581509
                 }
             ],
-            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) > 0.09% THEN Classify as 'Aviation (domestic) & Other transport-Intensive' (Cluster 0, n=44, purity=88.6%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice <= 0.02% AND Aviation (domestic) > 0.09% THEN Classify as 'Transport-Led Economies' (Cluster 0, n=44, purity=88.6%)"
         },
         {
             "leaf_id": 2,
             "node_id": 6,
             "cluster_id": 2,
-            "archetype_name": "Rice & Coal mining-Intensive",
+            "archetype_name": "Agriculture-Dominant Economies",
             "sample_count": 59,
             "purity_percentage": 94.9152542373,
             "conditions": [
@@ -156,13 +156,13 @@
                     "threshold": 0.0142035233
                 }
             ],
-            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) <= 1.42% THEN Classify as 'Rice & Coal mining-Intensive' (Cluster 2, n=59, purity=94.9%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) <= 1.42% THEN Classify as 'Agriculture-Dominant Economies' (Cluster 2, n=59, purity=94.9%)"
         },
         {
             "leaf_id": 3,
             "node_id": 7,
             "cluster_id": 0,
-            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "archetype_name": "Transport-Led Economies",
             "sample_count": 3,
             "purity_percentage": 66.6666666667,
             "conditions": [
@@ -187,13 +187,13 @@
                     "threshold": 0.0142035233
                 }
             ],
-            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) > 1.42% THEN Classify as 'Aviation (domestic) & Other transport-Intensive' (Cluster 0, n=3, purity=66.7%)"
+            "rule_text": "IF Other energy industries <= 0.82% AND Rice > 0.02% AND Aviation (domestic) > 1.42% THEN Classify as 'Transport-Led Economies' (Cluster 0, n=3, purity=66.7%)"
         },
         {
             "leaf_id": 4,
             "node_id": 8,
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "sample_count": 82,
             "purity_percentage": 95.1219512195,
             "conditions": [
@@ -206,13 +206,13 @@
                     "threshold": 0.0081982827
                 }
             ],
-            "rule_text": "IF Other energy industries > 0.82% THEN Classify as 'Chemicals & Other energy industries-Intensive' (Cluster 1, n=82, purity=95.1%)"
+            "rule_text": "IF Other energy industries > 0.82% THEN Classify as 'Power & Industry-Oriented Economies' (Cluster 1, n=82, purity=95.1%)"
         }
     ],
     "archetype_catalog_diagnostics": {
         "0": {
             "cluster_id": 0,
-            "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+            "archetype_name": "Transport-Led Economies",
             "country_count": 43,
             "top_elevated_subsectors": [
                 "Aviation (domestic)",
@@ -220,7 +220,7 @@
             ],
             "largest_absolute_share_sector": "Power & heat",
             "largest_absolute_share_pct": 27.7059171,
-            "plain_language_diagnostic": "Countries in Cluster 0 ('Aviation (domestic) & Other transport-Intensive', n=43) show their strongest relative elevation above the 213-country mean in Aviation (domestic) (1.75% share, 3.00x global mean), Other transport (2.66% share, 2.48x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (27.71% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "plain_language_diagnostic": "Countries in Cluster 0 ('Transport-Led Economies', n=43) show their strongest relative elevation above the 213-country mean in Aviation (domestic) (1.75% share, 3.00x global mean), Other transport (2.66% share, 2.48x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (27.71% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
             "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
             "linked_catalog_entries": [
                 {
@@ -273,7 +273,7 @@
         },
         "1": {
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "country_count": 97,
             "top_elevated_subsectors": [
                 "Chemicals",
@@ -281,7 +281,7 @@
             ],
             "largest_absolute_share_sector": "Power & heat",
             "largest_absolute_share_pct": 21.23304159,
-            "plain_language_diagnostic": "Countries in Cluster 1 ('Chemicals & Other energy industries-Intensive', n=97) show their strongest relative elevation above the 213-country mean in Chemicals (2.39% share, 2.18x global mean), Other energy industries (4.10% share, 2.12x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (21.23% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "plain_language_diagnostic": "Countries in Cluster 1 ('Power & Industry-Oriented Economies', n=97) show their strongest relative elevation above the 213-country mean in Chemicals (2.39% share, 2.18x global mean), Other energy industries (4.10% share, 2.12x global mean). In absolute tonnage share terms, their largest single emission source averages Power & heat (21.23% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
             "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
             "linked_catalog_entries": [
                 {
@@ -334,7 +334,7 @@
         },
         "2": {
             "cluster_id": 2,
-            "archetype_name": "Rice & Coal mining-Intensive",
+            "archetype_name": "Agriculture-Dominant Economies",
             "country_count": 73,
             "top_elevated_subsectors": [
                 "Rice",
@@ -342,7 +342,7 @@
             ],
             "largest_absolute_share_sector": "Livestock",
             "largest_absolute_share_pct": 24.04426461,
-            "plain_language_diagnostic": "Countries in Cluster 2 ('Rice & Coal mining-Intensive', n=73) show their strongest relative elevation above the 213-country mean in Rice (3.93% share, 2.41x global mean), Coal mining (6.83% share, 2.03x global mean). In absolute tonnage share terms, their largest single emission source averages Livestock (24.04% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
+            "plain_language_diagnostic": "Countries in Cluster 2 ('Agriculture-Dominant Economies', n=73) show their strongest relative elevation above the 213-country mean in Rice (3.93% share, 2.41x global mean), Coal mining (6.83% share, 2.03x global mean). In absolute tonnage share terms, their largest single emission source averages Livestock (24.04% of national emissions). Descriptive catalog links highlight relevant decarbonization domains without implying that clustering causes emissions outcomes.",
             "policy_framing_note": "Descriptive structural association derived from EDGAR 2023 centroid composition; not causal policy impact.",
             "linked_catalog_entries": [
                 {
@@ -497,7 +497,7 @@
             "per_archetype_feature_importance": {
                 "0": {
                     "cluster_id": 0,
-                    "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                    "archetype_name": "Transport-Led Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.1004694836,
@@ -575,7 +575,7 @@
                 },
                 "1": {
                     "cluster_id": 1,
-                    "archetype_name": "Chemicals & Other energy industries-Intensive",
+                    "archetype_name": "Power & Industry-Oriented Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.0,
@@ -653,7 +653,7 @@
                 },
                 "2": {
                     "cluster_id": 2,
-                    "archetype_name": "Rice & Coal mining-Intensive",
+                    "archetype_name": "Agriculture-Dominant Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.0,
@@ -830,7 +830,7 @@
             "per_archetype_feature_importance": {
                 "0": {
                     "cluster_id": 0,
-                    "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                    "archetype_name": "Transport-Led Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.0226917058,
@@ -908,7 +908,7 @@
                 },
                 "1": {
                     "cluster_id": 1,
-                    "archetype_name": "Chemicals & Other energy industries-Intensive",
+                    "archetype_name": "Power & Industry-Oriented Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.0042253521,
@@ -986,7 +986,7 @@
                 },
                 "2": {
                     "cluster_id": 2,
-                    "archetype_name": "Rice & Coal mining-Intensive",
+                    "archetype_name": "Agriculture-Dominant Economies",
                     "subsector_importances": {
                         "Aviation (domestic)": {
                             "mean_importance": 0.0079812207,
@@ -1070,7 +1070,7 @@
             "country_code": "USA",
             "country_name": "United States",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 5873830.672579098,
             "dominant_subsector": "Power & heat",
@@ -1083,7 +1083,7 @@
             "country_code": "SGP",
             "country_name": "Singapore",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 72248.905376533,
             "dominant_subsector": "Power & heat",
@@ -1096,7 +1096,7 @@
             "country_code": "ARE",
             "country_name": "United Arab Emirates",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 253685.7596171619,
             "dominant_subsector": "Industry fuel use",
@@ -1109,7 +1109,7 @@
             "country_code": "DEU",
             "country_name": "Germany",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 684740.2485387756,
             "dominant_subsector": "Power & heat",
@@ -1122,7 +1122,7 @@
             "country_code": "CHN",
             "country_name": "China",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 15353790.33997035,
             "dominant_subsector": "Power & heat",
@@ -1135,7 +1135,7 @@
             "country_code": "IND",
             "country_name": "India",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 4174251.0129439156,
             "dominant_subsector": "Power & heat",
@@ -1148,7 +1148,7 @@
             "country_code": "BRA",
             "country_name": "Brazil",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 1292665.2030768576,
             "dominant_subsector": "Livestock",
@@ -1161,7 +1161,7 @@
             "country_code": "ISL",
             "country_name": "Iceland",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 4241.3063774653,
             "dominant_subsector": "Other",
@@ -1174,7 +1174,7 @@
             "country_code": "AUS",
             "country_name": "Australia",
             "cluster_id": 1,
-            "archetype_name": "Chemicals & Other energy industries-Intensive",
+            "archetype_name": "Power & Industry-Oriented Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 585966.0858329793,
             "dominant_subsector": "Power & heat",
@@ -1187,7 +1187,7 @@
             "country_code": "KEN",
             "country_name": "Kenya",
             "cluster_id": 2,
-            "archetype_name": "Rice & Coal mining-Intensive",
+            "archetype_name": "Agriculture-Dominant Economies",
             "benchmark_reduction_pct": 5.0,
             "country_total_emissions_Gg": 99961.8965064115,
             "dominant_subsector": "Livestock",

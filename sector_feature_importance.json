@@ -100,7 +100,7 @@
         "per_archetype_feature_importance": {
             "0": {
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.1004694836,
@@ -178,7 +178,7 @@
             },
             "1": {
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.0,
@@ -256,7 +256,7 @@
             },
             "2": {
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.0,
@@ -433,7 +433,7 @@
         "per_archetype_feature_importance": {
             "0": {
                 "cluster_id": 0,
-                "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+                "archetype_name": "Transport-Led Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.0226917058,
@@ -511,7 +511,7 @@
             },
             "1": {
                 "cluster_id": 1,
-                "archetype_name": "Chemicals & Other energy industries-Intensive",
+                "archetype_name": "Power & Industry-Oriented Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.0042253521,
@@ -589,7 +589,7 @@
             },
             "2": {
                 "cluster_id": 2,
-                "archetype_name": "Rice & Coal mining-Intensive",
+                "archetype_name": "Agriculture-Dominant Economies",
                 "subsector_importances": {
                     "Aviation (domestic)": {
                         "mean_importance": 0.0079812207,

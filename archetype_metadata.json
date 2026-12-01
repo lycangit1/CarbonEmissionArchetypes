@@ -1,7 +1,8 @@
 {
     "0": {
         "cluster_id": 0,
-        "archetype_name": "Aviation (domestic) & Other transport-Intensive",
+        "name": "Transport-Led Economies",
+        "archetype_name": "Transport-Led Economies",
         "country_count": 43,
         "outlier_flag": "Standard archetype",
         "is_specialised_outlier_type": false,
@@ -80,11 +81,67 @@
             "Barbados",
             "Cook Islands",
             "Comoros"
+        ],
+        "distinguishing_subsectors": {
+            "top_elevated_subsectors": [
+                "Aviation (domestic)",
+                "Other transport"
+            ],
+            "top_elevation_ratios": {
+                "Aviation (domestic)": 3.0040861478,
+                "Other transport": 2.4783075467
+            },
+            "elevation_ratios": {
+                "Aviation (domestic)": 3.0040861478,
+                "Buildings & other": 1.0932619898,
+                "Chemicals": 0.0009080846,
+                "Coal mining": 0.3738303169,
+                "Industry fuel use": 1.0413059818,
+                "Livestock": 0.5879662737,
+                "Minerals": 0.3885811507,
+                "Oil & gas fugitive": 0.0286165595,
+                "Other agriculture": 0.6311609526,
+                "Other energy industries": 0.0581810272,
+                "Other industrial processes/products": 0.6461731221,
+                "Other transport": 2.4783075467,
+                "Power & heat": 1.5175190491,
+                "Rice": 0.0217026787,
+                "Road transport": 1.4421541766,
+                "Soils": 0.4705936587,
+                "Waste": 1.2447287824,
+                "Other": 0.0016873429
+            },
+            "summary": "Aviation (domestic) (3.00x), Other transport (2.48x)"
+        },
+        "macro_domain_shares": {
+            "Power & Energy": 0.2919706746,
+            "Industry": 0.1014629505,
+            "Transport": 0.3028038075,
+            "Agriculture": 0.1181781976,
+            "Buildings & Waste": 0.1855843698
+        },
+        "macro_elevation_ratios": {
+            "Power & Energy": 1.0536741388,
+            "Industry": 0.7188030144,
+            "Transport": 1.5453449291,
+            "Agriculture": 0.5205902883,
+            "Buildings & Waste": 1.1687186326
+        },
+        "global_macro_domain_shares": {
+            "Power & Energy": 0.2770976945,
+            "Industry": 0.1411554327,
+            "Transport": 0.1959457735,
+            "Agriculture": 0.227008072,
+            "Buildings & Waste": 0.1587930273
+        },
+        "selected_macro_domains": [
+            "Transport"
         ]
     },
     "1": {
         "cluster_id": 1,
-        "archetype_name": "Chemicals & Other energy industries-Intensive",
+        "name": "Power & Industry-Oriented Economies",
+        "archetype_name": "Power & Industry-Oriented Economies",
         "country_count": 97,
         "outlier_flag": "Standard archetype",
         "is_specialised_outlier_type": false,
@@ -163,11 +220,68 @@
             "Armenia",
             "Australia",
             "Austria"
+        ],
+        "distinguishing_subsectors": {
+            "top_elevated_subsectors": [
+                "Chemicals",
+                "Other energy industries"
+            ],
+            "top_elevation_ratios": {
+                "Chemicals": 2.1803284542,
+                "Other energy industries": 2.1204727226
+            },
+            "elevation_ratios": {
+                "Aviation (domestic)": 0.6386712375,
+                "Buildings & other": 1.0749711152,
+                "Chemicals": 2.1803284542,
+                "Coal mining": 0.5047280731,
+                "Industry fuel use": 1.2427025927,
+                "Livestock": 0.535338218,
+                "Minerals": 1.165058068,
+                "Oil & gas fugitive": 1.7720120532,
+                "Other agriculture": 0.6323683937,
+                "Other energy industries": 2.1204727226,
+                "Other industrial processes/products": 1.2812628633,
+                "Other transport": 0.7324996892,
+                "Power & heat": 1.162984245,
+                "Rice": 0.3749711172,
+                "Road transport": 1.0299157494,
+                "Soils": 0.6996798109,
+                "Waste": 0.6964887415,
+                "Other": 1.8425247146
+            },
+            "summary": "Chemicals (2.18x), Other energy industries (2.12x)"
+        },
+        "macro_domain_shares": {
+            "Power & Energy": 0.3438574221,
+            "Industry": 0.1882380378,
+            "Transport": 0.1963358592,
+            "Agriculture": 0.1308111315,
+            "Buildings & Waste": 0.1407575495
+        },
+        "macro_elevation_ratios": {
+            "Power & Energy": 1.2409248759,
+            "Industry": 1.333551491,
+            "Transport": 1.001990784,
+            "Agriculture": 0.5762400003,
+            "Buildings & Waste": 0.8864214747
+        },
+        "global_macro_domain_shares": {
+            "Power & Energy": 0.2770976945,
+            "Industry": 0.1411554327,
+            "Transport": 0.1959457735,
+            "Agriculture": 0.227008072,
+            "Buildings & Waste": 0.1587930273
+        },
+        "selected_macro_domains": [
+            "Power & Energy",
+            "Industry"
         ]
     },
     "2": {
         "cluster_id": 2,
-        "archetype_name": "Rice & Coal mining-Intensive",
+        "name": "Agriculture-Dominant Economies",
+        "archetype_name": "Agriculture-Dominant Economies",
         "country_count": 73,
         "outlier_flag": "Standard archetype",
         "is_specialised_outlier_type": false,
@@ -246,6 +360,61 @@
             "Bolivia",
             "Bhutan",
             "Botswana"
+        ],
+        "distinguishing_subsectors": {
+            "top_elevated_subsectors": [
+                "Rice",
+                "Coal mining"
+            ],
+            "top_elevation_ratios": {
+                "Rice": 2.4067751568,
+                "Coal mining": 2.0269407299
+            },
+            "elevation_ratios": {
+                "Aviation (domestic)": 0.2996326796,
+                "Buildings & other": 0.8454457023,
+                "Chemicals": 0.0201245521,
+                "Coal mining": 2.0269407299,
+                "Industry fuel use": 0.6531738533,
+                "Livestock": 1.8601320971,
+                "Minerals": 1.1408270949,
+                "Oil & gas fugitive": 0.5463605312,
+                "Other agriculture": 1.7057581486,
+                "Other energy industries": 0.0659227636,
+                "Other industrial processes/products": 0.8346857262,
+                "Other transport": 0.484661721,
+                "Power & heat": 0.4785919059,
+                "Rice": 2.4067751568,
+                "Road transport": 0.6998019551,
+                "Soils": 1.7108976852,
+                "Waste": 1.2591404717,
+                "Other": 0.4685280403
+            },
+            "summary": "Rice (2.41x), Coal mining (2.03x)"
+        },
+        "macro_domain_shares": {
+            "Power & Energy": 0.1796287667,
+            "Industry": 0.1019741183,
+            "Transport": 0.132483667,
+            "Agriculture": 0.4189366724,
+            "Buildings & Waste": 0.1669767756
+        },
+        "macro_elevation_ratios": {
+            "Power & Energy": 0.6482506722,
+            "Industry": 0.7224243254,
+            "Transport": 0.676124137,
+            "Agriculture": 1.8454703778,
+            "Buildings & Waste": 1.051537202
+        },
+        "global_macro_domain_shares": {
+            "Power & Energy": 0.2770976945,
+            "Industry": 0.1411554327,
+            "Transport": 0.1959457735,
+            "Agriculture": 0.227008072,
+            "Buildings & Waste": 0.1587930273
+        },
+        "selected_macro_domains": [
+            "Agriculture"
         ]
     }
 }

@@ -113,16 +113,19 @@ function buildDynamicArchetypeConfig(archetypesData) {
     const cid = parseInt(cidStr, 10);
     const meta = archetypesData[cidStr] || {};
     const pal = PALETTE[cid % PALETTE.length];
-    const elevated = meta.top_elevated_subsectors || meta.top_elevated_sectors || [];
+    const displayName = meta.name || meta.archetype_name || `Cluster ${cid}`;
+    const elevated = meta.distinguishing_subsectors?.top_elevated_subsectors || meta.top_elevated_subsectors || [];
+    const driverSummary = meta.distinguishing_subsectors?.summary || elevated.join(', ');
     ARCHETYPE_CONFIG[cid] = {
       cluster_id: cid,
-      name: meta.archetype_name || `Cluster ${cid}`,
-      shortName: (meta.archetype_name || `Cluster ${cid}`).replace(/-Intensive/g, ''),
+      name: displayName,
+      shortName: displayName,
       color: pal.color,
       bg: pal.bg,
       border: pal.border,
       icon: pal.icon,
-      subtitle: elevated.length ? `Top Elevated: ${elevated.join(' & ')}` : `Cluster ${cid}`,
+      subtitle: driverSummary ? `Key sub-sector drivers: ${driverSummary}` : `Cluster ${cid}`,
+      keyDriversText: driverSummary ? `Key sub-sector drivers: ${driverSummary}` : '',
       country_count: meta.country_count || 0
     };
   });
@@ -520,7 +523,11 @@ function bindTrackABaseline(country) {
   }
 
   const meta = getArchetypeMeta(country.cluster_id);
-  if (badgeText) badgeText.textContent = country.archetype_name || meta.name;
+  if (badgeText) {
+    badgeText.innerHTML =
+      `<span>${escapeHtml(country.archetype_name || meta.name)}</span>` +
+      (meta.keyDriversText ? `<span class="arch-subdrivers-caption" style="display:block; margin-top:2px;">${escapeHtml(meta.keyDriversText)}</span>` : '');
+  }
   if (badgeIcon) badgeIcon.textContent = meta.icon;
   if (badgeEl) {
     badgeEl.style.color = meta.color;
@@ -946,7 +953,9 @@ async function predictNearestArchetype() {
     if (descEl) {
       const distTxt = data.minimum_distance !== undefined ? `CLR Distance: ${Number(data.minimum_distance).toFixed(4)}` : '';
       const ruleTxt = data.xai_decision_rule?.rule_text ? ` · ${data.xai_decision_rule.rule_text}` : '';
-      descEl.textContent = `Cluster ${data.cluster_id} (${distTxt}${ruleTxt})`;
+      descEl.innerHTML =
+        `Cluster ${data.cluster_id} (${escapeHtml(distTxt)}${escapeHtml(ruleTxt)})` +
+        (meta.keyDriversText ? `<span class="arch-subdrivers-caption" style="display:block; margin-top:3px;">${escapeHtml(meta.keyDriversText)}</span>` : '');
     }
 
     if (probsEl && Array.isArray(data.top3_gmm_probabilities)) {
@@ -989,14 +998,21 @@ function renderAccordions() {
     const pctGlobal = ((count / Math.max(1, state.countries.length)) * 100).toFixed(1);
 
     const centroid = meta.centroid_proportions || {};
+    const macroShares = meta.macro_domain_shares || {};
+    const macroRatios = meta.macro_elevation_ratios || {};
     const elevRatios = meta.elevation_ratios || {};
     const elevated = meta.top_elevated_subsectors || [];
 
-    const topCentroidStr = Object.entries(centroid)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([sec, val]) => `${escapeHtml(sec)}: ${(val * 100).toFixed(1)}%`)
-      .join(' · ');
+    const macroSummaryStr = Object.keys(macroShares).length
+      ? Object.entries(macroShares)
+          .sort((a, b) => b[1] - a[1])
+          .map(([dom, val]) => `${escapeHtml(dom)}: ${(val * 100).toFixed(1)}% (${Number(macroRatios[dom] || 0).toFixed(2)}x)`)
+          .join(' · ')
+      : Object.entries(centroid)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([sec, val]) => `${escapeHtml(sec)}: ${(val * 100).toFixed(1)}%`)
+          .join(' · ');
 
     // Linked roadmap pathways from /api/xai diagnostics
     const diag = state.archetypeDiagnostics[String(cid)] || {};
@@ -1026,8 +1042,8 @@ function renderAccordions() {
             <span class="material-symbols-outlined">${cfg.icon}</span>
           </div>
           <div>
-            <h3 class="arch-acc-name">Cluster ${cid}: ${escapeHtml(meta.archetype_name)}</h3>
-            <span class="arch-acc-subtitle" style="color: ${cfg.color};">${escapeHtml(cfg.subtitle)} · <strong>${count} Sovereign Nations</strong> (${pctGlobal}%)</span>
+            <h3 class="arch-acc-name">Cluster ${cid}: ${escapeHtml(cfg.name)}</h3>
+            <span class="arch-acc-subtitle" style="color: ${cfg.color};"><strong>${count} Sovereign Nations</strong> (${pctGlobal}%) · <span class="arch-subdrivers-caption">${escapeHtml(cfg.keyDriversText)}</span></span>
           </div>
         </div>
         <span class="material-symbols-outlined arch-acc-chevron">expand_more</span>
@@ -1036,18 +1052,18 @@ function renderAccordions() {
       <div class="arch-acc-body">
         <div class="arch-acc-stats-row">
           <div class="arch-acc-stat">
-            <span class="arch-acc-stat-lbl">Top Centroid Proportions (18-Subsector Space)</span>
-            <div style="font-size: 11.5px; font-family: monospace; color: #e4e4e7; margin-top: 5px; line-height: 1.5;">
-              ${topCentroidStr}
+            <span class="arch-acc-stat-lbl">5 Macro-Domain Centroid Shares (Elevation vs. Global Mean)</span>
+            <div style="font-size: 11.5px; font-family: monospace; color: #e4e4e7; margin-top: 5px; line-height: 1.55;">
+              ${macroSummaryStr}
             </div>
           </div>
           <div class="arch-acc-stat">
-            <span class="arch-acc-stat-lbl">Primary Elevated Sub-Sectors (vs. Global Mean)</span>
-            <div style="font-size: 12.5px; font-weight: 600; color: ${cfg.color}; margin-top: 5px;">
-              ${elevated.map((s) => `${escapeHtml(s)} (${Number(elevRatios[s] || 0).toFixed(2)}x)`).join(' · ') || '--'}
+            <span class="arch-acc-stat-lbl">Granular Sub-Sector Detail</span>
+            <div class="arch-subdrivers-caption" style="font-size: 12px; margin-top: 5px;">
+              Key sub-sector drivers: ${elevated.map((s) => `${escapeHtml(s)} (${Number(elevRatios[s] || 0).toFixed(2)}x)`).join(' · ') || '--'}
             </div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 4px;">
-              Largest absolute centroid share: <strong>${escapeHtml(meta.largest_absolute_share_sector || '--')}</strong> (${(Number(meta.largest_absolute_share_value || 0) * 100).toFixed(2)}%)
+              Largest absolute sub-sector share: <strong>${escapeHtml(meta.largest_absolute_share_sector || '--')}</strong> (${(Number(meta.largest_absolute_share_value || 0) * 100).toFixed(2)}%)
             </div>
           </div>
         </div>
@@ -1112,7 +1128,7 @@ function renderWorldChoropleth() {
       .map((cid) => {
         const cfg = getArchetypeMeta(cid);
         const cnt = state.archetypesData[String(cid)]?.country_count || state.countries.filter((c) => c.cluster_id === cid).length;
-        return `<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: ${cfg.color}; display: inline-block;"></span>Cluster ${cid}: ${escapeHtml(cfg.shortName)} (${cnt})</span>`;
+        return `<span style="display: inline-flex; flex-direction: column; gap: 2px;"><span style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: #f4f4f5;"><span style="width: 10px; height: 10px; border-radius: 50%; background: ${cfg.color}; display: inline-block;"></span>Cluster ${cid}: ${escapeHtml(cfg.name)} (${cnt})</span><span class="arch-subdrivers-caption" style="padding-left: 16px;">${escapeHtml(cfg.keyDriversText)}</span></span>`;
       })
       .join('');
   }

@@ -731,21 +731,21 @@
         "hungarian_cluster_alignment": [
             {
                 "edgar_cluster": 0,
-                "edgar_archetype": "Aviation (domestic) & Other transport-Intensive",
+                "edgar_archetype": "Transport-Led Economies",
                 "owid_cluster": 1,
                 "owid_archetype": "Transport & Agriculture-Intensive",
                 "shared_countries": 12
             },
             {
                 "edgar_cluster": 1,
-                "edgar_archetype": "Chemicals & Other energy industries-Intensive",
+                "edgar_archetype": "Power & Industry-Oriented Economies",
                 "owid_cluster": 4,
                 "owid_archetype": "Manufacturing and construction & Other fuel combustion-Intensive",
                 "shared_countries": 75
             },
             {
                 "edgar_cluster": 2,
-                "edgar_archetype": "Rice & Coal mining-Intensive",
+                "edgar_archetype": "Agriculture-Dominant Economies",
                 "owid_cluster": 0,
                 "owid_archetype": "Other fuel combustion & Aviation and shipping-Intensive",
                 "shared_countries": 19
@@ -756,15 +756,15 @@
             "row_labels": [
                 {
                     "cluster_id": 0,
-                    "archetype_name": "Aviation (domestic) & Other transport-Intensive"
+                    "archetype_name": "Transport-Led Economies"
                 },
                 {
                     "cluster_id": 1,
-                    "archetype_name": "Chemicals & Other energy industries-Intensive"
+                    "archetype_name": "Power & Industry-Oriented Economies"
                 },
                 {
                     "cluster_id": 2,
-                    "archetype_name": "Rice & Coal mining-Intensive"
+                    "archetype_name": "Agriculture-Dominant Economies"
                 }
             ],
             "column_axis": "OWID K-Means (k=5) (k=5)",

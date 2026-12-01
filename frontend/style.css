@@ -4421,3 +4421,10 @@ summary::-webkit-details-marker {
   color: #e4e4e7;
   font-size: 11px;
 }
+
+.arch-subdrivers-caption {
+  font-size: 11px;
+  font-weight: 400;
+  color: #94a3b8;
+  line-height: 1.35;
+}
