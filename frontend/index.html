@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Global Carbon Emission Archetypes · Sub-Sector Dashboard</title>
+  <title>Global Carbon Emission Archetypes · Dashboard</title>
 
   <!-- Typography: Inter & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -20,25 +20,30 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261130_v5"/>
+  <link rel="stylesheet" href="style.css?v=20261202_v20"/>
 </head>
 
 <body>
   <div class="app-container">
 
     <!-- ====================================================================
-         Sidebar Navigation
+         Sidebar Navigation (6 Tabs)
          ==================================================================== -->
     <aside class="sidebar">
       <div class="brand-header">
         <h1 class="brand-title">Global Carbon Archetypes</h1>
-        <p class="brand-subtitle">18-Subsector Simplex CLR & Unsupervised ML</p>
+        <p class="brand-subtitle">Global Emissions Archetypes · 213 Countries</p>
       </div>
 
       <nav class="sidebar-nav">
         <button class="nav-item active" data-target="section-home">
-          <span class="material-symbols-outlined">dashboard</span>
-          <span>Home / Archetypes</span>
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" data-target="section-archetypes">
+          <span class="material-symbols-outlined">tune</span>
+          <span>Archetypes</span>
         </button>
 
         <button class="nav-item" data-target="section-similar">
@@ -64,7 +69,7 @@
 
       <div class="sidebar-footer" id="sidebar-provenance-footer">
         <p><strong>EDGAR AR5 GHG Inventory</strong></p>
-        <p id="sidebar-prov-stats">Connecting to API...</p>
+        <p id="sidebar-prov-stats">213 Countries · 18 Sub-Sectors</p>
       </div>
     </aside>
 
@@ -86,45 +91,122 @@
         </div>
 
         <!-- ================================================================
-             SECTION 1: Home / Archetypes
+             SECTION 1: Home (Plain-English Welcome & Archetype Showcase)
              ================================================================ -->
         <section id="section-home" class="dashboard-section active">
 
-          <!-- "How Reliable Are These Archetypes?" Reliability Panel -->
-          <div class="reliability-panel" id="reliability-panel">
-            <div class="reliability-header">
-              <h3 class="reliability-title">
-                <span class="material-symbols-outlined" style="color: var(--accent-emerald);">verified_user</span>
-                <span>How Reliable Are These Archetypes?</span>
-              </h3>
-              <span id="reliability-status-pill" class="badge" style="background: rgba(16, 185, 129, 0.16); color: #34d399; padding: 4px 10px; font-size: 11px;">
-                --
-              </span>
+          <!-- Open Editorial Hero -->
+          <header class="home-hero-open">
+            <div class="home-hero-badge">
+              <span class="material-symbols-outlined" style="font-size: 14px;">eco</span>
+              <span>GLOBAL CARBON PROFILES</span>
             </div>
-            <div class="reliability-metrics-grid">
-              <div class="reliability-metric-chip">
-                <span class="reliability-metric-lbl">Bootstrap ARI Mean (100 runs)</span>
-                <span class="reliability-metric-val" id="rel-ari-mean">--</span>
-              </div>
-              <div class="reliability-metric-chip">
-                <span class="reliability-metric-lbl">Bootstrap ARI 5th Percentile</span>
-                <span class="reliability-metric-val" id="rel-ari-p5">--</span>
-              </div>
-              <div class="reliability-metric-chip">
-                <span class="reliability-metric-lbl">Mean Silhouette Score (CLR)</span>
-                <span class="reliability-metric-val" id="rel-sil-score">--</span>
-              </div>
-              <div class="reliability-metric-chip">
-                <span class="reliability-metric-lbl">5-Year Stability (2019–2023)</span>
-                <span class="reliability-metric-val" id="rel-temporal-pct">--</span>
-              </div>
-            </div>
-            <p id="reliability-plain-text" style="font-size: 12.5px; color: #cbd5e1; margin: 0; line-height: 1.5;">
-              Evaluating resampling stability and boundary separation from validation report...
+            <h1 class="home-hero-title">
+              See How Countries Emit,<br/>
+              <span class="home-hero-gradient">Not Just How Much.</span>
+            </h1>
+            <p class="home-hero-desc">
+              Most climate charts only rank who emits the most, which hides what is actually happening on the ground.
             </p>
+            <p class="home-hero-desc">
+              Comparing the mix of 18 everyday activities across 213 countries (from power plants and factories to flights and farmland) reveals three natural <strong>carbon archetypes</strong>. Each one shows what truly drives a nation's footprint, whether it is a small island or an industrial giant.
+            </p>
+
+            <div class="home-hero-metrics-bar" aria-label="Dataset summary metrics">
+              <div class="home-metric-item">
+                <span class="home-metric-val" id="home-stat-countries">213 Countries</span>
+                <span class="home-metric-lbl">Clean 2023 Cohort</span>
+              </div>
+              <span class="home-metric-divider" aria-hidden="true"></span>
+              <div class="home-metric-item">
+                <span class="home-metric-val" id="home-stat-subsectors">18 Sub-Sectors</span>
+                <span class="home-metric-lbl">Everyday Activities</span>
+              </div>
+              <span class="home-metric-divider" aria-hidden="true"></span>
+              <div class="home-metric-item">
+                <span class="home-metric-val" id="home-stat-archetypes">3 Archetypes</span>
+                <span class="home-metric-lbl">Natural Profiles</span>
+              </div>
+              <span class="home-metric-divider" aria-hidden="true"></span>
+              <div class="home-metric-item">
+                <span class="home-metric-val" id="home-stat-stability">--% 5-Yr Stability</span>
+                <span class="home-metric-lbl">2019–2023 Consistency</span>
+              </div>
+            </div>
+
+            <div class="home-hero-cta-row">
+              <button type="button" class="home-cta-primary" data-jump-tab="section-archetypes">
+                <span>Explore Archetypes</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+              </button>
+              <button type="button" class="home-cta-secondary" data-jump-tab="section-similar">
+                <span class="material-symbols-outlined" style="font-size: 17px;">public</span>
+                <span>View Global Map</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- The 3 Global Carbon Archetypes (Editorial Data-Art Headers + Progress Bars + Expandable Know More) -->
+          <div class="home-archetypes-section">
+            <div class="home-section-heading-row">
+              <h3>
+                <span class="material-symbols-outlined" style="color: var(--accent-cyan);">workspaces</span>
+                <span>The 3 Global Carbon Archetypes</span>
+              </h3>
+              <span style="font-size: 12px; color: var(--text-dim);">Expand "Know More" for drivers &amp; representative nations, or inspect an example in the Archetypes workspace</span>
+            </div>
+            <div id="home-archetypes-overview-grid" class="grid-3 home-archetypes-grid"></div>
           </div>
 
-          <!-- Top Bar: Country Selector -->
+          <!-- How It Works (3-Step Visual Strip) -->
+          <div class="home-how-section">
+            <div class="home-section-heading-row">
+              <h3>
+                <span class="material-symbols-outlined" style="color: var(--accent-emerald);">route</span>
+                <span>How It Works</span>
+              </h3>
+              <span style="font-size: 12px; color: var(--text-dim);">Explore each part of the dashboard directly</span>
+            </div>
+            <div class="grid-3">
+              <div class="card how-step-card">
+                <span class="how-step-num">Step 1</span>
+                <h4 class="how-step-title">18 Everyday Emission Sources</h4>
+                <p class="how-step-desc">Each country's 2023 inventory is converted into percentage shares across 18 sub-sectors so small and giant economies share the same scale.</p>
+                <button type="button" class="how-step-link-btn" data-jump-tab="section-similar">
+                  <span>Browse World Map &amp; Rosters</span>
+                  <span class="material-symbols-outlined" style="font-size: 15px;">arrow_forward</span>
+                </button>
+              </div>
+              <div class="card how-step-card">
+                <span class="how-step-num">Step 2</span>
+                <h4 class="how-step-title">Size-Free Structural Grouping</h4>
+                <p class="how-step-desc">Log-ratio clustering discovers 3 natural country archetypes and lets you compare equal national reduction targets across different economic mixes.</p>
+                <button type="button" class="how-step-link-btn" data-jump-tab="section-equivalence">
+                  <span>Open Equivalence Engine</span>
+                  <span class="material-symbols-outlined" style="font-size: 15px;">arrow_forward</span>
+                </button>
+              </div>
+              <div class="card how-step-card">
+                <span class="how-step-num">Step 3</span>
+                <h4 class="how-step-title">Explainable Profiles &amp; Comparisons</h4>
+                <p class="how-step-desc">Every grouping is tested across 108 models, 100 bootstrap resamples, OWID cross-checks, and 5 plain IF-THEN decision rules.</p>
+                <button type="button" class="how-step-link-btn" data-jump-tab="section-evaluation">
+                  <span>Inspect Model Validation</span>
+                  <span class="material-symbols-outlined" style="font-size: 15px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ================================================================
+             SECTION 2: Archetypes Workspace (Country Inspector + What-If Simulator)
+             ================================================================ -->
+        <section id="section-archetypes" class="dashboard-section">
+
+          <!-- Country Selector -->
           <div class="top-bar-card">
             <div class="country-selector-row">
               <div>
@@ -132,17 +214,15 @@
                   <span class="material-symbols-outlined" style="color: var(--accent-orange)">public</span>
                   <span>Inspect a Sovereign Nation</span>
                 </h2>
-                <p class="card-desc" id="home-country-count-desc" style="margin-bottom: 0;">Search or select any clustered nation in the 18-subsector cohort.</p>
+                <p class="card-desc" id="home-country-count-desc" style="margin-bottom: 0;">Search or select any of the 213 countries to inspect its emissions profile.</p>
               </div>
 
-              <!-- Searchable Dropdown Wrap -->
               <div class="searchable-select-wrap">
                 <input type="text" id="country-search-input" class="search-input" placeholder="Search nation (e.g. China, USA, Kenya, Cyprus)..." autocomplete="off"/>
                 <div id="country-search-results" class="search-results-dropdown"></div>
               </div>
             </div>
 
-            <!-- Quick Preset Pills -->
             <div class="preset-pills-row">
               <span class="preset-pill-label">Quick Select:</span>
               <button class="preset-pill active" data-code="CHN">China</button>
@@ -157,109 +237,107 @@
             </div>
           </div>
 
-          <!-- Two Tracks: Track A (Static Baseline) & Track B (18-Subsector Simulator) -->
-          <div class="grid-2">
+          <!-- Two Tracks: Track A (Country Profile) & Track B (Live What-If Simulator) -->
+          <div class="grid-2 home-tracks-grid">
 
-            <!-- TRACK A: Empirical Baseline -->
+            <!-- TRACK A -->
             <div class="card" id="track-a-card">
               <div class="track-header">
                 <div>
-                  <h3 class="card-title">Track A: Empirical Baseline</h3>
-                  <p class="card-desc" style="margin-bottom: 0;">Static 18-subsector emissions footprint from EDGAR 2023.</p>
+                  <h3 class="card-title">Country Emissions Breakdown</h3>
+                  <p class="card-desc" style="margin-bottom: 0;">2023 national emissions across 18 everyday activities.</p>
                 </div>
-                <span class="track-badge static">Static Ground Truth</span>
+                <span class="track-badge static">COUNTRY PROFILE (2023)</span>
               </div>
 
-              <!-- Country Profile Summary -->
+              <!-- Stacked 3-Row Country Profile Header -->
               <div class="country-profile-card">
-                <div style="flex: 1;">
+                <div class="country-profile-row1">
                   <div class="country-profile-name">
                     <span id="baseline-country-name">--</span>
                     <span id="baseline-country-code" class="country-profile-code">--</span>
-                    <span id="baseline-stability-badge" class="stability-pill stable" style="margin-left: 8px; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600;">Stability: --%</span>
                   </div>
-                  <div class="country-profile-emissions">
-                    18-Subsector Modeled Total: <span id="baseline-total-emissions">-- Mt CO₂e/yr</span>
-                  </div>
-                  <div id="baseline-reconciliation-box" style="font-size: 11.5px; color: var(--text-dim); margin-top: 4px; line-height: 1.4;"></div>
-                  <div id="global-stability-caption" style="font-size: 11px; color: var(--accent-emerald); margin-top: 4px;"></div>
+                  <span id="baseline-stability-badge" class="stability-pill stable" style="font-size: 11px; padding: 3px 10px; border-radius: 99px; font-weight: 600;">--% Stable Match</span>
                 </div>
 
-                <div id="baseline-archetype-badge" class="archetype-badge">
-                  <span class="material-symbols-outlined" id="baseline-badge-icon">domain</span>
-                  <span id="baseline-badge-text">--</span>
+                <div class="country-profile-row2">
+                  <div id="baseline-archetype-badge" class="archetype-badge" style="width: 100%; justify-content: flex-start;">
+                    <span class="material-symbols-outlined" id="baseline-badge-icon">domain</span>
+                    <span id="baseline-badge-text">--</span>
+                  </div>
+                </div>
+
+                <div class="country-profile-row3">
+                  <div class="country-profile-emissions">
+                    Annual Emissions (2023): <span id="baseline-total-emissions">-- Mt CO₂e</span>
+                  </div>
+                  <div id="baseline-reconciliation-box" style="font-size: 11.5px; color: var(--text-dim); line-height: 1.4;"></div>
                 </div>
               </div>
 
-              <!-- Soft GMM Membership + Top-3 Nearest CLR Neighbors -->
+              <!-- Archetype Match Confidence & Most Similar Countries -->
               <div class="track-a-extra-grid">
                 <div class="track-a-subcard">
-                  <span class="track-a-subcard-title">GMM Soft Membership Probabilities</span>
+                  <span class="track-a-subcard-title">ARCHETYPE MATCH CONFIDENCE</span>
                   <div id="track-a-gmm-probs"></div>
                 </div>
                 <div class="track-a-subcard">
-                  <span class="track-a-subcard-title">Top-3 Nearest CLR Neighbors (Click to Inspect)</span>
+                  <span class="track-a-subcard-title">MOST SIMILAR COUNTRIES (CLICK TO INSPECT)</span>
                   <div id="track-a-neighbors" class="nn-chips-wrap"></div>
                 </div>
               </div>
 
-              <!-- Country Chart (Top 8 Elevated Radar / All 18 Horizontal Bar Toggle) -->
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-                <span style="font-size: 12px; color: var(--text-dim);" id="track-a-chart-subtitle">Top 8 Elevated Sub-Sectors vs. Global Mean</span>
+              <!-- Chart Toggle: Radar (Top 8) | Bar (All 18) -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; flex-wrap: wrap; gap: 8px;">
+                <span class="track-a-chart-title" id="track-a-chart-subtitle">Top 8 Standout Sub-Sectors (% Share)</span>
                 <div class="chart-toggle-group" id="track-a-chart-toggle">
                   <button type="button" class="chart-toggle-btn active" data-mode="radar">Radar (Top 8)</button>
                   <button type="button" class="chart-toggle-btn" data-mode="bar">Bar (All 18)</button>
                 </div>
               </div>
-              <div class="radar-container" style="height: 310px;">
+              <p id="track-a-chart-note" class="track-a-chart-note"></p>
+              <div class="radar-container" id="track-a-chart-wrap" style="height: 380px;">
                 <canvas id="baseline-radar-chart"></canvas>
               </div>
 
-              <!-- Explainable AI (XAI) Card -->
-              <div class="xai-card">
+              <!-- Plain-English XAI Card -->
+              <div class="xai-card" style="margin-top: auto;">
                 <div class="xai-header">
                   <div class="xai-title">
                     <span class="material-symbols-outlined" style="color: var(--accent-orange); font-size: 18px;">psychology</span>
-                    <span>Explainable AI (XAI) Classification</span>
+                    <span>Why Does This Country Fit This Archetype?</span>
                   </div>
 
                   <div class="info-tooltip-wrap">
                     <span class="info-tooltip-btn">i</span>
                     <div class="tooltip-content">
-                      <strong>Pruned Surrogate Tree Rule:</strong>
+                      <strong>Decision Tree Rule:</strong>
                       <code id="xai-math-rule">--</code>
                       <p id="xai-cv-caption" style="margin-top: 6px; font-size: 11px; color: #a1a1aa;"></p>
                     </div>
                   </div>
                 </div>
 
-                <h4 class="xai-subheading">Why this archetype?</h4>
-                <p id="xai-plain-rule" class="xai-explanation-text"></p>
-                <div id="xai-inline-rule-pill" style="font-size: 11px; font-family: monospace; color: #cbd5e1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 7px 10px; margin-top: 8px;"></div>
-              </div>
-
-              <!-- Decarbonization Roadmaps (Always Visible) -->
-              <div style="margin-top: 14px;">
-                <h4 class="card-title" style="font-size: 14px; margin-bottom: 8px;">
-                  <span class="material-symbols-outlined" style="color: var(--accent-emerald); font-size: 18px;">alt_route</span>
-                  <span>Linked Decarbonization Roadmaps (Baseline)</span>
-                </h4>
-                <div class="policy-descriptive-banner">
-                  <span class="material-symbols-outlined" style="font-size: 15px;">info</span>
-                  <span>Policy hints are descriptive structural associations derived from elevated sub-sectors, not causal prescriptions.</span>
-                </div>
-                <div id="baseline-roadmap-container" class="roadmap-pathway-grid"></div>
+                <div id="xai-plain-rule" class="xai-explanation-text" style="margin-top: 8px;"></div>
+                <p id="xai-key-signal" class="xai-key-signal"></p>
+                <details class="xai-rule-details">
+                  <summary class="xai-rule-summary">
+                    <span>View exact model rule</span>
+                    <span class="material-symbols-outlined xai-rule-chev">expand_more</span>
+                  </summary>
+                  <code id="xai-inline-rule-code" class="xai-rule-code">--</code>
+                </details>
               </div>
             </div>
 
-            <!-- TRACK B: 18-Subsector What-If Simulator -->
+            <!-- TRACK B -->
             <div class="card" id="track-b-card">
               <div class="track-header">
                 <div>
-                  <h3 class="card-title">Track B: 18-Subsector What-If Simulator</h3>
-                  <p class="card-desc" style="margin-bottom: 0;">Adjust any of the 18 active sub-sectors; remaining shares rebalance cleanly to 100% and call pure-NumPy CLR inference.</p>
+                  <h3 class="card-title">What-If Emissions Simulator</h3>
+                  <p class="card-desc" style="margin-bottom: 0;">Move any slider to see how shifting a country's sector mix changes its predicted archetype.</p>
                 </div>
-                <span class="track-badge dynamic">18D Simplex Inference</span>
+                <span class="track-badge dynamic">LIVE WHAT-IF SIMULATOR</span>
               </div>
 
               <!-- Load Country Preset Dropdown -->
@@ -273,14 +351,12 @@
               </div>
 
               <!-- Grouped 18 Sub-Sector Sliders -->
-              <div id="track-b-subsector-groups" class="subsector-groups-grid">
-                <!-- Dynamically generated for all 18 protocol sub-sectors -->
-              </div>
+              <div id="track-b-subsector-groups" class="subsector-groups-grid"></div>
 
               <!-- Proportions Visualizer Bar -->
               <div class="proportions-bar-wrap" style="margin-top: 12px;">
                 <div class="proportions-bar-header">
-                  <span>18-Subsector Simplex Balance</span>
+                  <span>Total Sector Mix (Auto-balances to 100%)</span>
                   <span id="slider-sum-text" style="color: var(--accent-emerald)">100.0%</span>
                 </div>
                 <div class="proportions-bar" id="track-b-macro-bar">
@@ -299,10 +375,10 @@
                     <span class="material-symbols-outlined">bolt</span>
                   </div>
                   <div style="flex: 1;">
-                    <span class="predicted-title-label">Predicted Archetype (Pure-NumPy CLR Nearest Centroid)</span>
+                    <span class="predicted-title-label">PREDICTED ARCHETYPE</span>
                     <div id="predicted-archetype-name" class="predicted-archetype-name">--</div>
                     <p id="predicted-transition-desc" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
-                      Adjust sliders or load a country preset to evaluate CLR distance &amp; GMM membership.
+                      Adjust any slider or load a country preset to see the closest archetype match.
                     </p>
                   </div>
                 </div>
@@ -311,6 +387,55 @@
             </div>
 
           </div>
+
+          <!-- Full-Width Decarbonization Roadmaps Panel (Eliminates Empty Space Under Track B) -->
+          <div class="card" id="home-roadmaps-card" style="margin-top: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+              <h3 class="card-title" style="margin-bottom: 0;">
+                <span class="material-symbols-outlined" style="color: var(--accent-emerald);">alt_route</span>
+                <span id="roadmaps-card-heading">Common Reduction Roadmaps for This Profile</span>
+              </h3>
+              <span style="font-size: 12px; color: var(--text-dim);" id="roadmaps-card-sub">Strategies aligned with this archetype's elevated sub-sectors</span>
+            </div>
+            <div class="policy-descriptive-banner">
+              <span class="material-symbols-outlined" style="font-size: 15px;">info</span>
+              <span>Note: These roadmaps highlight common reduction strategies for this profile—not guaranteed policy outcomes.</span>
+            </div>
+            <div id="baseline-roadmap-container" class="roadmap-pathway-grid"></div>
+          </div>
+
+          <!-- Reliability Panel (Bottom of Archetypes Tab) -->
+          <div class="reliability-panel" id="reliability-panel" style="margin-top: 22px; margin-bottom: 0;">
+            <div class="reliability-header">
+              <h3 class="reliability-title">
+                <span class="material-symbols-outlined" style="color: var(--accent-emerald);">verified_user</span>
+                <span>How Reliable Are These Archetypes?</span>
+              </h3>
+              <span id="reliability-status-pill" class="badge" style="background: rgba(16, 185, 129, 0.16); color: #34d399; padding: 4px 10px; font-size: 11px;">
+                --
+              </span>
+            </div>
+            <div class="reliability-metrics-grid">
+              <div class="reliability-metric-chip">
+                <span class="reliability-metric-lbl">Resampling Consistency (ARI Mean)</span>
+                <span class="reliability-metric-val" id="rel-ari-mean">--</span>
+              </div>
+              <div class="reliability-metric-chip">
+                <span class="reliability-metric-lbl">ARI 5th Percentile</span>
+                <span class="reliability-metric-val" id="rel-ari-p5">--</span>
+              </div>
+              <div class="reliability-metric-chip">
+                <span class="reliability-metric-lbl">Separation Score (Silhouette)</span>
+                <span class="reliability-metric-val" id="rel-sil-score">--</span>
+              </div>
+              <div class="reliability-metric-chip">
+                <span class="reliability-metric-lbl">5-Year Stability (2019–2023)</span>
+                <span class="reliability-metric-val" id="rel-temporal-pct">--</span>
+              </div>
+            </div>
+            <p id="reliability-plain-text" style="font-size: 12.5px; color: #cbd5e1; margin: 0; line-height: 1.5;"></p>
+          </div>
+
         </section>
 
 
@@ -322,25 +447,25 @@
             <span class="section-tag">Archetype Directory</span>
             <h2 class="section-title">Countries with Similar Archetypes</h2>
             <p class="section-desc" id="similar-section-desc">
-              Explore the 3 structural archetypes discovered across the 213 clean sovereign cohort. Click any country chip to inspect it in Track A.
+              See which countries share a similar emissions profile. Click any country to inspect it.
             </p>
           </div>
 
           <!-- World Choropleth Map -->
-          <div class="card map-card" style="margin-bottom: 24px;">
-            <div class="map-card-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;">
+          <div class="card map-card">
+            <div class="map-card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 12px;">
               <div>
                 <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
                   <span class="material-symbols-outlined" style="color: var(--accent-emerald);">public</span>
                   <span id="choropleth-title">Global Sovereign Archetype Distribution</span>
                 </h3>
                 <p class="card-desc" id="choropleth-desc" style="margin-bottom: 0;">
-                  Choropleth map colored by winning K-Means (k=3) structural archetypes.
+                  Hover over any country to view its archetype, or expand a group below to browse all nations.
                 </p>
               </div>
-              <div class="map-legend-row" id="choropleth-legend-row" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 12px;"></div>
+              <div class="map-legend-row" id="choropleth-legend-row"></div>
             </div>
-            <div id="choropleth-map-container" style="width: 100%; height: 460px; border-radius: var(--radius-md, 8px); overflow: hidden; background: #09090f; border: 1px solid rgba(255, 255, 255, 0.06);"></div>
+            <div id="choropleth-map-container"></div>
           </div>
 
           <!-- Dark-Mode Accordion Group for all 3 Archetypes -->
@@ -354,14 +479,13 @@
         <section id="section-equivalence" class="dashboard-section">
           <div class="section-header-row">
             <div class="section-header-main">
-              <span class="section-tag">Descriptive Baseline Accounting</span>
+              <span class="section-tag">Baseline Effort Comparison</span>
               <h2 class="section-title">Equivalence Comparison Engine</h2>
               <p class="section-desc" id="equiv-section-desc">
-                Select three countries spanning all 3 distinct archetypes (Cluster 0, Cluster 1, and Cluster 2) to compare implied dominant sub-sector reduction percentages for an equal national percentage target.
+                Compare how an equal national emissions reduction target (X%) translates across three countries—one from each carbon archetype. Each country's required cut is measured in its defining archetype sector (Transport, Power &amp; Industry, or Agriculture) and benchmarked against the country that achieves the target with the smallest sectoral cut.
               </p>
             </div>
 
-            <!-- Top-Right Dropdown Menu for Benchmark Leaderboard -->
             <div class="benchmark-dropdown-wrapper">
               <details class="benchmark-dropdown-accordion" id="benchmark-dropdown-menu">
                 <summary class="benchmark-dropdown-toggle">
@@ -375,8 +499,8 @@
                 <div class="benchmark-dropdown-panel">
                   <div class="dropdown-panel-header">
                     <div>
-                      <h4 class="dropdown-panel-title">Lowest Modeled Emissions (Mt CO₂e/yr) per Archetype</h4>
-                      <p class="dropdown-panel-desc">Smallest total modeled inventory footprint within each of the 3 structural archetypes.</p>
+                      <h4 class="dropdown-panel-title">Lowest Total Footprint in Each Archetype (Mt CO₂e/yr)</h4>
+                      <p class="dropdown-panel-desc">Smallest modeled 18-subsector total emissions in each archetype.</p>
                     </div>
                   </div>
                   <div id="benchmark-leaderboard-list" class="benchmark-list"></div>
@@ -385,92 +509,99 @@
             </div>
           </div>
 
-          <!-- Methodological Notice Banner -->
-          <div class="academic-callout-banner">
-            <span class="material-symbols-outlined" style="font-size: 20px; color: var(--accent-blue, #3b82f6); flex-shrink: 0; margin-top: 1px;">info</span>
-            <div>
-              <strong style="color: #93c5fd;">Methodological Scope (Descriptive, Not Causal):</strong>
-              This cross-archetype comparison is strictly <strong>descriptive, not causal</strong>. It evaluates arithmetic baseline shares under identical percentage reduction targets without modeling abatement marginal cost curves, capital turnover, or trade leakage.
-            </div>
-          </div>
-
-          <!-- Suggested Valid 3-Archetype Triad Scenarios (Cluster 0 · Cluster 1 · Cluster 2) -->
           <div class="suggested-scenarios-row">
-            <span class="preset-pill-label">3-Archetype Triads (C0 · C1 · C2):</span>
+            <span class="preset-pill-label">3-Archetype Triads:</span>
             <button class="suggested-scenario-btn" data-scenario="0" type="button">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-orange)">public</span>
-              <span>Triad 1: ABW (C0) · USA (C1) · AFG (C2)</span>
+              <span>Aruba · United States · Afghanistan</span>
             </button>
             <button class="suggested-scenario-btn" data-scenario="1" type="button">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-purple)">factory</span>
-              <span>Triad 2: CYP (C0) · CHN (C1) · VNM (C2)</span>
+              <span>Cyprus · China · Viet Nam</span>
             </button>
             <button class="suggested-scenario-btn" data-scenario="2" type="button">
               <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent-cyan)">alt_route</span>
-              <span>Triad 3: BHS (C0) · DEU (C1) · KEN (C2)</span>
+              <span>Bahamas · Germany · Kenya</span>
             </button>
           </div>
 
-          <!-- 3 Country Selectors Grouped by Cluster 0, 1, 2 -->
           <div class="comparison-slots-grid">
             <div class="compare-slot" id="compare-slot-1">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-1">Country 1 (Slot A)</label>
-                <span class="slot-benchmark-badge" id="slot-badge-1" style="display: none;">Lowest Cut</span>
+                <label class="compare-slot-label" for="compare-country-1">Transport-Led Slot</label>
+                <span class="slot-benchmark-badge" id="slot-badge-1" style="display: none;">Benchmark (1.00×)</span>
               </div>
               <select id="compare-country-1" class="compare-dropdown"></select>
+              <span id="slot-arch-label-1" class="compare-slot-arch">--</span>
             </div>
             <div class="compare-slot" id="compare-slot-2">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-2">Country 2 (Slot B)</label>
-                <span class="slot-benchmark-badge" id="slot-badge-2" style="display: none;">Lowest Cut</span>
+                <label class="compare-slot-label" for="compare-country-2">Power &amp; Industry Slot</label>
+                <span class="slot-benchmark-badge" id="slot-badge-2" style="display: none;">Benchmark (1.00×)</span>
               </div>
               <select id="compare-country-2" class="compare-dropdown"></select>
+              <span id="slot-arch-label-2" class="compare-slot-arch">--</span>
             </div>
             <div class="compare-slot" id="compare-slot-3">
               <div class="compare-slot-header">
-                <label class="compare-slot-label" for="compare-country-3">Country 3 (Slot C)</label>
-                <span class="slot-benchmark-badge" id="slot-badge-3" style="display: none;">Lowest Cut</span>
+                <label class="compare-slot-label" for="compare-country-3">Agriculture-Dominant Slot</label>
+                <span class="slot-benchmark-badge" id="slot-badge-3" style="display: none;">Benchmark (1.00×)</span>
               </div>
               <select id="compare-country-3" class="compare-dropdown"></select>
+              <span id="slot-arch-label-3" class="compare-slot-arch">--</span>
             </div>
           </div>
 
-          <!-- HTTP 400 Structural Diversity Violation Banner -->
           <div id="equiv-alert-banner" class="equiv-alert-banner hidden">
             <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
             <span id="equiv-alert-msg">Selected countries must belong to 3 distinct archetypes.</span>
           </div>
 
-          <!-- Symmetry / Equity Disparity Meter with Explicit Formula -->
-          <div class="quality-meter-card">
-            <div class="quality-meter-top">
-              <span class="quality-meter-title">
-                Effort Symmetry Meter
-                <span style="font-size: 11px; color: var(--text-dim); font-weight: 400;">
-                  (Formula: Effort Ratio = Min Cut / Max Cut · Equity Disparity = Max Cut / Min Cut)
-                </span>
-              </span>
-              <span id="quality-status-badge" class="quality-status-badge" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);">
-                --
-              </span>
+          <!-- STEP 1: Match & Benchmark Verdict Card (3 Balanced Columns) -->
+          <div class="match-verdict-card" id="match-verdict-card">
+            <!-- Col 1: Benchmark Country -->
+            <div class="verdict-col-status">
+              <span class="verdict-eyebrow">BENCHMARK COUNTRY</span>
+              <div class="verdict-title-row">
+                <span class="material-symbols-outlined verdict-status-icon" style="color: #34d399;">workspace_premium</span>
+                <span class="verdict-status-title" id="verdict-benchmark-country" style="color: #ffffff;">--</span>
+              </div>
+              <p class="verdict-status-sub" id="verdict-benchmark-sub">Select 3 distinct archetypes to identify the benchmark country.</p>
             </div>
-            <div class="quality-meter-track">
-              <div id="quality-meter-fill" class="quality-meter-fill"></div>
+
+            <!-- Col 2: Effort Balance (3-Step Indicator) -->
+            <div class="verdict-col-alignment">
+              <span class="verdict-eyebrow">EFFORT BALANCE</span>
+              <div class="verdict-tier-bar" id="verdict-tier-bar" aria-label="Effort balance scale">
+                <span class="verdict-tier-seg" data-tier="uneven">Uneven</span>
+                <span class="verdict-tier-seg" data-tier="moderate">Moderate</span>
+                <span class="verdict-tier-seg" data-tier="balanced">Balanced</span>
+              </div>
+              <p class="verdict-align-sub" id="verdict-align-sub">--</p>
+            </div>
+
+            <!-- Col 3: Highest vs. Lowest -->
+            <div class="verdict-col-gap">
+              <span class="verdict-eyebrow">HIGHEST VS. LOWEST</span>
+              <div class="verdict-gap-num" id="verdict-spread-ratio">--×</div>
+              <div class="verdict-gap-sub" id="verdict-spread-sub">--</div>
             </div>
           </div>
 
-          <!-- Interactive Target Simulator Cards -->
           <div class="card simulator-card">
-            <div class="simulator-header">
+            <div class="simulator-header equiv-sim-header-row">
               <div class="simulator-title-wrap">
                 <span class="material-symbols-outlined simulator-title-icon">tune</span>
                 <div>
-                  <h3 class="card-title">Interactive Target Simulator: Equal Target %, Different Sub-Sector Burdens</h3>
+                  <h3 class="card-title">Test a Shared National Target</h3>
                   <p class="card-desc" style="margin-bottom: 0;">
-                    Adjust the target national reduction percentage to compute descriptive single-subsector activity cuts.
+                    Slide to set a shared national cut (1%–25%) and compare numerical &amp; visual equivalence across archetypes.
                   </p>
                 </div>
+              </div>
+              <div class="chart-toggle-group" id="equiv-basis-toggle" aria-label="Sector measurement basis">
+                <button type="button" class="chart-toggle-btn active" data-basis="archetype">Archetype Sector</button>
+                <button type="button" class="chart-toggle-btn" data-basis="subsector">Top Single Sub-Sector</button>
               </div>
             </div>
 
@@ -478,13 +609,13 @@
               <div class="control-lever-top">
                 <div class="control-lever-label-group">
                   <span class="material-symbols-outlined lever-icon">tune</span>
-                  <span class="lever-title">Adjust Global Reduction Target:</span>
+                  <span class="lever-title">Shared National Target:</span>
                   <span id="target-slider-val" class="lever-value-badge">[ 5% ]</span>
                 </div>
                 <div class="lever-meta-info">
-                  <span class="lever-meta-item">Lowest Cut: <strong id="lever-anchor-name">--</strong></span>
+                  <span class="lever-meta-item">Benchmark (1.00×): <strong id="lever-anchor-name">--</strong></span>
                   <span class="lever-dot">•</span>
-                  <span class="lever-meta-item">Delta Target: <strong id="lever-target-tonnage">-- Mt CO₂e/yr</strong></span>
+                  <span class="lever-meta-item">Combined Cut: <strong id="lever-target-tonnage">-- Mt CO₂e/yr</strong></span>
                 </div>
               </div>
 
@@ -500,19 +631,47 @@
               </div>
             </div>
 
+            <!-- STEP 1 Output: Numerical Equivalence Statement -->
             <div class="mission-briefing-box" id="mission-briefing-box">
               <div class="mission-briefing-header">
                 <div class="mission-briefing-badge">
-                  <span class="material-symbols-outlined" style="font-size: 16px;">radar</span>
-                  <span>Descriptive Accounting Summary</span>
+                  <span class="material-symbols-outlined" style="font-size: 16px;">calculate</span>
+                  <span>NUMERICAL EQUIVALENCE</span>
                 </div>
-                <span class="mission-status-live">● API Output</span>
+                <span class="mission-status-live">● Step 1 · Numerical Baseline</span>
               </div>
               <div class="mission-briefing-body" id="mission-briefing-text"></div>
             </div>
 
+            <!-- 3 Aligned Country Breakdown Cards -->
             <div class="sim-cards-grid" id="sim-cards-container"></div>
+
+            <!-- Side-by-Side Numerical Comparison Table -->
+            <div class="equiv-table-section" id="equiv-comparison-table-wrap"></div>
           </div>
+
+          <!-- STEP 2 Output: Visual Structural Equivalence Chart -->
+          <div class="card equiv-visual-card" id="equiv-visual-card" style="margin-top: 22px;">
+            <div class="equiv-visual-header">
+              <div>
+                <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="color: var(--accent-cyan);">bar_chart</span>
+                  <span>Visual Structural Equivalence</span>
+                </h3>
+                <p class="card-desc" id="equiv-visual-subtitle" style="margin-bottom: 0;">
+                  Required cut in each country's defining archetype sector to achieve the same 5% national reduction (dashed line = benchmark).
+                </p>
+              </div>
+              <span class="mission-status-live" style="color: var(--accent-cyan);">● Step 2 · Visual Scale</span>
+            </div>
+            <div class="equiv-visual-canvas-wrap">
+              <canvas id="equiv-visual-chart"></canvas>
+            </div>
+          </div>
+
+          <p class="equiv-footer-note">
+            Scope: This equivalence measure illustrates relative structural scale based on current sectoral emission shares—it is not a causal or predictive claim about policy outcomes or economic costs.
+          </p>
         </section>
 
 
@@ -521,205 +680,211 @@
              ================================================================ -->
         <section id="section-evaluation" class="dashboard-section">
           <div class="section-header">
-            <span class="section-tag">Frozen Protocol Benchmarks</span>
+            <span class="section-tag">Model Benchmarking &amp; Validation</span>
             <h2 class="section-title">Algorithm Evaluation &amp; Validation</h2>
             <p class="section-desc" id="eval-section-desc">
-              Benchmarking 108 configurations across K-Means, GMM, Agglomerative, and DBSCAN on 18-subsector CLR vectors under pre-declared validity constraints.
+              We tested 4 clustering algorithms across 108 setups to find the clearest, most reliable way to group 213 countries by how they emit.
             </p>
           </div>
 
-          <!-- Bold Winner Card -->
+          <!-- 1. TOP SHOWCASE: Winner Banner -->
           <div class="winner-hero-card">
             <div class="winner-hero-content">
               <div class="winner-crown-pill">
                 <span class="material-symbols-outlined" style="font-size: 16px;">emoji_events</span>
-                <span id="eval-winner-pill">Objective Winner</span>
+                <span id="eval-winner-pill">#1 Overall Rank</span>
               </div>
-              <h3 class="winner-name" id="eval-winner-name">--</h3>
-              <p class="winner-desc" id="eval-winner-desc">Fetching benchmark results...</p>
+              <h3 class="winner-name" id="eval-winner-name">K-Means (3 Archetypes)</h3>
+              <p class="winner-desc" id="eval-winner-desc">
+                Selected out of 108 evaluated configurations as the cleanest, most repeatable grouping across all 213 countries.
+              </p>
+
+              <div class="winner-plain-stats-row" id="winner-plain-stats-row">
+                <span class="winner-plain-pill" id="win-stat-rank">#1 Overall Rank</span>
+                <span class="winner-plain-pill" id="win-stat-rep">88.8% Repeatability</span>
+                <span class="winner-plain-pill" id="win-stat-stab">99.5% 5-Year Stability</span>
+                <span class="winner-plain-pill" id="win-stat-split">Balanced Split: 43 / 97 / 73</span>
+              </div>
+
+              <details class="eval-tech-details">
+                <summary class="eval-tech-summary">
+                  <span>Technical scores</span>
+                  <span class="material-symbols-outlined eval-tech-chev">expand_more</span>
+                </summary>
+                <div class="eval-tech-body" id="eval-winner-submetrics">
+                  Silhouette 0.2513 · Davies-Bouldin 1.4888 · Calinski-Harabasz 64.50
+                </div>
+              </details>
             </div>
 
             <div class="winner-score-badge">
-              <span class="winner-score-label">Global Protocol Rank</span>
-              <div class="winner-score-val" id="eval-winner-score">--</div>
-              <span id="eval-winner-submetrics" style="font-size: 11px; color: var(--accent-emerald);">--</span>
+              <span class="winner-score-label">Overall Rank</span>
+              <div class="winner-score-val" id="eval-winner-score">#1</div>
+              <span style="font-size: 11px; color: var(--accent-emerald);">Across 108 Setups</span>
             </div>
           </div>
 
-          <!-- 2D PCA Winning Partition + Alternative / Rejected Comparison -->
+          <!-- 2. SIDE-BY-SIDE VISUALS: 2D Cluster Separation (K-Means vs Alternative) -->
           <div class="cluster-comparison-section">
+            <div class="comparison-section-header">
+              <div class="comparison-title-wrap">
+                <span class="material-symbols-outlined comp-icon">scatter_plot</span>
+                <div>
+                  <h3 class="card-title" style="font-size: 18px; margin-bottom: 4px;">Why K-Means Won: 2D Cluster Separation</h3>
+                  <p class="card-desc" style="margin-bottom: 0;">
+                    Each dot is one of the 213 countries mapped by its emission mix—showing why K-Means forms clear groups while the other 3 methods break down.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div class="cluster-maps-grid">
               <div class="card cluster-map-card winner-map-card">
                 <div class="cluster-map-header">
                   <div class="cluster-map-badge-row">
                     <span class="cluster-status-badge winner-badge">
                       <span class="material-symbols-outlined" style="font-size: 13px;">check_circle</span>
-                      <span id="winner-map-badge-text">The Winner</span>
+                      <span id="winner-map-badge-text">The Winner · 3 Archetypes</span>
                     </span>
                   </div>
-                  <h4 class="cluster-map-title" id="winner-map-title">2D PCA Projection</h4>
-                  <p class="cluster-map-desc" id="winner-map-desc">CLR principal components colored by winning partition.</p>
+                  <h4 class="cluster-map-title" id="winner-map-title">K-Means: 3 Distinct Carbon Archetypes</h4>
+                  <p class="cluster-map-desc" id="winner-map-desc">Countries separate cleanly into 3 balanced groups (Transport-Led, Power &amp; Industry, and Agriculture-Dominant).</p>
+                </div>
+                <div class="callout-guide-strip">
+                  <div><strong class="guide-lbl">What this shows:</strong> Every dot is one country positioned by its mix of 18 emission sources. Countries sitting close together emit in similar ways.</div>
+                  <div><strong class="takeaway-lbl">What it gives us:</strong> Three clear, color-coded zones—confirming that Transport-Led, Power &amp; Industry, and Agriculture-Dominant economies naturally separate.</div>
                 </div>
                 <div class="cluster-canvas-wrap">
                   <canvas id="kmeans-2d-canvas"></canvas>
                 </div>
-                <div class="cluster-legend-bar" id="winner-2d-legend-bar"></div>
+                <div class="cluster-legend-bar" id="winner-2d-legend-bar" title="Click an archetype to isolate it on the chart"></div>
               </div>
 
-              <div class="card cluster-map-card discarded-map-card">
+              <div class="card cluster-map-card discarded-map-card" id="discarded-comparison-card">
                 <div class="cluster-map-header">
                   <div class="cluster-map-badge-row">
                     <span class="cluster-status-badge discarded-badge">
                       <span class="material-symbols-outlined" style="font-size: 13px;">cancel</span>
-                      <span id="discarded-badge-text">Alternative / Rejected Models</span>
+                      <span id="discarded-badge-text">Rejected · Failed Balance Rule</span>
                     </span>
                     <div class="discarded-model-toggle-group" id="discarded-model-toggles">
                       <button type="button" class="discarded-toggle-pill active" data-model="dbscan">DBSCAN</button>
-                      <button type="button" class="discarded-toggle-pill" data-model="hierarchical">Agglomerative</button>
+                      <button type="button" class="discarded-toggle-pill" data-model="hierarchical">Hierarchical</button>
                       <button type="button" class="discarded-toggle-pill" data-model="gmm">GMM</button>
                     </div>
                   </div>
-                  <h4 class="cluster-map-title" id="discarded-map-title">DBSCAN Audit</h4>
-                  <p class="cluster-map-desc" id="discarded-map-desc"></p>
+                  <h4 class="cluster-map-title" id="discarded-map-title">DBSCAN: Lumped 92% into One Group</h4>
+                  <p class="cluster-map-desc" id="discarded-map-desc">Density clustering merged 196 of 213 countries into a single giant cluster and marked 12 as noise.</p>
+                </div>
+                <div class="callout-guide-strip" id="discarded-callout-strip">
+                  <div><strong class="guide-lbl">What this shows:</strong> The exact same 213 country coordinates colored by the alternative algorithm's cluster assignments.</div>
+                  <div><strong class="takeaway-lbl">What it gives us:</strong> Visual proof of why the alternative method fails compared to K-Means' balanced 3-archetype zones.</div>
                 </div>
                 <div class="cluster-canvas-wrap">
                   <canvas id="dbscan-2d-canvas"></canvas>
                 </div>
                 <div class="cluster-legend-bar" id="discarded-legend-bar"></div>
+                <p class="eval-scatter-footnote">2D PCA visual illustration; official metrics in the table below are computed in full 18-sector space.</p>
               </div>
             </div>
           </div>
 
-          <!-- Manifold Visualizations + Archetype Radar / 18-Subsector Bar Toggle -->
-          <div class="manifold-section">
-            <div class="grid-2" style="margin-bottom: 1.5rem;">
-              <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                  <div>
-                    <h4 class="card-title" style="font-size: 15px;">3D PCA Manifold Space</h4>
-                    <p class="card-desc" id="pca-3d-desc" style="font-size: 12px; margin-bottom: 0;">Top 3 Principal Components on 18-subsector CLR coordinates.</p>
-                  </div>
-                  <span class="badge" id="pca-3d-var-badge" style="font-size: 11px; background: rgba(6, 182, 212, 0.15); color: #38bdf8;">--% Var</span>
-                </div>
-                <div id="pca-3d-container" style="width: 100%; height: 360px; border-radius: 6px; background: #09090f; overflow: hidden;"></div>
-              </div>
-
-              <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                  <div>
-                    <h4 class="card-title" style="font-size: 15px;">2D t-SNE Manifold Embedding</h4>
-                    <p class="card-desc" id="tsne-2d-desc" style="font-size: 12px; margin-bottom: 0;">Non-linear neighborhood projection across 213 countries.</p>
-                  </div>
-                  <span class="badge" id="tsne-perp-badge" style="font-size: 11px; background: rgba(168, 85, 247, 0.15); color: #c084fc;">Perplexity 30</span>
-                </div>
-                <div id="tsne-2d-container" style="width: 100%; height: 360px; border-radius: 6px; background: #09090f; overflow: hidden;"></div>
-              </div>
+          <!-- 2B. PLAIN-ENGLISH SUMMARY: WHY WE CHOSE K-MEANS (AND DISCARDED THE OTHER 3) -->
+          <div class="card why-kmeans-summary-card" style="margin-bottom: 1.5rem;">
+            <div style="margin-bottom: 16px;">
+              <h3 class="card-title" style="font-size: 17px; margin-bottom: 4px;">Why We Chose K-Means (and Discarded the Other 3)</h3>
             </div>
 
-            <div class="grid-2">
-              <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                  <div>
-                    <h4 class="card-title" style="font-size: 15px;">Ward Hierarchical Dendrogram</h4>
-                    <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Agglomerative Ward linkage tree across 213 countries.</p>
-                  </div>
-                  <span class="badge" id="dendro-linkages-badge" style="font-size: 11px; background: rgba(245, 158, 11, 0.15); color: #fbbf24;">-- Linkages</span>
-                </div>
-                <div id="dendrogram-container" style="width: 100%; height: 360px; border-radius: 6px; background: #09090f; overflow: hidden;"></div>
+            <div class="why-kmeans-winner-strip">
+              <div class="why-kmeans-strip-label">
+                <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                <span>Why K-Means Was Selected:</span>
               </div>
-
-              <div class="card" id="archetype-radar-container">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-                  <div>
-                    <h4 class="card-title" style="font-size: 15px;">Archetype Centroid Profiles</h4>
-                    <p class="card-desc" id="arch-radar-desc" style="font-size: 12px; margin-bottom: 0;">Top 8 elevated sub-sectors (elevation ratio vs. global mean) or all 18 sub-sectors.</p>
-                  </div>
-                  <div class="chart-toggle-group" id="arch-chart-toggle">
-                    <button type="button" class="chart-toggle-btn active" data-mode="radar">Radar (Top 8 Elevated)</button>
-                    <button type="button" class="chart-toggle-btn" data-mode="bar">Bar (All 18)</button>
-                  </div>
-                </div>
-                <div style="width: 100%; height: 360px; position: relative; display: flex; align-items: center; justify-content: center; background: #09090f; border-radius: 6px; padding: 10px;">
-                  <canvas id="archetype-radar-canvas" style="max-height: 340px;"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Curves: Silhouette vs k & Bootstrap Stability vs k (+ Inertia Elbow) -->
-          <div class="grid-2" style="margin-bottom: 1.5rem;">
-            <div class="card">
-              <div class="silhouette-header-row" style="margin-bottom: 12px;">
-                <div>
-                  <h3 class="card-title" style="font-size: 16px;">Silhouette vs. k Trajectory (k = 2..10)</h3>
-                  <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Cluster separation across K-Means, GMM (diag), and Ward linkage.</p>
-                </div>
-                <div class="silhouette-score-badge">
-                  <span class="sil-badge-label">Winner:</span>
-                  <span class="sil-badge-val" id="sil-winning-score-val">--</span>
-                </div>
-              </div>
-              <div style="height: 260px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
-                <canvas id="silhouette-curve-canvas"></canvas>
-              </div>
+              <p class="why-kmeans-strip-text" id="why-kmeans-winner-copy">
+                K-Means split all 213 countries into 3 balanced, meaningful archetypes (43 Transport-Led, 97 Power &amp; Industry, and 73 Agriculture-Dominant). It ranked #1 overall and stayed highly consistent across 100 repeat tests (88.8% repeatability) and 5 years of data (99.5% stability).
+              </p>
             </div>
 
-            <div class="card">
-              <div class="silhouette-header-row" style="margin-bottom: 12px;">
-                <div>
-                  <h3 class="card-title" style="font-size: 16px;">Bootstrap Stability (ARI) vs. k (k = 2..10)</h3>
-                  <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">100-resample Bootstrap ARI across K-Means, GMM (diag), and Ward.</p>
+            <div class="eval-discarded-cards-grid" id="eval-discarded-cards-grid">
+              <button type="button" class="eval-discarded-card eval-discarded-card--rejected active" data-discarded-model="dbscan">
+                <div class="discarded-card-head">
+                  <h4 class="discarded-card-title">DBSCAN — Rejected (Failed Balance Rule)</h4>
                 </div>
-              </div>
-              <div style="height: 260px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
-                <canvas id="bootstrap-curve-canvas"></canvas>
-              </div>
+                <p class="discarded-card-reason">
+                  Dumped 92% of all countries (196 of 213) into one giant bucket and left 12 countries unassigned as noise. Because it failed our 70% maximum group-size rule, it cannot separate countries into useful archetypes.
+                </p>
+                <div class="discarded-card-footer">
+                  <span class="discarded-pill rejected">Rejected · Balance Rule</span>
+                  <span class="discarded-inspect-hint">Inspect on 2D plot ↑</span>
+                </div>
+              </button>
+
+              <button type="button" class="eval-discarded-card eval-discarded-card--discarded" data-discarded-model="hierarchical">
+                <div class="discarded-card-head">
+                  <h4 class="discarded-card-title">Hierarchical (Ward) — Discarded (Low Consistency)</h4>
+                </div>
+                <p class="discarded-card-reason">
+                  Broke the world into 5 smaller, fragmented groups. When the test was repeated, countries frequently jumped between groups (only 65.6% repeatability), making the labels too unreliable.
+                </p>
+                <div class="discarded-card-footer">
+                  <span class="discarded-pill discarded">Discarded · Low Consistency</span>
+                  <span class="discarded-inspect-hint">Inspect on 2D plot ↑</span>
+                </div>
+              </button>
+
+              <button type="button" class="eval-discarded-card eval-discarded-card--discarded" data-discarded-model="gmm">
+                <div class="discarded-card-head">
+                  <h4 class="discarded-card-title">GMM (Spherical) — Discarded (Too Broad &amp; Unstable)</h4>
+                </div>
+                <p class="discarded-card-reason">
+                  Collapsed all 213 countries into just 2 overly broad groups, losing key differences between economies, and suffered a sharp worst-case stability drop (22.1%) during re-testing.
+                </p>
+                <div class="discarded-card-footer">
+                  <span class="discarded-pill discarded">Discarded · Too Broad</span>
+                  <span class="discarded-inspect-hint">Inspect on 2D plot ↑</span>
+                </div>
+              </button>
             </div>
           </div>
 
+          <!-- 3A. ELBOW CURVE -->
           <div class="card" style="margin-bottom: 1.5rem;">
-            <div class="silhouette-header-row" style="margin-bottom: 12px;">
+            <div class="silhouette-header-row" style="margin-bottom: 8px;">
               <div>
-                <h3 class="card-title" style="font-size: 16px;">K-Means Within-Cluster Inertia (Elbow Curve, k = 2..10)</h3>
-                <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Sum of squared CLR Euclidean distances to cluster centroids.</p>
+                <h3 class="card-title" style="font-size: 16px;">Why 3 Archetypes? (The Elbow Test)</h3>
+                <p class="card-desc" style="font-size: 12px; margin-bottom: 0;">Measuring how tightly countries fit inside their groups as we test from 2 to 10 archetypes.</p>
               </div>
+              <span class="badge" style="background: rgba(16, 185, 129, 0.14); color: #34d399; padding: 5px 11px; font-size: 11px; font-weight: 700;">
+                Chosen: 3 Archetypes
+              </span>
             </div>
-            <div style="height: 220px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
+            <div class="callout-guide-strip">
+              <div><strong class="guide-lbl">What this shows:</strong> Lower values mean tighter, more similar country groups—but adding too many groups creates unnecessary complexity.</div>
+              <div><strong class="takeaway-lbl">What it gives us:</strong> The sharpest improvement bends right at 3 archetypes; adding 4 or more gives diminishing returns.</div>
+            </div>
+            <div style="height: 250px; position: relative; background: #0d0d14; border-radius: 8px; padding: 12px;">
               <canvas id="elbow-curve-canvas"></canvas>
             </div>
           </div>
 
-          <!-- Full Benchmark Validation Table (+ Step 7 Rule-Based Baseline Row) -->
+          <!-- 3B. HOW THE 4 ALGORITHMS SCORED (PLAIN-ENGLISH GUIDE) -->
           <div class="card metrics-table-card" style="margin-bottom: 1.5rem;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <div>
-                <h3 class="card-title">Algorithm Benchmark &amp; Step 7 Baseline Comparison</h3>
-                <p class="card-desc" style="margin-bottom: 0;">Best configuration per algorithm family plus Step 7 rule-based baseline on 18-subsector CLR coordinates.</p>
-              </div>
-              <div id="ilr-robustness-pill" style="font-size: 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 12px; border-radius: 6px; color: var(--accent-emerald);">
-                CLR vs ILR ARI: --
-              </div>
+            <div style="margin-bottom: 14px;">
+              <h3 class="card-title">How the 4 Algorithms Scored (Plain-English Guide)</h3>
+              <p class="card-desc" style="margin-bottom: 0;">Comparing the best setup of each clustering method across 4 simple quality tests.</p>
             </div>
 
-            <div class="results-table-wrap">
-              <table class="results-table compact-wide">
+            <div class="scoreboard-table-wrap table-scroll">
+              <table class="quality-guide-table">
                 <thead>
                   <tr>
-                    <th>Algorithm</th>
-                    <th>Config</th>
-                    <th>k</th>
-                    <th>Silhouette (↑)</th>
-                    <th>Davies-Bouldin (↓)</th>
-                    <th>Calinski-Harabasz (↑)</th>
-                    <th>Gap (↑)</th>
-                    <th>BIC (↓)</th>
-                    <th>Bootstrap ARI (Mean / p5)</th>
-                    <th>Min Size</th>
-                    <th>Largest Share</th>
-                    <th>Noise</th>
-                    <th>Global Rank</th>
-                    <th>Family Rank</th>
-                    <th>Status / Rejection Reason</th>
+                    <th>Quality Test</th>
+                    <th>What's Better?</th>
+                    <th>In Plain English</th>
+                    <th class="num-col winner-col-th">K-Means ★</th>
+                    <th class="num-col">Hierarchical</th>
+                    <th class="num-col">GMM</th>
+                    <th class="num-col">DBSCAN</th>
                   </tr>
                 </thead>
                 <tbody id="metrics-table-body"></tbody>
@@ -734,7 +899,7 @@
                 </div>
                 <span class="material-symbols-outlined summary-chevron">expand_more</span>
               </summary>
-              <div class="method-details-body" style="max-height: 360px; overflow: auto;">
+              <div class="method-details-body table-scroll" style="max-height: 360px; overflow: auto;">
                 <table class="results-table compact-wide">
                   <thead>
                     <tr>
@@ -742,77 +907,51 @@
                       <th>Config</th>
                       <th>k</th>
                       <th>Silhouette</th>
+                      <th>ARI Mean (p5)</th>
+                      <th>Global Rank</th>
+                      <th>Status / Rejection</th>
                       <th>DB</th>
                       <th>CH</th>
                       <th>Gap</th>
                       <th>BIC</th>
-                      <th>ARI Mean (p5)</th>
                       <th>Min Size</th>
                       <th>Largest Share</th>
                       <th>Noise</th>
-                      <th>Global Rank</th>
                       <th>Family Rank</th>
-                      <th>Status / Rejection</th>
                     </tr>
                   </thead>
                   <tbody id="all-runs-table-body"></tbody>
                 </table>
               </div>
             </details>
+
+            <details class="eval-tech-details" style="margin-top: 10px;">
+              <summary class="eval-tech-summary">
+                <span>Technical geometry check (CLR vs. ILR invariance)</span>
+                <span class="material-symbols-outlined eval-tech-chev">expand_more</span>
+              </summary>
+              <div class="eval-tech-body" id="ilr-robustness-pill">
+                CLR vs ILR Sanity ARI: 1.0000 (Exact Isometry)
+              </div>
+            </details>
           </div>
 
-          <!-- OWID / Climate Watch Cross-Check Card -->
+          <!-- 4. CROSS-CHECKING WITH A SECOND EMISSIONS DATABASE -->
           <div class="card" id="owid-crosscheck-card" style="margin-bottom: 1.5rem;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <div>
-                <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
-                  <span class="material-symbols-outlined" style="color: var(--accent-cyan);">compare_arrows</span>
-                  <span>OWID / Climate Watch Cross-Check</span>
-                </h3>
-                <p class="card-desc" id="owid-independence-note" style="margin-bottom: 0; color: #fde68a;">
-                  Validation Only (second compilation, not independent).
-                </p>
-              </div>
-              <span class="badge" style="background: rgba(245, 158, 11, 0.16); color: #fbbf24; padding: 6px 10px; font-size: 11px;">
-                Validation Only · Non-Independent Source
-              </span>
+            <div style="margin-bottom: 10px;">
+              <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                <span class="material-symbols-outlined" style="color: var(--accent-cyan);">compare_arrows</span>
+                <span>Cross-Checking With a Second Emissions Database</span>
+              </h3>
+              <p class="card-desc" style="margin-bottom: 0;">Comparing our 18-activity EDGAR archetypes against Climate Watch / Our World in Data (10 broader sectors).</p>
             </div>
+
+            <div class="callout-guide-strip">
+              <div><strong class="guide-lbl">What this shows:</strong> We ran the same grouping test on another public dataset (Our World in Data / Climate Watch), which tracks 10 broader sectors instead of our 18 detailed sub-sectors.</div>
+              <div><strong class="takeaway-lbl">What it gives us:</strong> Because OWID merges several sectors together, exact group boundaries shift—yet major patterns still line up (for example, 75 of our Power &amp; Industry countries cluster together in OWID's manufacturing &amp; fuel group).</div>
+            </div>
+
             <div id="owid-crosscheck-content"></div>
-          </div>
-
-          <!-- XAI Surrogate Rules, Fidelity & Random Forest Comparison -->
-          <div class="card" id="xai-evaluation-card" style="margin-bottom: 1.5rem;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-              <div>
-                <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
-                  <span class="material-symbols-outlined" style="color: var(--accent-orange);">account_tree</span>
-                  <span>Explainable AI (XAI): Pruned Surrogate Rules &amp; Random Forest Comparison</span>
-                </h3>
-                <p class="card-desc" id="xai-eval-desc" style="margin-bottom: 0;">
-                  1-SE depth-selected surrogate Decision Tree with leaves &lt; 3 pruned, compared against a 100-tree Random Forest across all 18 sub-sectors.
-                </p>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <span class="badge" id="xai-train-acc-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 6px 10px;">Train Acc: --</span>
-                <span class="badge" id="xai-cv-acc-badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 6px 10px;">5-Fold CV: --</span>
-                <span class="badge" id="xai-fidelity-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; padding: 6px 10px;">Held-Out Fidelity: --</span>
-                <span class="badge" id="xai-temporal-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; padding: 6px 10px;">5-Yr Temporal: --</span>
-              </div>
-            </div>
-
-            <div class="grid-2" style="gap: 1.5rem;">
-              <div>
-                <h4 style="font-size: 14px; margin-bottom: 10px; color: #e4e4e7;">Pruned Surrogate Leaf Rules (<span id="xai-leaf-count">--</span> Leaves, 213/213 Single Match)</h4>
-                <div id="eval-xai-rules-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
-              </div>
-              <div>
-                <h4 style="font-size: 14px; margin-bottom: 10px; color: #e4e4e7;">Permutation Feature Importance (Depth-3 Tree vs. Random Forest, 18 Sub-Sectors)</h4>
-                <div style="height: 360px; position: relative; background: #0d0d14; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
-                  <canvas id="feature-importance-canvas"></canvas>
-                </div>
-                <div id="rf-importance-summary" style="font-size: 12px; color: var(--text-dim); line-height: 1.45; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: 6px;"></div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -822,9 +961,9 @@
              ================================================================ -->
         <section id="section-about" class="dashboard-section">
           <div class="section-header">
-            <h2 class="section-title">Discovering Global Carbon Emission Archetypes Through Unsupervised Learning</h2>
+            <h2 class="section-title">About This Project &amp; Methodology</h2>
             <p class="section-desc">
-              Frozen protocol, 18-subsector Compositional Data Analysis (CoDa), data provenance, and descriptive policy diagnostics.
+              How national greenhouse gas profiles are grouped across 18 sub-sectors, validated against resampling and external data, and translated into plain-English insights.
             </p>
           </div>
 
@@ -853,22 +992,22 @@
             </div>
           </div>
 
-          <!-- TAB 1: Problem & Objectives -->
+          <!-- TAB 1 -->
           <div class="about-tab-panel active" id="tab-panel-problem" role="tabpanel">
             <div class="about-dual-grid">
               <div class="card about-hero-card problem-card">
                 <div class="about-card-badge danger-badge">
                   <span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
-                  <span>Why Absolute Totals Mask Structure</span>
+                  <span>Why Total Emissions Alone Mislead</span>
                 </div>
-                <h3 class="about-card-title">Absolute Tonnage vs. Compositional Sub-Sector Profiles</h3>
+                <h3 class="about-card-title">Scale vs. Sector Structure</h3>
                 <p class="about-card-text">
-                  Evaluating sovereign inventories solely by gross emissions (Mt CO₂e/yr) or per-capita totals conflates economic size with emission structure. Coarse 5-sector groupings also blur key differences between rice cultivation, livestock methane, coal mining, chemicals, and domestic aviation.
+                  Comparing countries solely by total tonnes or per-capita emissions hides *what* actually causes emissions inside each economy. Grouping countries by their percentage mix across 18 sub-sectors separates structural profile from country size.
                 </p>
                 <div class="about-callout-quote">
                   <span class="material-symbols-outlined quote-icon">format_quote</span>
                   <p>
-                    An identical 5% national reduction mandate implies starkly different sub-sector concentration burdens across nations dominated by Chemicals &amp; Energy industries versus Rice/Livestock or Domestic Aviation &amp; Transport.
+                    Cutting national emissions by 5% requires completely different actions in a Transport-Led island hub versus a Power &amp; Industry-Oriented exporter or an Agriculture-Dominant economy.
                   </p>
                 </div>
               </div>
@@ -876,38 +1015,31 @@
               <div class="card about-hero-card solution-card">
                 <div class="about-card-badge success-badge">
                   <span class="material-symbols-outlined" style="font-size: 14px;">verified</span>
-                  <span>Compositional Sub-Sector Framework</span>
+                  <span>Compositional 18-Subsector Method</span>
                 </div>
-                <h3 class="about-card-title">18-Subsector Simplex CLR &amp; Frozen Protocol Selection</h3>
+                <h3 class="about-card-title">Log-Ratio Geometry &amp; Frozen Validation</h3>
                 <p class="about-card-text">
-                  We map IPCC 1996 sub-sectors from EDGAR (2023) onto an 18-part simplex (17 kept sub-sectors meeting &ge; 20% prevalence at &ge; 1% share, plus Metals merged into Other), apply multiplicative zero replacement (&epsilon; = 10⁻⁵) and Centered Log-Ratio (CLR) transformation, and benchmark 108 configurations objectively.
+                  Each country's 2023 EDGAR emissions are expressed as shares across 18 sub-sectors, transformed using Centered Log-Ratio (CLR) coordinates after multiplicative zero replacement (&epsilon; = 10⁻⁵), and benchmarked across 108 clustering setups under pre-declared balance rules.
                 </p>
-                <div class="about-feature-pills">
-                  <span class="feat-pill"><span class="feat-dot"></span>Zero Scale Distortion</span>
-                  <span class="feat-pill"><span class="feat-dot"></span>18-Subsector CLR Geometry</span>
-                  <span class="feat-pill"><span class="feat-dot"></span>Frozen SHA-256 Protocol</span>
-                  <span class="feat-pill"><span class="feat-dot"></span>Descriptive XAI Rules</span>
-                </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 2: Methodology & Workflow -->
+          <!-- TAB 2 -->
           <div class="about-tab-panel" id="tab-panel-methodology" role="tabpanel">
             <div class="card iso-diagram-card">
               <div class="iso-card-header">
                 <span class="material-symbols-outlined iso-icon">view_in_ar</span>
                 <div>
-                  <h3 class="card-title">End-to-End Architectural Pipeline</h3>
-                  <p class="card-desc">Protocol-frozen unsupervised pipeline across 213 clean sovereign nations and 18 sub-sector CLR coordinates.</p>
+                  <h3 class="card-title">End-to-End Pipeline</h3>
+                  <p class="card-desc">Protocol-frozen unsupervised workflow across 213 clean nations and 18 sub-sectors.</p>
                 </div>
               </div>
-
               <div class="iso-stage-container">
                 <div class="iso-isometric-stage">
                   <div class="iso-block iso-block-1">
                     <div class="iso-face iso-top"><span class="iso-step-tag">Step 01</span><span class="iso-title">Cleaned Sub-Sectors</span></div>
-                    <div class="iso-face iso-front"><span class="iso-sub" id="iso-step1-sub">213 Nations</span><span class="iso-math">18 Sub-Sectors (17 Kept + Other)</span></div>
+                    <div class="iso-face iso-front"><span class="iso-sub" id="iso-step1-sub">213 Nations</span><span class="iso-math">18 Sub-Sectors</span></div>
                     <div class="iso-face iso-side"></div>
                   </div>
                   <div class="iso-connector"><span class="iso-line"></span><span class="material-symbols-outlined iso-arrow">arrow_forward</span></div>
@@ -936,34 +1068,23 @@
               <h3 class="about-section-heading">Detailed Methodological Steps</h3>
               <details class="method-accordion" open>
                 <summary class="method-summary">
-                  <div class="summary-left">
-                    <span class="summary-badge">Stage 01</span>
-                    <span class="summary-title">Multiplicative Zero Replacement &amp; CLR Isometry</span>
-                  </div>
+                  <div class="summary-left"><span class="summary-badge">Stage 01</span><span class="summary-title">Multiplicative Zero Replacement &amp; CLR Isometry</span></div>
                   <span class="material-symbols-outlined summary-chevron">expand_more</span>
                 </summary>
                 <div class="method-details-body">
-                  <p>Sub-sector shares are normalized to the 18-part simplex. Structural zeros are replaced via Martìn-Fernàndez multiplicative replacement at default ε = 10⁻⁵, then projected into centered log-ratio space clr(xᵢ) = ln(xᵢ / g(x)) (isometric with ILR, sanity ARI = 1.0000).</p>
+                  <p>Sub-sector shares sum to 100% on an 18-part simplex. Structural zeros are replaced via Martìn-Fernàndez multiplicative replacement (&epsilon; = 10⁻⁵) before CLR transformation, preserving exact Aitchison distances (ILR sanity ARI = 1.0000).</p>
                 </div>
               </details>
               <details class="method-accordion">
                 <summary class="method-summary">
-                  <div class="summary-left">
-                    <span class="summary-badge">Stage 02</span>
-                    <span class="summary-title">Pre-Declared Protocol Benchmark (108 Configurations)</span>
-                  </div>
+                  <div class="summary-left"><span class="summary-badge">Stage 02</span><span class="summary-title">Protocol Benchmark (108 Configurations)</span></div>
                   <span class="material-symbols-outlined summary-chevron">expand_more</span>
                 </summary>
-                <div class="method-details-body">
-                  <div class="algo-eval-summary-grid" id="methodology-algo-summary-grid"></div>
-                </div>
+                <div class="method-details-body"><div class="algo-eval-summary-grid" id="methodology-algo-summary-grid"></div></div>
               </details>
               <details class="method-accordion">
                 <summary class="method-summary">
-                  <div class="summary-left">
-                    <span class="summary-badge">Stage 03</span>
-                    <span class="summary-title">Pruned Surrogate Tree Rules &amp; Random Forest Audit</span>
-                  </div>
+                  <div class="summary-left"><span class="summary-badge">Stage 03</span><span class="summary-title">Pruned Surrogate Tree Rules &amp; Random Forest Audit</span></div>
                   <span class="material-symbols-outlined summary-chevron">expand_more</span>
                 </summary>
                 <div class="method-details-body">
@@ -974,20 +1095,20 @@
             </div>
           </div>
 
-          <!-- TAB 3: The 3 Archetypes & Policies -->
+          <!-- TAB 3 -->
           <div class="about-tab-panel" id="tab-panel-archetypes" role="tabpanel">
             <div class="archetypes-overview-card">
               <h3 class="about-section-heading" id="about-archetypes-heading" style="margin-bottom: 6px;">Discovered Structural Archetypes</h3>
-              <p class="about-card-desc" id="about-archetypes-desc">Derived from unsupervised clustering on 213 clean nations.</p>
+              <p class="about-card-desc" id="about-archetypes-desc">Derived objectively across 213 clean nations.</p>
               <div class="policy-descriptive-banner" style="margin-top: 10px;">
                 <span class="material-symbols-outlined" style="font-size: 16px;">info</span>
-                <span>Policy hints and catalog pairings are strictly descriptive associations based on elevated centroid sub-sectors, not causal claims.</span>
+                <span>Note: These roadmaps highlight common reduction strategies for this profile—not guaranteed policy outcomes.</span>
               </div>
             </div>
             <div class="archetypes-catalog-grid" id="about-archetypes-container"></div>
           </div>
 
-          <!-- TAB 4: Data & Provenance -->
+          <!-- TAB 4 -->
           <div class="about-tab-panel" id="tab-panel-data" role="tabpanel">
             <div class="card data-hero-stat-card">
               <div class="stat-highlight-wrap">
@@ -996,7 +1117,7 @@
                   <span class="stat-tagline">Verified Clean Cohort</span>
                   <h3 class="stat-headline" id="stat-hero-headline">Clean Sovereign Nations &amp; Territories</h3>
                   <p class="stat-detail" id="stat-hero-detail">
-                    213 clean sovereign states and territories retained (&ge; 6 non-zero kept sub-sectors) from EDGAR_AR5_GHG_1970_2024.xlsx, excluding 2 international bunkers (AIR, SEA) and 10 micro-entities.
+                    213 clean sovereign states and territories retained (&ge; 6 active sub-sectors) from EDGAR_AR5_GHG_1970_2024.xlsx, excluding 2 international bunkers (AIR, SEA) and 10 micro-entities.
                   </p>
                 </div>
               </div>
@@ -1009,7 +1130,6 @@
               </div>
             </div>
 
-            <!-- Unified CO2e Provenance Note -->
             <div class="prov-notice-banner">
               <span class="material-symbols-outlined" style="font-size: 20px; color: var(--accent-amber); flex-shrink: 0;">info</span>
               <div>
@@ -1018,21 +1138,18 @@
               </div>
             </div>
 
-            <!-- Feature Selection Report Card -->
             <div class="card" style="margin-top: 20px;">
               <h4 class="card-title" style="font-size: 15px;">Sub-Sector Feature Selection Rule (feature_selection_report.json)</h4>
               <p class="card-desc" id="feature-selection-desc" style="font-size: 12px;"></p>
               <div id="feature-selection-container"></div>
             </div>
 
-            <!-- Corrected Zero-Handling Sensitivity Card -->
             <div class="card" style="margin-top: 20px;">
               <h4 class="card-title" style="font-size: 15px;">Zero-Handling Sensitivity Analysis (Unimputed Raw Proportions)</h4>
               <p class="card-desc" style="font-size: 12px;">Re-running multiplicative zero replacement across ε &isin; [10⁻⁵, 10⁻⁴, 10⁻³] from unimputed shares plus inclusion vs. exclusion of the 10 micro-entities.</p>
               <div id="sensitivity-zero-handling-container"></div>
             </div>
 
-            <!-- Excluded Entities Table -->
             <div class="card" style="margin-top: 20px;">
               <div class="quick-stats-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;">
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px 14px;">
@@ -1052,12 +1169,10 @@
                   <span style="font-size: 11px; color: var(--text-muted);">5-Year Stability (2019–2023)</span>
                 </div>
               </div>
-
               <h5 id="excluded-table-heading" style="font-size: 13px; color: #fff; margin: 14px 0 8px 0;">Excluded Entities &amp; Bunkers</h5>
-              <div id="excluded-entities-container" class="excluded-table-wrap"></div>
+              <div id="excluded-entities-container" class="excluded-table-wrap table-scroll"></div>
             </div>
 
-            <!-- Verified Data Sources Only (No Unused Dataset Claims) -->
             <div class="provenance-section-wrap" style="margin-top: 20px;">
               <h3 class="about-section-heading">Datasets Used in This Pipeline</h3>
               <div class="provenance-grid">
@@ -1068,7 +1183,7 @@
                   </div>
                   <span class="prov-org">European Commission · Joint Research Centre</span>
                   <p class="prov-desc">
-                    <code>EDGAR_AR5_GHG_1970_2024.xlsx</code> (sheet <code>IPCC 1996</code>, 2023 baseline &amp; 2019–2023 window). Provides multi-gas CO₂e inventories (IPCC AR5 GWP-100) across 18 sub-sectors for primary clustering and equivalence calculations.
+                    <code>EDGAR_AR5_GHG_1970_2024.xlsx</code> (sheet <code>IPCC 1996</code>, 2023 baseline &amp; 2019–2023 window). Multi-gas CO₂e inventories (IPCC AR5 GWP-100) across 18 sub-sectors.
                   </p>
                 </div>
 
@@ -1079,14 +1194,14 @@
                   </div>
                   <span class="prov-org">Climate Watch-Derived Sectoral Compilation</span>
                   <p class="prov-desc">
-                    <code>ghg-emissions-by-sector.csv</code> (2023 common year, 10 sectors excluding Land-Use Change &amp; Forestry). Used strictly for cross-compilation validation (<code>ARI = 0.2910</code> vs. EDGAR); explicitly not treated as an independent primary inventory.
+                    <code>ghg-emissions-by-sector.csv</code> (2023 common year, 10 sectors excluding Land-Use Change &amp; Forestry). Used strictly for cross-compilation validation (<code>ARI = 0.2910</code> vs. EDGAR).
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 5: Literature & Research Foundation -->
+          <!-- TAB 5 -->
           <div class="about-tab-panel" id="tab-panel-literature" role="tabpanel">
             <div class="card prisma-card">
               <div class="prisma-header">
@@ -1097,7 +1212,7 @@
                     <strong>Narrative literature review informed by PRISMA 2020 reporting principles; 25 core studies reviewed.</strong>
                   </p>
                   <p class="card-desc" style="margin-top: 6px; font-size: 13px; color: var(--text-dim);">
-                    Synthesizing peer-reviewed literature across Compositional Data Analysis (CoDa), centered and isometric log-ratio transformations (CLR/ILR), multiplicative zero replacement, unsupervised clustering validation indices, and post-hoc surrogate rule extraction.
+                    Synthesizing peer-reviewed literature across Compositional Data Analysis (CoDa), CLR/ILR transformations, multiplicative zero replacement, clustering validation indices, and post-hoc surrogate rule extraction.
                   </p>
                 </div>
               </div>
@@ -1109,7 +1224,7 @@
                 <span class="disclaimer-tag">Academic Disclaimer &amp; Non-Causal Scope</span>
               </div>
               <p class="disclaimer-text">
-                Archetype clusters, XAI decision rules, decarbonization catalog links, and equivalence cuts describe compositional baseline structures in EDGAR 2023 CO₂e data; they do not establish causal policy impacts.
+                Archetype clusters, XAI rules, reduction roadmaps, and equivalence cuts describe compositional baseline structures in EDGAR 2023 CO₂e data; they do not establish causal policy impacts.
               </p>
             </div>
           </div>
@@ -1120,7 +1235,78 @@
 
   </div>
 
+  <!-- Floating ? Guide Pill Button & Slide-Over Drawer -->
+  <button type="button" id="floating-guide-btn" class="floating-guide-btn" aria-label="Open Help and Glossary Guide">
+    <span class="material-symbols-outlined" style="font-size: 18px;">help</span>
+    <span>? Guide</span>
+  </button>
+
+  <div id="help-guide-backdrop" class="help-guide-backdrop"></div>
+
+  <aside id="help-guide-drawer" class="help-guide-drawer" aria-hidden="true">
+    <div class="guide-drawer-header">
+      <h3 class="guide-drawer-title">
+        <span class="material-symbols-outlined" style="color: #fbbf24;">menu_book</span>
+        <span>Dashboard Guide &amp; Plain Glossary</span>
+      </h3>
+      <button type="button" id="guide-close-btn" class="guide-close-btn" aria-label="Close guide">
+        <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+      </button>
+    </div>
+
+    <div class="guide-tabs-bar">
+      <button type="button" class="guide-tab-btn active" data-guide-tab="guide-panel-archetypes">1. The 3 Archetypes</button>
+      <button type="button" class="guide-tab-btn" data-guide-tab="guide-panel-subsectors">2. The 18 Sub-Sectors</button>
+      <button type="button" class="guide-tab-btn" data-guide-tab="guide-panel-glossary">3. Charts &amp; Terms</button>
+      <button type="button" class="guide-tab-btn" data-guide-tab="guide-panel-howto">4. How to Use</button>
+    </div>
+
+    <div class="guide-drawer-body">
+      <div id="guide-panel-archetypes" class="guide-panel active"></div>
+
+      <div id="guide-panel-subsectors" class="guide-panel">
+        <div class="guide-item-card">
+          <h4>Power &amp; Energy</h4>
+          <p><strong>Power &amp; heat:</strong> Electricity plants &amp; district heating.<br><strong>Other energy industries:</strong> Refineries &amp; fuel transformation.<br><strong>Coal mining:</strong> Fugitive methane from coal seams.<br><strong>Oil &amp; gas fugitive:</strong> Leaks, venting &amp; flaring.</p>
+        </div>
+        <div class="guide-item-card">
+          <h4>Industry</h4>
+          <p><strong>Industry fuel use:</strong> Factory boilers &amp; industrial heat.<br><strong>Minerals:</strong> Cement, lime &amp; glass production.<br><strong>Chemicals:</strong> Petrochemicals, ammonia &amp; plastics.<br><strong>Other industrial processes/products:</strong> Solvents, F-gases &amp; misc. manufacturing.<br><strong>Other:</strong> Metals (iron, steel, aluminum merged by rarity rule).</p>
+        </div>
+        <div class="guide-item-card">
+          <h4>Transport</h4>
+          <p><strong>Road transport:</strong> Cars, trucks, buses &amp; motorcycles.<br><strong>Aviation (domestic):</strong> Flights within national borders.<br><strong>Other transport:</strong> Rail, domestic shipping &amp; pipelines.</p>
+        </div>
+        <div class="guide-item-card">
+          <h4>Agriculture</h4>
+          <p><strong>Livestock:</strong> Cattle/ruminant digestive methane &amp; manure.<br><strong>Rice:</strong> Flooded paddy methane emissions.<br><strong>Soils:</strong> Synthetic &amp; organic fertilizer nitrous oxide.<br><strong>Other agriculture:</strong> Crop residue burning &amp; liming.</p>
+        </div>
+        <div class="guide-item-card">
+          <h4>Buildings &amp; Waste</h4>
+          <p><strong>Buildings &amp; other:</strong> Residential &amp; commercial heating/cooking.<br><strong>Waste:</strong> Landfills, wastewater &amp; waste incineration.</p>
+        </div>
+      </div>
+
+      <div id="guide-panel-glossary" class="guide-panel">
+        <div class="guide-item-card"><h4>CLR (Centered Log-Ratio)</h4><p>A math transform that turns sector percentages summing to 100% into balanced distances so giant and tiny countries are compared fairly by profile shape, not population size.</p></div>
+        <div class="guide-item-card"><h4>Silhouette Score</h4><p>Measures how cleanly separated groups are (higher = sharper boundaries). Our score of 0.2513 means countries sit in recognizable zones with gradual overlap at edges.</p></div>
+        <div class="guide-item-card"><h4>Bootstrap ARI</h4><p>Tests stability by randomly resampling countries 100 times. Above 0.70 is considered stable; K-Means at k=3 achieves 0.8877.</p></div>
+        <div class="guide-item-card"><h4>PCA &amp; t-SNE</h4><p>2D/3D maps that flatten all 18 emission sub-sectors onto a chart so countries with similar mixes appear near each other.</p></div>
+        <div class="guide-item-card"><h4>Ward Dendrogram</h4><p>A bottom-up family tree joining the closest countries first; tall vertical jumps show where major structural splits occur.</p></div>
+        <div class="guide-item-card"><h4>XAI (Surrogate Rules)</h4><p>Simple IF-THEN threshold rules built to explain why the clustering model places countries into each archetype.</p></div>
+        <div class="guide-item-card"><h4>OWID Cross-Check</h4><p>Compares EDGAR groupings against Our World in Data / Climate Watch (10 coarser sectors) as a secondary consistency check.</p></div>
+      </div>
+
+      <div id="guide-panel-howto" class="guide-panel">
+        <div class="guide-item-card"><h4>1. Home / Archetypes</h4><p>Start with the 3 Archetype cards at the top, pick any country to inspect its 2023 sector breakdown, toggle between Top-8 Radar, All-18 Bar, and 3-Archetype views, or move sliders in the What-If Simulator.</p></div>
+        <div class="guide-item-card"><h4>2. Countries with Similar Archetypes</h4><p>Browse the color-coded world map and full country lists. Click any country chip to jump back to Home and inspect it.</p></div>
+        <div class="guide-item-card"><h4>3. Equivalence Comparison Engine</h4><p>Pick one country from each of the 3 archetypes and slide the reduction target (1%–25%) to see why equal percentage cuts hit different sub-sectors differently.</p></div>
+        <div class="guide-item-card"><h4>4. Algorithm Evaluation</h4><p>Review all 108 benchmarked clustering models, stability curves, OWID cross-check, and transparent XAI decision rules.</p></div>
+      </div>
+    </div>
+  </aside>
+
   <!-- Main JavaScript Engine -->
-  <script src="script.js?v=20261130_v5"></script>
+  <script src="script.js?v=20261202_v21"></script>
 </body>
 </html>
